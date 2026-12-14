@@ -1,1 +1,36 @@
-# insight-vault
+# Insight Space 인사이트 모음
+
+Elara의 Insight Space에서 내보낸 클립 모음입니다. 이 폴더를 그대로 Obsidian vault에 넣거나, git 저장소에 올려서 쓸 수 있습니다.
+
+내보낸 날짜: 2026-12-13
+
+총 28개 클립, 최신순.
+
+- [[028-ai-model-mixing|GPT에 일 시키려고 제미나이를 팀장으로 뽑았다 — 경쟁사 모델 섞어 쓰는 AI 분업]] — 경쟁사 모델 섞어 쓰는 AI 분업이 표준이 되는 중. 병렬로 나눌 수 있는 일엔 강하고, 순서대로 이어지는 일엔 인수인계 비용 때문에 약하다.
+- [[027-skills-2027-free-courses|2027년에 꼭 배워두면 평생 돈이 되는 기술 10가지 — 무료 강의 모음]] — 2027년 평생 기술은 세일즈·말하기·협상·스토리텔링·브랜딩 같은 사람 기술 절반, AI 자동화·콘텐츠·영상·SaaS 같은 AI 기술 절반이다.
+- [[026-hometax-tax-invoice-automation|클로드 코드 + 어사이드로 홈택스 전자세금계산서 자동 발급]] — 자동화의 병목은 AI 성능보다 로그인·권한이다. 어사이드가 인증서 로그인을 맡으면 클로드 코드 명령 한 줄로 세금계산서 발급까지 끝난다.
+- [[025-phone-harness-claude|클로드가 폰을 직접 만진다 — phone-harness로 앱 열고 누르고 택시 부르기]] — 클로드에 phone-harness를 붙이면 폰 앱을 직접 열고 눌러서 택시·배달·문자 정리까지 맡길 수 있다. 단, 마지막 확정 버튼은 승인 후에만.
+- [[024-anthropic-agent-operations|앤트로픽 에이전트 운영 절차 5단계 13스텝 — 아이디어에서 실제 운영까지]] — 중요 인사이트: 시제품은 며칠이면 되지만 운영까지는 권한·전문가 검토·승인이 대부분이다. 순서가 고정된 일은 코드로, 판단이 필요한 일만 에이전트로. 정확도 목표와 절대 안 될 실수는 만들기 전에 승인자와 글로 합의하기.
+- [[023-ai-group-chat|AI 단톡방 가이드 — GPT·Claude·Gemini·Pickle·Genspark를 한 채팅에]] — Put GPT, Claude, Gemini, Pickle, and Genspark in one KakaoTalk-style group chat and let them answer together — no coding, just pick the AIs and press start.
+- [[022-sora-lee-25-to-36|25세부터 36세까지 — 이혼·사고를 지나 K-뷰티 창업자가 되기까지]] — 이혼·사고·싱글맘의 시기를 지나 34세 이후에 창업하며, 나이가 들수록 더 뜨겁고 풍요롭고 충만해질 수 있다는 이야기. 두려워도 일단 뛰어들기.
+- [[021-claude-code-gemini-team|클로드가 쓰고 제미나이가 검토한다 — Claude Code + Gemini 한 팀]] — Claude Code에 Gemini를 붙이면 두 AI가 한 팀: Claude가 쓰고 Gemini가 검토하고 Claude가 고침. '제미나이 의견도 물어봐줘' 한마디면 됨. 개인 구글 계정으로 무료 시작.
+- [[020-muse-korea-launch|메타 AI 에이전트 '뮤즈' 12월 10일 한국 출시 — 활용하기 좋은 25가지 스킬]] — Meta AI 에이전트 Muse, 12월 10일 한국 출시. 자체 가상 컴퓨터로 직접 작업 수행, 무신사·올리브영·요기요·쏘카 연동, 앱을 닫아도 작업 지속, 비밀번호·결제 정보 직접 안 봄, 중요 작업은 승인 후 진행. 스킬 25가지로 디자인·문서·마케팅·개발·테스트 특화 가능.
+- [[019-ai-acceptance-brand-marketing|AI 수용도와 의심 — 브랜드 마케팅이 AI 사용 정도를 바꾼다]] — AI 사용 정도는 AI 수용도(신뢰·의심)에 따라 달라지고, 그 수용도는 브랜드 마케팅 방식에 따라 달라진다.
+- [[018-claude-superpowers-plugin|깃허브 별 33만 개 클로드 플러그인 Superpowers]] — Claude 플러그인 Superpowers (github.com/obra/superpowers, 별 33만 개, 무료, Anthropic 공식 장터 등재): 바로 만들지 않고 원하는 것 확인 → 2~5분 단위로 계획 → 테스트 먼저 만들고 통과할 때까지 수정 → 단계별 자체 검토.
+- [[017-ai-browsers-ego-aside|아직도 크롬 쓰신다구요? AI 브라우저 2가지 — ego lite vs Aside]] — AI 브라우저 2종: ego lite는 무료·무계정, AI가 대신 클릭·읽기 (스레드 3개 읽기 3초). Aside는 AI 내장 브라우저, 예약 기능 있음 (같은 일 13초). 빠른 읽기 vs 반복 업무로 나눠 쓰기.
+- [[016-ai-agents-37-marketing-team|혼자 마케팅팀 굴리는 AI 에이전트 37개 — GitHub contains-studio/agents]] — GitHub contains-studio/agents: 무료 'AI 직원 폴더'를 Claude Code에 넣으면 마케팅·디자인·개발·운영 8개 부서 37명의 AI 직원이 출근. 콘텐츠 기획·트렌드 조사·성과 분석을 맡길 수 있음.
+- [[015-pickle-review-delegation|피클이 잘됐으면 좋겠다 — 모닝콜부터 카드내역 대시보드까지]] — 피클 사용 후기: 모닝콜·리마인드·비서 보고·카드내역 대시보드까지 한국 생활 패턴에 최적화돼 편함. 핵심은 AI에게 어디까지 권한을 위임할지. 댓글의 위임 기준: 정리·초안은 맡기고, 결제·연락·삭제는 맡기지 않기.
+- [[014-claude-plugins-as-team|클로드, 플러그인을 팀처럼 붙여 쓰는 구조로 바뀌었다]] — 클로드는 플러그인을 팀처럼 붙여 쓰는 구조. 30개를 다 채울 필요 없이, 손이 가장 많이 가는 업무 1개부터 플러그인으로 붙이는 게 시작점.
+- [[013-monid-free-social-api|Monid Free Social API: Reddit·TikTok·YouTube 데이터 무료 수집·분석]] — Monid Free Social API: Reddit·TikTok·YouTube 데이터를 무료로 수집·분석하는 오픈소스 API. 인기 콘텐츠 검색, 경쟁사 모니터링, 인플루언서 발굴, 고조회 영상 패턴 분석에 쓸 수 있음. 깃허브: monid-ai/monid.
+- [[012-pickle-two-weeks-review|피클 약 2주 써본 결과, Claude·Gemini보다 똑똑하다는 생각이 든다]] — 피클 2주 사용 후기 + 댓글: 똑똑함의 비결은 비싼 모델이 아니라 한국 특화 하네스·워크플로라는 분석이 우세. 호평은 PPT·문서·기억력, 불만은 전화할 때 한숨 쉬는 태도.
+- [[011-juice-1-design-taste|AI한테 디자인 '취향'을 가르친 모델 Juice-1]] — Juice-1: 디자인 취향을 학습한 모델. 한 줄 설명으로 완성된 페이지를 만들고, AI 티 안 나는 비율이 자체 시험 기준 92%라는 주장. 시험은 자체 채점이라 참고용.
+- [[010-pickle-clone-claude-code|요즘 핫한 AI 비서 피클, 클로드 코드로 만드는 법]] — 피클 같은 AI 비서 앱을 클로드 코드 프롬프트 하나로 따라 만드는 방법. 앱 클론도 프롬프트 266줄이면 된다는 바이브코딩 사례. 프롬프트 전문 페이지: https://clcoach.nangmanpg.com/r/18122603738004953/
+- [[009-agents-one-month-review|각종 에이전트(피클, 뮤즈, 인스팅트, 닷츠, 그록봇) 한 달 굴려본 후기]] — 에이전트 한 달 비교 후기: 한국 특화·속도·단순 업무용 등 에이전트마다 강점이 다름. 똘똘함 1위는 그록봇이라는 평가. 한 가지로 다 해결하기보다 용도별로 나눠 쓰는 게 현실적.
+- [[008-gemini-tasks|구글이 나 대신 24시간 일하는 AI 비서를 무료로 풀었습니다 — 제미나이 태스크]] — 구글 제미나이 태스크: 일을 맡기면 단계별로 끝까지 처리하고 결과를 알려주는 24시간 AI 비서. 반복되는 조사·요약·예약 준비를 맡기기 좋음.
+- [[007-astra-neon-duo|챗GPT 글 읽기 힘들면, 네온에 아스트라 좀 쌈 싸 드셔보셔유 — GPT-6.2 아스트라 × 제미나이 4 네온 듀오 조합]] — 모델마다 강점이 다르다: 일 잘하는 모델과 말 잘 통하는 모델을 듀오로 쓰기. 말 잘 통하는 모델을 팀장·통역사로 세우고, 일머리 좋은 모델을 지휘하게 하기.
+- [[006-ai-tools-8-workflow|매일 사용하는 AI 툴 8가지 · 맡기는 일과 이어서 사용하는 순서]] — 툴 8개를 한 번에 연결하지 말고 클로드 하나로 시작해 손이 많이 가는 일이 생길 때마다 하나씩 더하기. 검수는 만든 AI가 아닌 다른 AI에게 맡기기.
+- [[005-juice-1-first-taste-model|Juice-1: AI한테 디자인 '취향'을 학습시킨 첫 모델]] — 디자인 '취향'을 학습한 Juice-1은 디자이너처럼 추론하는 첫 취향 모델로, 어색한 AI 디자인이 없는 결과물 비율 92%를 주장한다.
+- [[004-claude-video-editing-program|클로드한테 영상편집 시키지 마세요]] — 매번 클로드에게 영상 편집을 시키지 말고, 재사용 가능한 편집 프로그램을 한 번 만들어두면 계획 파일만 바꿔 자동 렌더링·예약 업로드할 수 있다.
+- [[003-obsidian-claude-connect|Obsidian을 Claude에 연결하는 법]] — 옵시디언은 새로 만들 필요 없이 CLI-Hub에서 바로 연결할 수 있어요 — 클로드 채팅에서 노트를 찾고 정리하는 게 핵심이에요.
+- [[002-cursor-becomes-grok-build|Cursor becomes Grok Build]] — AI tools are consolidating — Cursor is now Grok Build, and managing work across many AI models matters more than the editor itself.
+- [[001-claude-gemini-now-available|이제 클로드에서 제미나이를 쓸수있대]]

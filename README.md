@@ -33,4 +33,4 @@ Elara의 Insight Space에서 내보낸 클립 모음입니다. 이 폴더를 그
 - [[004-claude-video-editing-program|클로드한테 영상편집 시키지 마세요]] — 매번 클로드에게 영상 편집을 시키지 말고, 재사용 가능한 편집 프로그램을 한 번 만들어두면 계획 파일만 바꿔 자동 렌더링·예약 업로드할 수 있다.
 - [[003-obsidian-claude-connect|Obsidian을 Claude에 연결하는 법]] — 옵시디언은 새로 만들 필요 없이 CLI-Hub에서 바로 연결할 수 있어요 — 클로드 채팅에서 노트를 찾고 정리하는 게 핵심이에요.
 - [[002-cursor-becomes-grok-build|Cursor becomes Grok Build]] — AI tools are consolidating — Cursor is now Grok Build, and managing work across many AI models matters more than the editor itself.
-- [[001-claude-gemini-now-available|이제 클로드에서 제미나이를 쓸수있대]]
+- [[001-claude-gemini-now-available|이제 클로드에서 제미나이를 쓸수있대]] — 구글 안티그래비티 약관이 바뀌어서, 클로드 코드에서 agy -p로 제미나이에게 일을 맡기는 게 공식 허용됐다. '설치해 줘', '제미나이한테 맡겨 줘' 두 마디면 시작.

@@ -2,9 +2,9 @@
 
 Elara가 저장한 인사이트 클립 모음입니다. 이 폴더를 그대로 Obsidian vault에 넣거나, git 저장소에 올려서 쓸 수 있습니다.
 
-내보낸 날짜: 2026-12-15
+내보낸 날짜: 2026-12-16
 
-총 36개 클립, 최신순.
+총 42개 클립, 최신순.
 
 ## 자동 동기화
 
@@ -15,6 +15,12 @@ Elara가 저장한 인사이트 클립 모음입니다. 이 폴더를 그대로 
 - Insight Space에는 더 이상 저장하지 않습니다. 기존 클립 001–031은 그대로 둡니다.
 - 업로드할 때마다 Elara의 승인이 필요합니다.
 
+- [[042-agent-learning-plan|Elara 에이전트 7회 학습표 — marketing-brief에 붙여 배우기]] — 강의 완주가 아니라 한 번에 30–45분씩 배우며 marketing-brief가 실제로 쓸모 있어지는 것이 목표다.
+- [[041-ai-team-role-map|Elara AI 팀 역할표 — 조율, 코딩, 검토, 최종 승인 나누기]] — Muse는 조율, Claude Code는 코딩·CLI, Gemini Antigravity는 글쓰기·검토, Elara는 전송·결제·삭제 최종 승인을 맡는다.
+- [[040-ai-agent-learning-7-steps|AI 에이전트 처음부터 배우는 7단계 — 무료 공식 강의 순서]] — LLM 원리, 프롬프트, Claude Code와 Codex, 도구 호출, MCP, 자동화, 에이전트 설계 순서로 배우는 무료 공식 강의 모음.
+- [[039-gemini-agent-canada|Gemini Agent — 캐나다에도 열린 구글 AI 비서]] — 기존 Gemini 앱에 에이전트 탭이 생기며 미국·캐나다·호주·한국에 순차 적용 중이다. 전화 기능은 캐나다에서도 되고 Google Pay 자동 결제는 미국만 된다.
+- [[038-phone-harness-sebia|폰 하네스 — Claude Code가 폰 앱을 열고 누른다]] — 탈옥이나 폰 앱 설치 없이 Claude Code가 앱을 열고 누르고 입력한다. 마지막 확정 버튼은 승인 후에만.
+- [[037-ai-by-task-top3|분야별 가장 좋은 AI TOP 3 — 구독 20개 대신 역할 나누기]] — 순위를 정답으로 보기보다 에이전트, 글쓰기, 코딩, 이미지 등 일마다 맞는 AI를 정하는 역할 분담 가설로 본다.
 - [[036-ai-work-surface-marketing-brief-cli|AI는 채팅창 밖으로 나와 작업 표면이 된다 — 첫 CLI는 marketing-brief]] — CLI는 실행을 작고 정확하게, 위젯은 확인을 한눈에, Skydive는 조작을 실시간으로 바꾼다. 첫 CLI는 경쟁사·타이어·AI 마케팅 뉴스를 중복 제거해 상위 5개만 반환하는 marketing-brief로 정했다.
 - [[035-openai-skydive|OpenAI Skydive — 화면을 실시간으로 보며 컴퓨터를 조작한다]] — 화면과 음성을 실시간으로 처리하며 클릭·타이핑·앱 전환까지 직접 조작한다. 전송·삭제 같은 중요한 순간에는 사람이 멈춰 판단한다.
 - [[034-claude-home-screen-widgets|클로드가 홈 화면 위젯을 뚝딱 만든다 — 설명하면 작은 작업 표면이 된다]] — 원하는 내용과 모양을 설명하면 Claude가 아이폰·안드로이드 홈 화면 위젯을 만들어, 확인이 필요한 정보를 한눈에 보여준다.

@@ -4,7 +4,7 @@ Elara가 저장한 인사이트 클립 모음입니다. 이 폴더를 그대로 
 
 내보낸 날짜: 2026-12-20
 
-총 43개 클립, 최신순.
+총 44개 클립, 최신순.
 
 ## 자동 동기화
 
@@ -15,6 +15,7 @@ Elara가 저장한 인사이트 클립 모음입니다. 이 폴더를 그대로 
 - Insight Space에는 더 이상 저장하지 않습니다. 기존 클립 001–031은 그대로 둡니다.
 - 업로드할 때마다 Elara의 승인이 필요합니다.
 
+- [[044-ai-agent-team-dry-run|AI 에이전트 팀 구조 — 리더, 조사, 작성, 검토, 승인 게이트]] — 홍보 문구는 과장됐지만 구조는 이미 Elara 팀과 같다. 새로 가져올 것은 실전 전 드라이런과 주간 팀 규칙 리뷰 두 가지.
 - [[043-mac-apps-for-ai|윈도우에서 맥북으로 넘어온 AI 사용자를 위한 앱 6개]] — Amphetamine(잠들지 않게), CopyClip(복사 기록), Scroll Reverser, Typeless(받아쓰기), Rectangle(창 분할), DockFix. 댓글에서는 캡처 앱 Shottr도 추천됐다.
 - [[042-agent-learning-plan|Elara 에이전트 7회 학습표 — marketing-brief에 붙여 배우기]] — 강의 완주가 아니라 한 번에 30–45분씩 배우며 marketing-brief가 실제로 쓸모 있어지는 것이 목표다.
 - [[041-ai-team-role-map|Elara AI 팀 역할표 — 조율, 코딩, 검토, 최종 승인 나누기]] — Muse는 조율, Claude Code는 코딩·CLI, Gemini Antigravity는 글쓰기·검토, Elara는 전송·결제·삭제 최종 승인을 맡는다.

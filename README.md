@@ -4,7 +4,7 @@ Elara가 저장한 인사이트 클립 모음입니다. 이 폴더를 그대로 
 
 내보낸 날짜: 2026-12-29
 
-총 56개 클립, 최신순.
+총 57개 클립, 최신순.
 
 ## 자동 동기화
 
@@ -14,6 +14,7 @@ Elara가 저장한 인사이트 클립 모음입니다. 이 폴더를 그대로 
 - Insight Space에는 더 이상 저장하지 않습니다. 기존 클립 001–031은 그대로 둡니다.
 - 업로드는 건별 승인 없이 바로 진행합니다. (2026-12-26 Elara 지시로 변경)
 
+- [[057-2027-ai-trends-five|2027년 주목할 AI 트렌드 5가지 — 에이전트·피지컬 AI·전력/반도체·보안·스테이블코인]] — 2027년 AI 경쟁의 축은 모델 성능에서 전력·반도체 확보, 피지컬 AI, 에이전트의 돈(스테이블코인)으로 이동한다.
 - [[056-prompting-playbook-margot-van-laar|The Prompting Playbook 원본 강연 정리 — Margot van Laar (Anthropic), Code with Claude London]] — 프롬프트 작업의 대부분은 새로 쓰기가 아니라 디버깅이다 — 평가(eval)를 먼저 깔고, 실패 모드를 하나씩 측정하며 고치는 Anthropic 실전 플레이북.
 - [[055-anthropic-prompting-playbook-video|Anthropic 프롬프팅 플레이북 영상 — "공개될 게 아니었다"는 후킹으로 포장된 Code with Claude 강연]] — Anthropic 핵심 팀의 프롬프팅 플레이북 강연 영상(33분)을 소개하는 게시물 — 다만 "공개될 게 아니었던 비밀 영상"이라는 프레이밍과 달리 실제로는 Code with Claude 공개 강연이다.
 - [[054-claude-instagram-reels-otto-mega-prompt|Claude × 인스타그램 릴스 자동화 가이드 — Otto 커넥터 + 메가 프롬프트로 일주일치 릴스 기획]] — 서드파티 커넥터 Otto로 Claude에 인스타그램을 읽기 전용으로 연결하고, 메가 프롬프트 하나로 계정 분석부터 일주일치 릴스 7편 풀 패키지와 주간 캘린더까지 받는 세팅.

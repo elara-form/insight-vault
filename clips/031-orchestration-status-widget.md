@@ -6,8 +6,10 @@ platform: "other"
 url: "https://www.threads.com/@khrias86/post/Dg6L0tEmJHR"
 date_saved: 2026-12-13
 favorite: false
-status: "to_watch"
+status: active
 tags: [insight, marketing]
+project: P3-level4-ai-team
+action_1line: "홈 화면 위젯에는 전체 목록 대신 지금 돌아가는 단계와 확인 필요 1~3개만 띄우는 설계 원칙"
 ---
 
 # 오케스트레이션 작업현황 위젯 — 대시보드를 만들어 위젯으로 등록하기

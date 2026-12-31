@@ -6,8 +6,9 @@ platform: "other"
 url: "https://www.threads.com/@wish_fresh25/post/DgtxJZ9CIdQ"
 date_saved: 2026-12-09
 favorite: false
-status: "to_watch"
+status: archived
 tags: [insight, marketing]
+project: none
 ---
 
 # 피클이 잘됐으면 좋겠다 — 모닝콜부터 카드내역 대시보드까지

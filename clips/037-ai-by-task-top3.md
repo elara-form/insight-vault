@@ -6,8 +6,9 @@ platform: reel
 url: "https://www.instagram.com/p/DhALxttk5OC/"
 date_saved: 2026-12-16
 favorite: false
-status: to_watch
+status: archived
 tags: [insight, marketing, ai-tools, agent, role-map]
+project: none
 ---
 
 # 분야별 가장 좋은 AI TOP 3 — 구독 20개 대신 역할 나누기

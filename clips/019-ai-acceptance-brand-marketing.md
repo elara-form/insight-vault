@@ -6,8 +6,10 @@ platform: "other"
 url: "https://muse.ai"
 date_saved: 2026-12-10
 favorite: false
-status: "to_watch"
+status: reference
 tags: [insight, marketing]
+project: none
+type: note
 ---
 
 # AI 수용도와 의심 — 브랜드 마케팅이 AI 사용 정도를 바꾼다

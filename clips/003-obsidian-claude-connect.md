@@ -6,8 +6,9 @@ platform: "other"
 url: "https://nookitokki.co.kr/connect-guide"
 date_saved: 2026-12-04
 favorite: false
-status: "to_watch"
+status: reference
 tags: [insight, marketing]
+project: none
 ---
 
 # Obsidian을 Claude에 연결하는 법

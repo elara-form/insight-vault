@@ -6,8 +6,9 @@ platform: "reel"
 url: "https://www.instagram.com/reel/Dg1dGiVPUJo/"
 date_saved: 2026-12-12
 favorite: false
-status: "to_watch"
+status: archived
 tags: [insight, marketing]
+project: none
 ---
 
 # 클로드 코드 + 어사이드로 홈택스 전자세금계산서 자동 발급

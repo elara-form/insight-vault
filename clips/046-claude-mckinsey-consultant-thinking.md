@@ -6,8 +6,10 @@ platform: "instagram"
 url: "https://www.instagram.com/p/DhQ_3PVkw_G/"
 date_saved: 2026-12-26
 favorite: false
-status: "to_watch"
+status: active
 tags: [insight, ai]
+project: P1-level1-manual
+action_1line: "AI에게 답만 묻지 말고 내 판단 근거와 문제 구조화 프레임을 먼저 학습시키는 방법"
 ---
 
 # 클로드로 맥킨지 컨설턴트처럼 생각하는 법

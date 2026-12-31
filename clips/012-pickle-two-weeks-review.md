@@ -6,8 +6,9 @@ platform: "other"
 url: "https://www.threads.com/@_ho_yaa_/post/DgrlShhI0OY"
 date_saved: 2026-12-08
 favorite: false
-status: "to_watch"
+status: archived
 tags: [insight, marketing]
+project: none
 ---
 
 # 피클 약 2주 써본 결과, Claude·Gemini보다 똑똑하다는 생각이 든다

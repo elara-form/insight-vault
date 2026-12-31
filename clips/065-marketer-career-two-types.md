@@ -6,10 +6,11 @@ platform: "threads"
 url: "https://www.threads.com/@hi_gu_ri/post/DhkLIuoiihA"
 date_saved: 2026-12-30
 favorite: false
-status: "to_watch"
+status: reference
 source: manual
 type: clip
 tags: [marketing-career, marketing-engineer, automation, content-marketing]
+project: none
 ---
 
 # 마케터 커리어의 축이 바뀐다 — 엔지니어형 vs 인플루언서형, 중간 콘텐츠 마케터의 위기

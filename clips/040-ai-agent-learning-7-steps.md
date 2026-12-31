@@ -6,8 +6,9 @@ platform: reel
 url: "https://www.instagram.com/p/Dg_iWAskkqS/"
 date_saved: 2026-12-16
 favorite: true
-status: to_watch
+status: reference
 tags: [insight, marketing, ai-agent, learning-path, claude-code, mcp, automation]
+project: none
 ---
 
 # AI 에이전트 처음부터 배우는 7단계 — 무료 공식 강의 순서

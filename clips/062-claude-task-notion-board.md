@@ -6,10 +6,12 @@ platform: "instagram"
 url: "https://www.instagram.com/reel/DhjdD-DBQw0/"
 date_saved: 2026-12-29
 favorite: false
-status: "to_watch"
+status: active
 source: manual
 type: clip
 tags: [claude-code, task-management, notion, multi-agent, promo]
+project: P3-level4-ai-team
+action_1line: "일한 에이전트가 진행 상태를 직접 남기고 최종 결정권자(Elara)는 단일 보드/위젯 1개만 확인"
 ---
 
 # /할일 하나로 클로드 여러 개를 굴리고 진행은 노션에서만 본다

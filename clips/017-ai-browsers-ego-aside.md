@@ -6,8 +6,9 @@ platform: "other"
 url: "https://www.instagram.com/p/DgwqEfOEYqe/"
 date_saved: 2026-12-10
 favorite: false
-status: "to_watch"
+status: archived
 tags: [insight, marketing]
+project: none
 ---
 
 # 아직도 크롬 쓰신다구요? AI 브라우저 2가지 — ego lite vs Aside

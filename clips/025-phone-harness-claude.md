@@ -6,8 +6,9 @@ platform: "reel"
 url: "https://www.instagram.com/reel/Dg3iEIyo4Oc/"
 date_saved: 2026-12-12
 favorite: false
-status: "to_watch"
+status: archived
 tags: [insight, marketing]
+project: none
 ---
 
 # 클로드가 폰을 직접 만진다 — phone-harness로 앱 열고 누르고 택시 부르기

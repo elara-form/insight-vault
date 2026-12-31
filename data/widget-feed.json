@@ -1,0 +1,458 @@
+{
+  "schema_version": "2.1",
+  "generated_at": "2026-12-31T06:26:51Z",
+  "north_star": "내가 사용하는 모든 AI를 팀원으로 배석하여 나 혼자 이상의 Potential을 내는 것",
+  "premise_summary": "현재 위치는 Level 1.5 ~ Level 2 초입. 화려한 도구를 더 모으지 않고, Level 1(Git 업무 매뉴얼·판단 근거) 바닥을 깔면서 Level 2→3(가장 절실한 영상/릴스 AI 편집 1건 수직 관통 → 이후 현업 적용)을 완주하고, 실전 데이터로 Level 4(나에게 맞춘 AI 팀 배석)를 완성한다.",
+  "stats": {
+    "spec": 1,
+    "active": 13,
+    "applied": 0,
+    "reference": 23,
+    "archived": 30,
+    "to_watch_legacy": 0,
+    "total": 67,
+    "wip_cap": 15
+  },
+  "warnings": [
+    "14일 경과된 active 클립 5건(004, 021, 024, 031, 032)은 reference 이동 검토가 필요합니다."
+  ],
+  "widget_glance": [
+    {
+      "project_id": "P1-level1-manual",
+      "short_id": "P1",
+      "level": "Level 1",
+      "name": "[Level 1] AI 업무 이해도 강화 (Git 매뉴얼 & 판단 근거 체계화)",
+      "next_action": "영상/릴스 편집 프로젝트용 첫 Git 매뉴얼(CLAUDE.md)에 자막 5가지 수치(자간 -7%, 획 1.5px, 줄간격 1.05배)와 내 톤·금지 기준 3가지를 명문화하기",
+      "active_clip_count": 4,
+      "top_tip": {
+        "id": "063",
+        "title": "같은 폰트인데 자막만 밤티 나는 이유 — 폰트가 아니라 간격·획·그림자·굵기 5가지",
+        "action_1line": "자간 -7%, 획 1.5px, 줄간격 1.05배 등 감각적 기준을 수치화해 Git 매뉴얼(CLAUDE.md)에 고정"
+      }
+    },
+    {
+      "project_id": "P2-level23-video-pipeline",
+      "short_id": "P2",
+      "level": "Level 2→3",
+      "name": "[Level 2→3] 대표 반복 업무 1건 수직 관통 (1번 타자: 영상/릴스 AI 편집 → 다음: 현업 업무)",
+      "next_action": "내 영상 편집 과정을 고정 순서(코드/스킬로 자동화)와 사람 판단 지점(훅·톤·최종 승인) 2열로 쪼개고, 1편 테스트 렌더링까지 끝까지 돌리기",
+      "active_clip_count": 5,
+      "top_tip": {
+        "id": "066",
+        "title": "편집 앱 없이 클로드 코드 스킬 11개로 릴스를 편집하는 파이프라인",
+        "action_1line": "컷→화면배치→훅→자막(얼굴 위 금지)→음향(-14 LUFS)→표지의 고정 단계 구조(Level 2) 이식"
+      }
+    },
+    {
+      "project_id": "P3-level4-ai-team",
+      "short_id": "P3",
+      "level": "Level 4",
+      "name": "[Level 4] 나만의 AI 팀 배석 & 초경량 확인 표면(위젯)",
+      "next_action": "P1·P2를 돌리며 Claude·Gemini·Muse의 잘한 점/못한 점 1줄씩 기록하고, widget-feed.json 기반 초경량 위젯 프로토타입 검증하기",
+      "active_clip_count": 4,
+      "top_tip": {
+        "id": "062",
+        "title": "/할일 하나로 클로드 여러 개를 굴리고 진행은 노션에서만 본다",
+        "action_1line": "일한 에이전트가 진행 상태를 직접 남기고 최종 결정권자(Elara)는 단일 보드/위젯 1개만 확인"
+      }
+    }
+  ],
+  "projects": [
+    {
+      "id": "P1-level1-manual",
+      "short_id": "P1",
+      "level": "Level 1",
+      "slug": "level1-manual",
+      "name": "[Level 1] AI 업무 이해도 강화 (Git 매뉴얼 & 판단 근거 체계화)",
+      "stage": "1순위 착수 — 외부 클립 창고에서 내 업무 매뉴얼·포지셔닝·판단 기준서를 Git에 체계화하는 단계",
+      "goal": "AI 팀원에게 새 일을 맡길 때 매번 길게 설명하지 않고 Git 매뉴얼 파일(CLAUDE.md / 업무 기준서)만 참조시켜도 내 톤·포지셔닝·판단 근거·금지 기준이 반영되는 상태",
+      "next_action": "영상/릴스 편집 프로젝트용 첫 Git 매뉴얼(CLAUDE.md)에 자막 5가지 수치(자간 -7%, 획 1.5px, 줄간격 1.05배)와 내 톤·금지 기준 3가지를 명문화하기",
+      "next_queue": "",
+      "specs": [],
+      "active_clips": [
+        {
+          "id": "063",
+          "title": "같은 폰트인데 자막만 밤티 나는 이유 — 폰트가 아니라 간격·획·그림자·굵기 5가지",
+          "date_saved": "2026-12-30",
+          "status": "active",
+          "project": "P1-level1-manual",
+          "action_1line": "자간 -7%, 획 1.5px, 줄간격 1.05배 등 감각적 기준을 수치화해 Git 매뉴얼(CLAUDE.md)에 고정",
+          "one_liner": "AI 편집 자막이 싸 보이는 이유는 폰트가 아니라 다섯 가지 세팅이다 — 자간을 100에서 70으로, 획은 1–2px로 얇게, 그림자는 있는 듯 없는 듯, 줄간격은 딱 붙이고, 굵기는 중요한 말에만 섞는다.",
+          "url": "https://www.instagram.com/reel/DhkSdv9hzyM/",
+          "file": "clips/063-claude-subtitle-typography-settings.md",
+          "stale": false
+        },
+        {
+          "id": "056",
+          "title": "The Prompting Playbook 원본 강연 정리 — Margot van Laar (Anthropic), Code with Claude London",
+          "date_saved": "2026-12-29",
+          "status": "active",
+          "project": "P1-level1-manual",
+          "action_1line": "내 기준과 실패 모드를 평가 체크리스트(eval)로 명문화해 AI 업무 이해도를 디버깅하기",
+          "one_liner": "프롬프트 작업의 대부분은 새로 쓰기가 아니라 디버깅이다 — 평가(eval)를 먼저 깔고, 실패 모드를 하나씩 측정하며 고치는 Anthropic 실전 플레이북.",
+          "url": "https://www.youtube.com/watch?v=G2B0YWuJUgI",
+          "file": "clips/056-prompting-playbook-margot-van-laar.md",
+          "stale": false
+        },
+        {
+          "id": "046",
+          "title": "클로드로 맥킨지 컨설턴트처럼 생각하는 법",
+          "date_saved": "2026-12-26",
+          "status": "active",
+          "project": "P1-level1-manual",
+          "action_1line": "AI에게 답만 묻지 말고 내 판단 근거와 문제 구조화 프레임을 먼저 학습시키는 방법",
+          "one_liner": "클로드에게 답만 묻지 말고, 맥킨지 컨설턴트의 문제 해결 프레임워크를 입혀 생각하게 만드는 것이 핵심이다.",
+          "url": "https://www.instagram.com/p/DhQ_3PVkw_G/",
+          "file": "clips/046-claude-mckinsey-consultant-thinking.md",
+          "stale": false
+        },
+        {
+          "id": "032",
+          "title": "유튜브 PD가 만든 편집 AI 자동화 가이드 — 내 편집 스타일을 AI에게 가르치기",
+          "date_saved": "2026-12-14",
+          "status": "active",
+          "project": "P1-level1-manual",
+          "action_1line": "내 편집 스타일·판단 기준을 AI에게 가르치고, 수정한 지점을 다음 규칙으로 누적하는 매뉴얼화 원칙",
+          "one_liner": "\"AI야 편집해줘\"가 아니라, 내 편집 스타일을 AI에게 가르쳐서 내가 한 것처럼 편집하게 만드는 것. 반복 작업은 AI가, 마지막 확인과 수정은 내가, 고친 부분은 다음 편의 규칙이 된다.",
+          "url": "https://stealth-objective-edd.notion.site/PD-AI-429f1129a85581febab7ff558ac876a5",
+          "file": "clips/032-pd-ai-video-editing-guide.md",
+          "stale": true
+        }
+      ]
+    },
+    {
+      "id": "P2-level23-video-pipeline",
+      "short_id": "P2",
+      "level": "Level 2→3",
+      "slug": "level23-video-pipeline",
+      "name": "[Level 2→3] 대표 반복 업무 1건 수직 관통 (1번 타자: 영상/릴스 AI 편집 → 다음: 현업 업무)",
+      "stage": "1번 타자(영상/릴스 AI 편집) 집중 — 업무 구조화(L2) → 자동 실행 + CrossCheck·판단 근거 모의(L3) 완주 후, 2번 타자(현업 반복 업무)로 슬롯 승계",
+      "goal": "영상/릴스 1편이 고정 단계 자동화(컷·배치·자막·음향) → 다른 AI CrossCheck(판단 근거 제시) → Elara 최종 승인까지 실제 결과물로 완주되는 재사용 파이프라인",
+      "next_action": "내 영상 편집 과정을 고정 순서(코드/스킬로 자동화)와 사람 판단 지점(훅·톤·최종 승인) 2열로 쪼개고, 1편 테스트 렌더링까지 끝까지 돌리기",
+      "next_queue": "영상/릴스 편집이 안정화되면 현업 반복 업무 1건으로 교체 (marketing-brief는 사용 빈도가 낮아 reference 보관)",
+      "specs": [],
+      "active_clips": [
+        {
+          "id": "066",
+          "title": "편집 앱 없이 클로드 코드 스킬 11개로 릴스를 편집하는 파이프라인",
+          "date_saved": "2026-12-30",
+          "status": "active",
+          "project": "P2-level23-video-pipeline",
+          "action_1line": "컷→화면배치→훅→자막(얼굴 위 금지)→음향(-14 LUFS)→표지의 고정 단계 구조(Level 2) 이식",
+          "one_liner": "릴스 편집을 편집 앱이 아니라 클로드 코드 스킬 11개의 고정 순서 파이프라인으로 돌린다 — 컷부터 표지까지 단계마다 전용 스킬이 있고, 사람은 결과만 확인한다.",
+          "url": "https://www.instagram.com/p/DhRgfVuHRk8/",
+          "file": "clips/066-claude-code-skills-reels-pipeline.md",
+          "stale": false
+        },
+        {
+          "id": "059",
+          "title": "클로드만으로 편집하면 밋밋하다 — 무료 편집 툴을 연동해야 퀄리티가 나온다",
+          "date_saved": "2026-12-29",
+          "status": "active",
+          "project": "P2-level23-video-pipeline",
+          "action_1line": "클로드 단독 편집 대신 무료 편집 툴을 연동해 일관된 영상 퀄리티를 뽑는 자동화 실행(Level 3)",
+          "one_liner": "클로드에게 영상 편집을 통째로 맡기면 기억 없이 매번 다른 밋밋한 결과가 나오고, 프리미어급 무료 편집 툴을 연동해 클로드가 그 툴을 조종하게 해야 퀄리티가 붙는다.",
+          "url": "https://www.instagram.com/reel/DhhVdtMBY7I/",
+          "file": "clips/059-filmcraft-claude-video-editing.md",
+          "stale": false
+        },
+        {
+          "id": "050",
+          "title": "Claude Code 만든 사람, 보리스 체르니가 요즘 쓰는 법",
+          "date_saved": "2026-12-26",
+          "status": "active",
+          "project": "P2-level23-video-pipeline",
+          "action_1line": "실행 지시 시 '완성 후 직접 실행·검증하고 오류 수정까지 보고'하도록 자동 검증 루프 적용(Level 3)",
+          "one_liner": "긴 프롬프트를 공들이는 시대는 지나가고, 원하는 결과만 말하고 실행과 검증까지 도구에게 맡기는 쪽으로 사용법이 이동하고 있다.",
+          "url": "https://www.instagram.com/p/DhWmhTiEz_m/",
+          "file": "clips/050-boris-cherny-claude-code-usage.md",
+          "stale": false
+        },
+        {
+          "id": "024",
+          "title": "앤트로픽 에이전트 운영 절차 5단계 13스텝 — 아이디어에서 실제 운영까지",
+          "date_saved": "2026-12-11",
+          "status": "active",
+          "project": "P2-level23-video-pipeline",
+          "action_1line": "고정 순서(컷·자막·렌더링)는 코드로, 판단 지점(훅·톤·승인)만 에이전트로 분리(Level 2 핵심)",
+          "one_liner": "중요 인사이트: 시제품은 며칠이면 되지만 운영까지는 권한·전문가 검토·승인이 대부분이다. 순서가 고정된 일은 코드로, 판단이 필요한 일만 에이전트로. 정확도 목표와 절대 안 될 실수는 만들기 전에 승인자와 글로 합의하기.",
+          "url": "https://www.instagram.com/p/Dgrri5PiMNu/",
+          "file": "clips/024-anthropic-agent-operations.md",
+          "stale": true
+        },
+        {
+          "id": "004",
+          "title": "클로드한테 영상편집 시키지 마세요",
+          "date_saved": "2026-12-05",
+          "status": "active",
+          "project": "P2-level23-video-pipeline",
+          "action_1line": "매번 편집 요청 대신 계획 파일만 바꿔 자동 렌더링하는 재사용 편집 프로그램화(Level 3)",
+          "one_liner": "매번 클로드에게 영상 편집을 시키지 말고, 재사용 가능한 편집 프로그램을 한 번 만들어두면 계획 파일만 바꿔 자동 렌더링·예약 업로드할 수 있다.",
+          "url": "https://www.instagram.com/reel/DggsF9BhQ0Z/",
+          "file": "clips/004-claude-video-editing-program.md",
+          "stale": true
+        }
+      ]
+    },
+    {
+      "id": "P3-level4-ai-team",
+      "short_id": "P3",
+      "level": "Level 4",
+      "slug": "level4-ai-team",
+      "name": "[Level 4] 나만의 AI 팀 배석 & 초경량 확인 표면(위젯)",
+      "stage": "3순위(경량 유지) — 기존 팀 역할표(클립 041)를 가설로 두고, P1·P2 실전에서 관찰한 각 AI 강점·약점과 최종 결정권자(Elara) 맞춤 배석(성격·중점·역설/반론)을 누적",
+      "goal": "실전 근거가 붙은 AI 팀 배석표(추진/검증/역설 담당) + 67개 카드 대신 현재 P1~P3의 다음 1액션만 1초 만에 보는 초경량 위젯",
+      "next_action": "P1·P2를 돌리며 Claude·Gemini·Muse의 잘한 점/못한 점 1줄씩 기록하고, widget-feed.json 기반 초경량 위젯 프로토타입 검증하기",
+      "next_queue": "",
+      "specs": [
+        {
+          "id": "041",
+          "title": "Elara AI 팀 역할표 — 조율, 코딩, 검토, 최종 승인 나누기",
+          "date_saved": "2026-12-16",
+          "status": "spec",
+          "project": "P3-level4-ai-team",
+          "action_1line": "현재 AI 팀 배석 가설(조율·제작·검토·최종승인) — P1·P2 실전 후 강약점·역설 역할로 고도화할 기준표",
+          "one_liner": "분야별 AI 순위는 정답이 아니라 가설로 두고, 실제 팀에서는 조율·코딩·검토·최종 승인을 나눠 시험한다.",
+          "url": "https://muse.ai",
+          "file": "clips/041-ai-team-role-map.md"
+        }
+      ],
+      "active_clips": [
+        {
+          "id": "062",
+          "title": "/할일 하나로 클로드 여러 개를 굴리고 진행은 노션에서만 본다",
+          "date_saved": "2026-12-29",
+          "status": "active",
+          "project": "P3-level4-ai-team",
+          "action_1line": "일한 에이전트가 진행 상태를 직접 남기고 최종 결정권자(Elara)는 단일 보드/위젯 1개만 확인",
+          "one_liner": "할 일은 클로드에 \"/할일\"로 등록하고, 여러 클로드가 하나씩 맡아 처리하며, 진행 기록은 일한 클로드가 노션 보드에 남긴다 — 사람은 노션에서 보기만 한다.",
+          "url": "https://www.instagram.com/reel/DhjdD-DBQw0/",
+          "file": "clips/062-claude-task-notion-board.md",
+          "stale": false
+        },
+        {
+          "id": "044",
+          "title": "AI 에이전트 팀 구조 — 리더, 조사, 작성, 검토, 승인 게이트",
+          "date_saved": "2026-12-20",
+          "status": "active",
+          "project": "P3-level4-ai-team",
+          "action_1line": "P2 실전 전 작은 드라이런과 주간 AI 팀 규칙·강약점 리뷰 2가지 도입",
+          "one_liner": "홍보 문구는 과장됐지만 구조는 이미 Elara 팀과 같다. 새로 가져올 것은 실전 전 드라이런과 주간 팀 규칙 리뷰 두 가지.",
+          "url": "https://x.com/hayatomaruu/status/2134360303446224981",
+          "file": "clips/044-ai-agent-team-dry-run.md",
+          "stale": false
+        },
+        {
+          "id": "031",
+          "title": "오케스트레이션 작업현황 위젯 — 대시보드를 만들어 위젯으로 등록하기",
+          "date_saved": "2026-12-13",
+          "status": "active",
+          "project": "P3-level4-ai-team",
+          "action_1line": "홈 화면 위젯에는 전체 목록 대신 지금 돌아가는 단계와 확인 필요 1~3개만 띄우는 설계 원칙",
+          "one_liner": "사용량 위젯 다음은 작업현황 위젯: 오케스트레이션 현황을 대시보드로 만들고 홈화면 위젯으로 등록하면 돌아가는 일이 한눈에 보인다. 단, 실시간이 아니라 주기 갱신이다.",
+          "url": "https://www.threads.com/@khrias86/post/Dg6L0tEmJHR",
+          "file": "clips/031-orchestration-status-widget.md",
+          "stale": true
+        },
+        {
+          "id": "021",
+          "title": "클로드가 쓰고 제미나이가 검토한다 — Claude Code + Gemini 한 팀",
+          "date_saved": "2026-12-11",
+          "status": "active",
+          "project": "P3-level4-ai-team",
+          "action_1line": "작성 AI와 검토 AI를 분리해 CrossCheck와 반론·판단 근거를 모의하는 Level 3~4 연결 패턴",
+          "one_liner": "Claude Code에 Gemini를 붙이면 두 AI가 한 팀: Claude가 쓰고 Gemini가 검토하고 Claude가 고침. '제미나이 의견도 물어봐줘' 한마디면 됨. 개인 구글 계정으로 무료 시작.",
+          "url": "https://www.instagram.com/p/Dgzuaq-E1MQ/",
+          "file": "clips/021-claude-code-gemini-team.md",
+          "stale": true
+        }
+      ]
+    }
+  ],
+  "reference_index": [
+    {
+      "id": "067",
+      "title": "AI 공부 시작법 — 유료 강의 말고 긴 무료 강의 하나를 끝까지 따라 하기 (진용성 \"클로드의 모든 것\")",
+      "date_saved": "2026-12-31",
+      "category": "AI",
+      "tags": "[claude, learning, vibe-coding, beginner, free-course]",
+      "file": "clips/067-claude-masterclass-free-course.md"
+    },
+    {
+      "id": "065",
+      "title": "마케터 커리어의 축이 바뀐다 — 엔지니어형 vs 인플루언서형, 중간 콘텐츠 마케터의 위기",
+      "date_saved": "2026-12-30",
+      "category": "Marketing",
+      "tags": "[marketing-career, marketing-engineer, automation, content-marketing]",
+      "file": "clips/065-marketer-career-two-types.md"
+    },
+    {
+      "id": "064",
+      "title": "마케팅 엔지니어 — 캠페인을 만드는 사람이 아니라, 캠페인이 만들어지는 구조를 만드는 마케터",
+      "date_saved": "2026-12-30",
+      "category": "Marketing",
+      "tags": "[marketing-engineer, ai-agents, automation, marketing-strategy]",
+      "file": "clips/064-marketing-engineer-structure.md"
+    },
+    {
+      "id": "061",
+      "title": "AI 넷이 단톡방에서 회의한다 — Antigravity CLI로 Gemini·Claude를 Muse VM에 연결하는 법",
+      "date_saved": "2026-12-29",
+      "category": "AI",
+      "tags": "[ai-team, group-chat, antigravity, cli, gemini, claude]",
+      "file": "clips/061-ai-team-group-chat-antigravity-cli.md"
+    },
+    {
+      "id": "058",
+      "title": "2027년 릴스 조회수는 더 떨어진다 — 공급 폭증 시대엔 양보다 뭘 올리느냐",
+      "date_saved": "2026-12-29",
+      "category": "marketing",
+      "tags": "[reels, reach-decline, content-strategy, promo]",
+      "file": "clips/058-reels-views-decline-2027.md"
+    },
+    {
+      "id": "054",
+      "title": "Claude × 인스타그램 릴스 자동화 가이드 — Otto 커넥터 + 메가 프롬프트로 일주일치 릴스 기획",
+      "date_saved": "2026-12-29",
+      "category": "marketing",
+      "tags": "[claude, instagram-reels, automation, mega-prompt, otto-connector, content-planning]",
+      "file": "clips/054-claude-instagram-reels-otto-mega-prompt.md"
+    },
+    {
+      "id": "053",
+      "title": "인스타그램 알고리즘은 누가 바이럴될지 어떻게 결정하나 — 10가지 메커니즘으로 내 게시물 분석하기",
+      "date_saved": "2026-12-29",
+      "category": "marketing",
+      "tags": "[instagram-algorithm, virality, content-strategy, ai-analysis-prompt]",
+      "file": "clips/053-instagram-algorithm-virality.md"
+    },
+    {
+      "id": "052",
+      "title": "클로드 토큰 아끼는 무료 도구 5개 — Pro 플랜으로 충분하게",
+      "date_saved": "2026-12-29",
+      "category": "AI",
+      "tags": "[insight, ai]",
+      "file": "clips/052-claude-free-tools-token-saving.md"
+    },
+    {
+      "id": "049",
+      "title": "AI 잘 쓰는 애들의 5가지 습관",
+      "date_saved": "2026-12-26",
+      "category": "AI",
+      "tags": "[insight, ai]",
+      "file": "clips/049-ai-power-user-five-habits.md"
+    },
+    {
+      "id": "045",
+      "title": "바이럴 마케팅의 본질 — 한 고객이 다른 고객에게 팔아 주는가",
+      "date_saved": "2026-12-24",
+      "category": "Marketing",
+      "tags": "[insight, marketing]",
+      "file": "clips/045-musk-viral-marketing-essence.md"
+    },
+    {
+      "id": "043",
+      "title": "윈도우에서 맥북으로 넘어온 AI 사용자를 위한 앱 6개",
+      "date_saved": "2026-12-20",
+      "category": "AI",
+      "tags": "[insight, marketing]",
+      "file": "clips/043-mac-apps-for-ai.md"
+    },
+    {
+      "id": "042",
+      "title": "Elara 에이전트 7회 학습표 — marketing-brief에 붙여 배우기",
+      "date_saved": "2026-12-16",
+      "category": "Marketing",
+      "tags": "[insight, marketing, ai-agent, learning-plan, claude-code, marketing-brief]",
+      "file": "clips/042-agent-learning-plan.md"
+    },
+    {
+      "id": "040",
+      "title": "AI 에이전트 처음부터 배우는 7단계 — 무료 공식 강의 순서",
+      "date_saved": "2026-12-16",
+      "category": "Marketing",
+      "tags": "[insight, marketing, ai-agent, learning-path, claude-code, mcp, automation]",
+      "file": "clips/040-ai-agent-learning-7-steps.md"
+    },
+    {
+      "id": "036",
+      "title": "AI는 채팅창 밖으로 나와 작업 표면이 된다 — 첫 CLI는 marketing-brief",
+      "date_saved": "2026-12-15",
+      "category": "Marketing",
+      "tags": "[insight, marketing, artisan, cli, widget, skydive, marketing-brief]",
+      "file": "clips/036-ai-work-surface-marketing-brief-cli.md"
+    },
+    {
+      "id": "034",
+      "title": "클로드가 홈 화면 위젯을 뚝딱 만든다 — 설명하면 작은 작업 표면이 된다",
+      "date_saved": "2026-12-15",
+      "category": "Marketing",
+      "tags": "[insight, marketing, claude, widget, android, iphone]",
+      "file": "clips/034-claude-home-screen-widgets.md"
+    },
+    {
+      "id": "033",
+      "title": "MCP를 버리고 CLI를 써라 — 반복 작업은 작은 명령으로",
+      "date_saved": "2026-12-15",
+      "category": "Marketing",
+      "tags": "[insight, marketing, cli, mcp, claude-code]",
+      "file": "clips/033-mcp-vs-cli.md"
+    },
+    {
+      "id": "019",
+      "title": "AI 수용도와 의심 — 브랜드 마케팅이 AI 사용 정도를 바꾼다",
+      "date_saved": "2026-12-10",
+      "category": "Marketing",
+      "tags": "[insight, marketing]",
+      "file": "clips/019-ai-acceptance-brand-marketing.md"
+    },
+    {
+      "id": "018",
+      "title": "깃허브 별 33만 개 클로드 플러그인 Superpowers",
+      "date_saved": "2026-12-10",
+      "category": "Marketing",
+      "tags": "[insight, marketing]",
+      "file": "clips/018-claude-superpowers-plugin.md"
+    },
+    {
+      "id": "016",
+      "title": "혼자 마케팅팀 굴리는 AI 에이전트 37개 — GitHub contains-studio/agents",
+      "date_saved": "2026-12-09",
+      "category": "Marketing",
+      "tags": "[insight, marketing]",
+      "file": "clips/016-ai-agents-37-marketing-team.md"
+    },
+    {
+      "id": "014",
+      "title": "클로드, 플러그인을 팀처럼 붙여 쓰는 구조로 바뀌었다",
+      "date_saved": "2026-12-08",
+      "category": "Marketing",
+      "tags": "[insight, marketing]",
+      "file": "clips/014-claude-plugins-as-team.md"
+    },
+    {
+      "id": "013",
+      "title": "Monid Free Social API: Reddit·TikTok·YouTube 데이터 무료 수집·분석",
+      "date_saved": "2026-12-08",
+      "category": "Marketing",
+      "tags": "[insight, marketing]",
+      "file": "clips/013-monid-free-social-api.md"
+    },
+    {
+      "id": "003",
+      "title": "Obsidian을 Claude에 연결하는 법",
+      "date_saved": "2026-12-04",
+      "category": "Marketing",
+      "tags": "[insight, marketing]",
+      "file": "clips/003-obsidian-claude-connect.md"
+    },
+    {
+      "id": "001",
+      "title": "이제 클로드에서 제미나이를 쓸수있대",
+      "date_saved": "2026-12-04",
+      "category": "Marketing",
+      "tags": "[insight, marketing]",
+      "file": "clips/001-claude-gemini-now-available.md"
+    }
+  ]
+}

@@ -6,8 +6,9 @@ platform: "other"
 url: "https://www.threads.com/@choi.openai/post/Dgsb9Zvj3Kw"
 date_saved: 2026-12-08
 favorite: false
-status: "to_watch"
+status: reference
 tags: [insight, marketing]
+project: none
 ---
 
 # Monid Free Social API: Reddit·TikTok·YouTube 데이터 무료 수집·분석

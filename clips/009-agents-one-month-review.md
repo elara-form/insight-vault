@@ -6,8 +6,9 @@ platform: "other"
 url: "https://www.threads.com/@in.dreamer/post/Dgr3y_tEwzf"
 date_saved: 2026-12-08
 favorite: false
-status: "to_watch"
+status: archived
 tags: [insight, marketing]
+project: none
 ---
 
 # 각종 에이전트(피클, 뮤즈, 인스팅트, 닷츠, 그록봇) 한 달 굴려본 후기

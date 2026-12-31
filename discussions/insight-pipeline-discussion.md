@@ -41,3 +41,21 @@ Elara가 링크를 보내면 리뷰와 Insight Vault 저장이 한 번에, 빠�
 - 품질: 원문 링크와 원 게시물 링크를 둘 다 남긴다. 리드 마그넷·홍보성 게시물은 tags에 promo를 단다.
 - 형식: 클립 frontmatter에 source(auto/manual)와 type(clip/note) 필드를 추가한다.
 - 합의일: 2026-12-29 (Elara 지시로 즉시 적용)
+
+---
+
+## v2 개정 (2026-12-31) — Push → Pull 전환
+
+v1(수집 속도 최적화) 적용 결과 27일간 67개(`status: to_watch` 100%)가 적체되고, UI 과적 및 대 전제 괴리로 결과물 전환이 막히는 병목이 확인되어 파이프라인을 v2로 전환한다. 상세 규약은 [`PIPELINE.md`](../PIPELINE.md)와 [`PREMISE.md`](../PREMISE.md)를 따른다.
+
+### 변경된 역할 계약
+- **나비스 (Muse)**:
+  - 저장 전 반드시 `PREMISE.md`(진행 중 AX 슬롯 P1~P3)를 대조한다.
+  - `status: to_watch` 대신 `active` / `reference` / `archived` / `spec` 중 하나로 분류해 저장한다.
+  - 인스타 자동 동기화 기본값은 `status: reference`(1면 비노출)로 두고, P1~P3에 직결될 때만 `status: active`, `project`, `action_1line`을 채운다.
+  - 저장 후 `python3 scripts/build_feed.py`로 `data/widget-feed.json`을 갱신한다.
+- **Claude Duet**:
+  - 전체 67개 원석 대신 `data/widget-feed.json`(`PREMISE.md` + `status: active` 최대 15개)을 기본 입력으로 사용한다.
+  - 1면 카드는 **프로젝트 배지 + 제목 1줄 + `action_1line`(효용 1줄) + `써먹음`/`창고로` 버튼**으로 제한하고, 요약·용어·프롬프트·메모는 클릭 시 상세 서랍에만 노출한다.
+  - 14일 이상 미적용된 `active` 클립은 자동으로 `reference`로 강등 제안한다.
+

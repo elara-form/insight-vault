@@ -6,8 +6,10 @@ platform: "other"
 url: "https://www.instagram.com/p/Dgrri5PiMNu/"
 date_saved: 2026-12-11
 favorite: true
-status: "to_watch"
+status: active
 tags: [insight, marketing]
+project: P2-level23-video-pipeline
+action_1line: "고정 순서(컷·자막·렌더링)는 코드로, 판단 지점(훅·톤·승인)만 에이전트로 분리(Level 2 핵심)"
 ---
 
 # 앤트로픽 에이전트 운영 절차 5단계 13스텝 — 아이디어에서 실제 운영까지

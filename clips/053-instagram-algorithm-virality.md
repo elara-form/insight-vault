@@ -6,8 +6,9 @@ platform: "x"
 url: "https://x.com/Marcelohol2k/status/2137669925762224352"
 date_saved: 2026-12-29
 favorite: false
-status: "to_watch"
+status: reference
 tags: [instagram-algorithm, virality, content-strategy, ai-analysis-prompt]
+project: none
 ---
 
 # 인스타그램 알고리즘은 누가 바이럴될지 어떻게 결정하나 — 10가지 메커니즘으로 내 게시물 분석하기

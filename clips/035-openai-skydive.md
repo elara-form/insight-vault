@@ -6,8 +6,9 @@ platform: other
 url: "https://www.instagram.com/p/Dg9hTnaowpL/"
 date_saved: 2026-12-15
 favorite: false
-status: to_watch
+status: archived
 tags: [insight, marketing, openai, skydive, computer-use, accessibility]
+project: none
 ---
 
 # OpenAI Skydive — 화면을 실시간으로 보며 컴퓨터를 조작한다

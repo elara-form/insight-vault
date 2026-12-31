@@ -6,8 +6,9 @@ platform: "instagram + notion"
 url: "https://yongk.notion.site/Claude-43247642a71381c9ad19ea5966facce8"
 date_saved: 2026-12-29
 favorite: false
-status: "to_watch"
+status: reference
 tags: [claude, instagram-reels, automation, mega-prompt, otto-connector, content-planning]
+project: none
 ---
 
 # Claude × 인스타그램 릴스 자동화 가이드 — Otto 커넥터 + 메가 프롬프트로 일주일치 릴스 기획

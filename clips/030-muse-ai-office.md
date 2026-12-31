@@ -6,8 +6,9 @@ platform: "other"
 url: "https://www.threads.com/@e_glory_design/post/Dg6OhP_kuVU"
 date_saved: 2026-12-13
 favorite: false
-status: "to_watch"
+status: archived
 tags: [insight, marketing]
+project: none
 ---
 
 # 뮤즈로 에이전트 AI 사무실 만들기 — MCP는 클로드, 운영은 뮤즈

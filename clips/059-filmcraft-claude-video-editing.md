@@ -6,10 +6,12 @@ platform: "instagram"
 url: "https://www.instagram.com/reel/DhhVdtMBY7I/"
 date_saved: 2026-12-29
 favorite: false
-status: "to_watch"
+status: active
 source: manual
 type: clip
 tags: [claude, video-editing, filmcraft, promo]
+project: P2-level23-video-pipeline
+action_1line: "클로드 단독 편집 대신 무료 편집 툴을 연동해 일관된 영상 퀄리티를 뽑는 자동화 실행(Level 3)"
 ---
 
 # 클로드만으로 편집하면 밋밋하다 — 무료 편집 툴을 연동해야 퀄리티가 나온다

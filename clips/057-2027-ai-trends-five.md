@@ -6,10 +6,11 @@ platform: "instagram"
 url: "https://www.instagram.com/p/DhaP75EDwdl/"
 date_saved: 2026-12-29
 favorite: false
-status: "to_watch"
+status: archived
 source: manual
 type: clip
 tags: [ai, trends, agent, physical-ai, stablecoin]
+project: none
 ---
 
 # 2027년 주목할 AI 트렌드 5가지 — 에이전트·피지컬 AI·전력/반도체·보안·스테이블코인

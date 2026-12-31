@@ -6,10 +6,12 @@ platform: "youtube"
 url: "https://www.youtube.com/watch?v=G2B0YWuJUgI"
 date_saved: 2026-12-29
 favorite: false
-status: "to_watch"
+status: active
 source: manual
 type: clip
 tags: [claude, prompting, anthropic, evals, agents]
+project: P1-level1-manual
+action_1line: "내 기준과 실패 모드를 평가 체크리스트(eval)로 명문화해 AI 업무 이해도를 디버깅하기"
 ---
 
 # The Prompting Playbook 원본 강연 정리 — Margot van Laar (Anthropic), Code with Claude London

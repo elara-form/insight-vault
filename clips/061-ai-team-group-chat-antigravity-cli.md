@@ -6,10 +6,11 @@ platform: "instagram"
 url: "https://www.instagram.com/reel/DhNYydZSWmf/"
 date_saved: 2026-12-29
 favorite: false
-status: "to_watch"
+status: reference
 source: manual
 type: clip
 tags: [ai-team, group-chat, antigravity, cli, gemini, claude]
+project: none
 ---
 
 # AI 넷이 단톡방에서 회의한다 — Antigravity CLI로 Gemini·Claude를 Muse VM에 연결하는 법

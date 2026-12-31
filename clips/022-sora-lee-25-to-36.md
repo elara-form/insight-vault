@@ -6,8 +6,9 @@ platform: "reel"
 url: "https://www.instagram.com/reel/DgwweEBy78E/"
 date_saved: 2026-12-11
 favorite: false
-status: "to_watch"
+status: archived
 tags: [insight, marketing]
+project: none
 ---
 
 # 25세부터 36세까지 — 이혼·사고를 지나 K-뷰티 창업자가 되기까지

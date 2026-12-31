@@ -6,10 +6,12 @@ platform: "instagram"
 url: "https://www.instagram.com/reel/DhkSdv9hzyM/"
 date_saved: 2026-12-30
 favorite: false
-status: "to_watch"
+status: active
 source: manual
 type: clip
 tags: [claude, video-editing, subtitles, typography, filmcraft, promo]
+project: P1-level1-manual
+action_1line: "자간 -7%, 획 1.5px, 줄간격 1.05배 등 감각적 기준을 수치화해 Git 매뉴얼(CLAUDE.md)에 고정"
 ---
 
 # 같은 폰트인데 자막만 밤티 나는 이유 — 폰트가 아니라 간격·획·그림자·굵기 5가지

@@ -6,8 +6,11 @@ platform: other
 url: "https://muse.ai"
 date_saved: 2026-12-16
 favorite: true
-status: to_watch
+status: spec
 tags: [insight, marketing, ai-team, agent, role-map, approval, marketing-brief]
+project: P3-level4-ai-team
+type: note
+action_1line: "현재 AI 팀 배석 가설(조율·제작·검토·최종승인) — P1·P2 실전 후 강약점·역설 역할로 고도화할 기준표"
 ---
 
 # Elara AI 팀 역할표 — 조율, 코딩, 검토, 최종 승인 나누기

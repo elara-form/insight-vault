@@ -6,10 +6,11 @@ platform: "threads"
 url: "https://www.threads.com/@winech/post/DhjZYyED4Ht"
 date_saved: 2026-12-30
 favorite: false
-status: "to_watch"
+status: reference
 source: manual
 type: clip
 tags: [marketing-engineer, ai-agents, automation, marketing-strategy]
+project: none
 ---
 
 # 마케팅 엔지니어 — 캠페인을 만드는 사람이 아니라, 캠페인이 만들어지는 구조를 만드는 마케터

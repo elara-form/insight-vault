@@ -6,8 +6,9 @@ platform: "other"
 url: "https://www.instagram.com/p/DgfOBrQE-S-/"
 date_saved: 2026-12-11
 favorite: false
-status: "to_watch"
+status: archived
 tags: [insight, marketing]
+project: none
 ---
 
 # AI 단톡방 가이드 — GPT·Claude·Gemini·Pickle·Genspark를 한 채팅에

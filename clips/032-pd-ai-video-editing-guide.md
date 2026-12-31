@@ -6,8 +6,10 @@ platform: other
 url: "https://stealth-objective-edd.notion.site/PD-AI-429f1129a85581febab7ff558ac876a5"
 date_saved: 2026-12-14
 favorite: false
-status: to_watch
+status: active
 tags: [insight, marketing]
+project: P1-level1-manual
+action_1line: "내 편집 스타일·판단 기준을 AI에게 가르치고, 수정한 지점을 다음 규칙으로 누적하는 매뉴얼화 원칙"
 ---
 
 # 유튜브 PD가 만든 편집 AI 자동화 가이드 — 내 편집 스타일을 AI에게 가르치기

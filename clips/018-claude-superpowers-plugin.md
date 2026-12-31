@@ -6,8 +6,9 @@ platform: "other"
 url: "https://www.instagram.com/p/DgwJL4YASfi/"
 date_saved: 2026-12-10
 favorite: false
-status: "to_watch"
+status: reference
 tags: [insight, marketing]
+project: none
 ---
 
 # 깃허브 별 33만 개 클로드 플러그인 Superpowers

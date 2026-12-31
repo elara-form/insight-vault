@@ -6,8 +6,10 @@ platform: "other"
 url: "https://www.instagram.com/p/Dgzuaq-E1MQ/"
 date_saved: 2026-12-11
 favorite: false
-status: "to_watch"
+status: active
 tags: [insight, marketing]
+project: P3-level4-ai-team
+action_1line: "작성 AI와 검토 AI를 분리해 CrossCheck와 반론·판단 근거를 모의하는 Level 3~4 연결 패턴"
 ---
 
 # 클로드가 쓰고 제미나이가 검토한다 — Claude Code + Gemini 한 팀

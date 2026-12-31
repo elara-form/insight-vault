@@ -6,8 +6,9 @@ platform: "other"
 url: "https://www.chosun.com/economy/tech_it/2026/12/13/OZJ66GTD6ZEOXGSMFEK37POS5I/"
 date_saved: 2026-12-13
 favorite: false
-status: "to_watch"
+status: archived
 tags: [insight, marketing]
+project: none
 ---
 
 # GPT에 일 시키려고 제미나이를 팀장으로 뽑았다 — 경쟁사 모델 섞어 쓰는 AI 분업

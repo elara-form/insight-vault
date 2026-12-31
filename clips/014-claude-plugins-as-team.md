@@ -6,8 +6,9 @@ platform: "other"
 url: "https://www.instagram.com/p/DgpcmpxmVKa/"
 date_saved: 2026-12-08
 favorite: false
-status: "to_watch"
+status: reference
 tags: [insight, marketing]
+project: none
 ---
 
 # 클로드, 플러그인을 팀처럼 붙여 쓰는 구조로 바뀌었다

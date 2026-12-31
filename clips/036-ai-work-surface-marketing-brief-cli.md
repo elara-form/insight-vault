@@ -6,8 +6,10 @@ platform: other
 url: "https://muse.ai"
 date_saved: 2026-12-15
 favorite: true
-status: to_watch
+status: reference
 tags: [insight, marketing, artisan, cli, widget, skydive, marketing-brief]
+project: none
+type: note
 ---
 
 # AI는 채팅창 밖으로 나와 작업 표면이 된다 — 첫 CLI는 marketing-brief

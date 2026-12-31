@@ -6,8 +6,9 @@ platform: "other"
 url: "https://www.instagram.com/p/DgruaJqHyR-/"
 date_saved: 2026-12-08
 favorite: false
-status: "to_watch"
+status: archived
 tags: [insight, marketing]
+project: none
 ---
 
 # 구글이 나 대신 24시간 일하는 AI 비서를 무료로 풀었습니다 — 제미나이 태스크

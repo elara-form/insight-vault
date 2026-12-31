@@ -6,8 +6,9 @@ platform: reel
 url: "https://www.instagram.com/p/Dg_793zFleP/"
 date_saved: 2026-12-16
 favorite: false
-status: to_watch
+status: archived
 tags: [insight, marketing, gemini-agent, google, ai-assistant, canada]
+project: none
 ---
 
 # Gemini Agent — 캐나다에도 열린 구글 AI 비서

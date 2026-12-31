@@ -6,8 +6,10 @@ platform: "reel"
 url: "https://www.instagram.com/reel/DggsF9BhQ0Z/"
 date_saved: 2026-12-05
 favorite: false
-status: "to_watch"
+status: active
 tags: [insight, marketing]
+project: P2-level23-video-pipeline
+action_1line: "매번 편집 요청 대신 계획 파일만 바꿔 자동 렌더링하는 재사용 편집 프로그램화(Level 3)"
 ---
 
 # 클로드한테 영상편집 시키지 마세요

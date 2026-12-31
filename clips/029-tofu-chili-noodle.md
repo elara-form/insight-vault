@@ -6,8 +6,9 @@ platform: "reel"
 url: "https://www.instagram.com/reel/DgyaciazL0C/"
 date_saved: 2026-12-13
 favorite: false
-status: "to_watch"
+status: archived
 tags: [insight, marketing]
+project: none
 ---
 
 # 두부칠라누들 — 두부·땅콩버터 소스에 칠리오일, 콩단백면 다이어트 레시피

@@ -6,10 +6,11 @@ platform: "youtube"
 url: "https://www.youtube.com/watch?v=eKasugoHjj4"
 date_saved: 2026-12-31
 favorite: false
-status: "to_watch"
+status: reference
 source: manual
 type: clip
 tags: [claude, learning, vibe-coding, beginner, free-course]
+project: none
 ---
 
 # AI 공부 시작법 — 유료 강의 말고 긴 무료 강의 하나를 끝까지 따라 하기 (진용성 "클로드의 모든 것")

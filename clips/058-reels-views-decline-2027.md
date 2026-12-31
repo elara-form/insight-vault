@@ -6,10 +6,11 @@ platform: "instagram"
 url: "https://www.instagram.com/reel/DhZFuAeSH6K/"
 date_saved: 2026-12-29
 favorite: false
-status: "to_watch"
+status: reference
 source: manual
 type: clip
 tags: [reels, reach-decline, content-strategy, promo]
+project: none
 ---
 
 # 2027년 릴스 조회수는 더 떨어진다 — 공급 폭증 시대엔 양보다 뭘 올리느냐

@@ -6,8 +6,10 @@ platform: other
 url: "https://muse.ai"
 date_saved: 2026-12-16
 favorite: true
-status: to_watch
+status: reference
 tags: [insight, marketing, ai-agent, learning-plan, claude-code, marketing-brief]
+project: none
+type: note
 ---
 
 # Elara 에이전트 7회 학습표 — marketing-brief에 붙여 배우기

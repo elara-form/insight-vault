@@ -6,8 +6,9 @@ platform: "other"
 url: "https://www.instagram.com/p/DgcOMMiElzG/"
 date_saved: 2026-12-08
 favorite: false
-status: "to_watch"
+status: archived
 tags: [insight, marketing]
+project: none
 ---
 
 # 챗GPT 글 읽기 힘들면, 네온에 아스트라 좀 쌈 싸 드셔보셔유 — GPT-6.2 아스트라 × 제미나이 4 네온 듀오 조합

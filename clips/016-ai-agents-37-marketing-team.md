@@ -6,8 +6,9 @@ platform: "other"
 url: "https://www.instagram.com/p/Dgpbqg8kqNu/"
 date_saved: 2026-12-09
 favorite: false
-status: "to_watch"
+status: reference
 tags: [insight, marketing]
+project: none
 ---
 
 # 혼자 마케팅팀 굴리는 AI 에이전트 37개 — GitHub contains-studio/agents

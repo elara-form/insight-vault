@@ -6,10 +6,11 @@ platform: "instagram"
 url: "https://www.instagram.com/reel/DhZ36nahamj/"
 date_saved: 2026-12-29
 favorite: false
-status: "to_watch"
+status: archived
 source: manual
 type: clip
 tags: [claude, planner, widget, promo]
+project: none
 ---
 
 # 2027년에 하고 싶은 걸 말했더니 클로드가 플래너를 만들어줬다

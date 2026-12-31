@@ -2,15 +2,21 @@
 
 Elara가 저장한 인사이트 클립 모음입니다. 이 폴더를 그대로 Obsidian vault에 넣거나, git 저장소에 올려서 쓸 수 있습니다.
 
-내보낸 날짜: 2026-12-30
+내보낸 날짜: 2026-12-31
 
-총 67개 클립, 최신순.
+총 67개 클립 (Pull 파이프라인 v2 · Level 1~4 기준: **`spec` 1 · `active` 13** / `reference` 23 · `archived` 30).
+
+## Pipeline v2 핵심 문서 (Pull 기반)
+
+- **현재 대 전제 (진행 중 AX 슬롯 WIP=3)**: [PREMISE.md](./PREMISE.md)
+- **파이프라인 v2 규약 (나비스 × Claude Duet)**: [PIPELINE.md](./PIPELINE.md)
+- **위젯·대시보드용 초경량 피드**: [data/widget-feed.json](./data/widget-feed.json) (`python3 scripts/build_feed.py`로 갱신)
 
 ## 자동 동기화
 
 - 소스: Instagram `@elara_j_park` 저장 목록. 2026-12-14 19:10 (Toronto) 이후 새로 저장한 게시물만 추가합니다. 그 전에 저장한 887개는 제외합니다.
 - 확인 시간: 매일 약 01:47, 07:47, 13:47, 19:47 (America/Toronto), 6시간마다.
-- AI·마케팅으로 분류된 새 게시물마다 `clips/`에 마크다운 파일 하나를 만들고, 이 README 목록에도 추가합니다. 개인 게시물은 올리지 않습니다. 이미 있는 URL은 중복으로 넣지 않습니다.
+- v2 규칙: 자동 동기화 클립은 기본 `status: reference`(1면 비노출)로 저장하며, `PREMISE.md`의 P1~P3에 직결될 때만 `status: active`와 `action_1line`을 부여합니다. 이미 있는 URL은 중복으로 넣지 않습니다.
 - Insight Space에는 더 이상 저장하지 않습니다. 기존 클립 001–031은 그대로 둡니다.
 - 업로드는 건별 승인 없이 바로 진행합니다. (2026-12-26 Elara 지시로 변경)
 

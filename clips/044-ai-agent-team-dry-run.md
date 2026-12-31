@@ -6,8 +6,10 @@ platform: "x"
 url: "https://x.com/hayatomaruu/status/2134360303446224981"
 date_saved: 2026-12-20
 favorite: false
-status: to_watch
+status: active
 tags: [insight, marketing]
+project: P3-level4-ai-team
+action_1line: "P2 실전 전 작은 드라이런과 주간 AI 팀 규칙·강약점 리뷰 2가지 도입"
 ---
 
 ## 핵심 한 줄

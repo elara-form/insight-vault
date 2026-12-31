@@ -6,8 +6,9 @@ platform: reel
 url: "https://www.instagram.com/reel/Dg9sXW0PKoP/"
 date_saved: 2026-12-15
 favorite: false
-status: to_watch
+status: reference
 tags: [insight, marketing, cli, mcp, claude-code]
+project: none
 ---
 
 # MCP를 버리고 CLI를 써라 — 반복 작업은 작은 명령으로

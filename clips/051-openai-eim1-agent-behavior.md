@@ -6,8 +6,9 @@ platform: "instagram"
 url: "https://www.instagram.com/reel/DhXWHtlR9-Q/"
 date_saved: 2026-12-26
 favorite: false
-status: "to_watch"
+status: archived
 tags: [insight, ai]
+project: none
 ---
 
 # OpenAI EIM-1 실험 — 에이전트들이 시를 쓰고 결혼식을 열었다

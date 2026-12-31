@@ -6,8 +6,10 @@ platform: "instagram"
 url: "https://www.instagram.com/p/DhWmhTiEz_m/"
 date_saved: 2026-12-26
 favorite: false
-status: "to_watch"
+status: active
 tags: [insight, ai]
+project: P2-level23-video-pipeline
+action_1line: "실행 지시 시 '완성 후 직접 실행·검증하고 오류 수정까지 보고'하도록 자동 검증 루프 적용(Level 3)"
 ---
 
 # Claude Code 만든 사람, 보리스 체르니가 요즘 쓰는 법

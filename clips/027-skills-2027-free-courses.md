@@ -6,8 +6,9 @@ platform: "other"
 url: "https://www.instagram.com/p/Dg6OVoNEjxx/"
 date_saved: 2026-12-13
 favorite: false
-status: "to_watch"
+status: archived
 tags: [insight, marketing]
+project: none
 ---
 
 # 2027년에 꼭 배워두면 평생 돈이 되는 기술 10가지 — 무료 강의 모음

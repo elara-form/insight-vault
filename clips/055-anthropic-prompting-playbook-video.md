@@ -6,10 +6,11 @@ platform: "x"
 url: "https://x.com/Grow_withAI/status/2137722030564966431"
 date_saved: 2026-12-29
 favorite: false
-status: "to_watch"
+status: archived
 source: manual
 type: clip
 tags: [claude, prompting, anthropic, playbook]
+project: none
 ---
 
 # Anthropic 프롬프팅 플레이북 영상 — "공개될 게 아니었다"는 후킹으로 포장된 Code with Claude 강연

@@ -6,8 +6,9 @@ platform: other
 url: "https://www.instagram.com/p/Dg9N0Ujkaty/"
 date_saved: 2026-12-15
 favorite: false
-status: to_watch
+status: reference
 tags: [insight, marketing, claude, widget, android, iphone]
+project: none
 ---
 
 # 클로드가 홈 화면 위젯을 뚝딱 만든다 — 설명하면 작은 작업 표면이 된다

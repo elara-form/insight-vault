@@ -6,8 +6,9 @@ platform: "other"
 url: "https://free.promptwhatstudio.com/ai-tools-8"
 date_saved: 2026-12-08
 favorite: false
-status: "to_watch"
+status: archived
 tags: [insight, marketing]
+project: none
 ---
 
 # 매일 사용하는 AI 툴 8가지 · 맡기는 일과 이어서 사용하는 순서

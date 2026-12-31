@@ -6,8 +6,9 @@ platform: "reel"
 url: "https://www.instagram.com/reel/Dgrr8ShvQHe/"
 date_saved: 2026-12-08
 favorite: false
-status: "to_watch"
+status: archived
 tags: [insight, marketing]
+project: none
 ---
 
 # 요즘 핫한 AI 비서 피클, 클로드 코드로 만드는 법

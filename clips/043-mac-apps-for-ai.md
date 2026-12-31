@@ -6,8 +6,9 @@ platform: "threads"
 url: "https://www.threads.com/@ai_tusol/post/DhKtzo_GPiv"
 date_saved: 2026-12-20
 favorite: false
-status: to_watch
+status: reference
 tags: [insight, marketing]
+project: none
 ---
 
 ## 핵심 한 줄

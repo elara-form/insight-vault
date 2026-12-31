@@ -6,8 +6,9 @@ platform: "other"
 url: "https://www.instagram.com/p/DgoaWO4o_dm/"
 date_saved: 2026-12-07
 favorite: false
-status: "to_watch"
+status: archived
 tags: [insight, marketing]
+project: none
 ---
 
 # Juice-1: AI한테 디자인 '취향'을 학습시킨 첫 모델

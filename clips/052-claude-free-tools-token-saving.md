@@ -6,8 +6,9 @@ platform: "instagram"
 url: "https://www.instagram.com/reel/Dhez140zQbL/"
 date_saved: 2026-12-29
 favorite: false
-status: "to_watch"
+status: reference
 tags: [insight, ai]
+project: none
 ---
 
 # 클로드 토큰 아끼는 무료 도구 5개 — Pro 플랜으로 충분하게

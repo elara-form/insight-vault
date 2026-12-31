@@ -6,8 +6,9 @@ platform: "instagram"
 url: "https://www.instagram.com/reel/DhVSrIABNbP/"
 date_saved: 2026-12-26
 favorite: false
-status: "to_watch"
+status: reference
 tags: [insight, ai]
+project: none
 ---
 
 # AI 잘 쓰는 애들의 5가지 습관

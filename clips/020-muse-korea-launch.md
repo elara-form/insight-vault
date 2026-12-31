@@ -6,8 +6,9 @@ platform: "other"
 url: "https://www.instagram.com/p/DgwMXFyEugr/"
 date_saved: 2026-12-10
 favorite: false
-status: "to_watch"
+status: archived
 tags: [insight, marketing]
+project: none
 ---
 
 # 메타 AI 에이전트 '뮤즈' 12월 10일 한국 출시 — 활용하기 좋은 25가지 스킬

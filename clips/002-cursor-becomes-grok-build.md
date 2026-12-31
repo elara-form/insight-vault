@@ -6,8 +6,9 @@ platform: "other"
 url: "https://www.instagram.com/p/DgZJ2d6mvbw/"
 date_saved: 2026-12-04
 favorite: false
-status: "to_watch"
+status: archived
 tags: [insight, marketing]
+project: none
 ---
 
 # Cursor becomes Grok Build

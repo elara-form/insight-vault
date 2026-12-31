@@ -6,8 +6,9 @@ platform: reel
 url: "https://www.instagram.com/reel/Dg_dAAVBrtx/"
 date_saved: 2026-12-16
 favorite: false
-status: to_watch
+status: archived
 tags: [insight, marketing, phone-harness, claude-code, automation, approval]
+project: none
 ---
 
 # 폰 하네스 — Claude Code가 폰 앱을 열고 누른다

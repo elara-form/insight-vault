@@ -6,8 +6,9 @@ platform: "instagram"
 url: "https://www.instagram.com/reel/Dg_KKuXO7DW/"
 date_saved: 2026-12-24
 favorite: false
-status: "to_watch"
+status: reference
 tags: [insight, marketing]
+project: none
 ---
 
 # 바이럴 마케팅의 본질 — 한 고객이 다른 고객에게 팔아 주는가

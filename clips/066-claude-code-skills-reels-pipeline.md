@@ -6,10 +6,12 @@ platform: "instagram"
 url: "https://www.instagram.com/p/DhRgfVuHRk8/"
 date_saved: 2026-12-30
 favorite: false
-status: "to_watch"
+status: active
 source: manual
 type: clip
 tags: [claude-code, skills, reels, video-editing, remotion, promo]
+project: P2-level23-video-pipeline
+action_1line: "컷→화면배치→훅→자막(얼굴 위 금지)→음향(-14 LUFS)→표지의 고정 단계 구조(Level 2) 이식"
 ---
 
 # 편집 앱 없이 클로드 코드 스킬 11개로 릴스를 편집하는 파이프라인

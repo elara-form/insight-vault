@@ -6,8 +6,9 @@ platform: "instagram"
 url: "https://www.instagram.com/reel/DhUPXA-xQrn/"
 date_saved: 2026-12-26
 favorite: false
-status: "to_watch"
+status: archived
 tags: [insight, ai]
+project: none
 ---
 
 # OpenAI, 토론토에 첫 캐나다 사무실 연다

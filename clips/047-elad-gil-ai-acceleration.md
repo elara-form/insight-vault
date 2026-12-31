@@ -6,8 +6,9 @@ platform: "instagram"
 url: "https://www.instagram.com/p/DhULnX-mlGJ/"
 date_saved: 2026-12-26
 favorite: false
-status: "to_watch"
+status: archived
 tags: [insight, ai]
+project: none
 ---
 
 # AI가 다음 AI를 만든다 — Elad Gil 전망 요약

@@ -11,7 +11,8 @@ source: manual
 type: clip
 tags: [claude, video-editing, filmcraft, promo]
 project: P2-level23-video-pipeline
-action_1line: "클로드 단독 편집 대신 무료 편집 툴을 연동해 일관된 영상 퀄리티를 뽑는 자동화 실행(Level 3)"
+extract: "클로드 단독 편집이 매번 밋밋하게 흔들리는 문제 해법 — 프리미어급 무료 앱 FilmCraft를 filmcraft-cli로 클로드가 조종하게 붙이는 옵션(HyperFrames와 비교 선택지)"
+skip_check: "리드 매그넷·댓글 DM 구간은 스킵 OK — 체크: 지금 쓰는 HyperFrames/코드 편집만으로 타임라인·효과음 퀄리티가 충분한가? 밋밋하다고 느낄 때만 FilmCraft 연동 검토"
 ---
 
 # 클로드만으로 편집하면 밋밋하다 — 무료 편집 툴을 연동해야 퀄리티가 나온다

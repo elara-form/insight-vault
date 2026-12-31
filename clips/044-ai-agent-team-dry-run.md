@@ -9,7 +9,8 @@ favorite: false
 status: active
 tags: [insight, marketing]
 project: P3-level4-ai-team
-action_1line: "P2 실전 전 작은 드라이런과 주간 AI 팀 규칙·강약점 리뷰 2가지 도입"
+extract: "이미 갖춘 팀(Muse·Claude·Gemini·Elara)에 딱 2개 습관만 추가 — ① 큰 작업 전 5분짜리 작은 드라이런 ② 주 1회 '어느 AI가 뭘 잘하고 틀렸나' 5분 규칙 리뷰"
+skip_check: "GPT 홍보 문구·팀 구조 기본 설명은 100% 스킵 — 체크: 지난주 AI 팀을 돌리며 각 AI의 강점·약점을 1줄이라도 적어둔 로그가 있나? 없으면 주간 5분 리뷰만 도입"
 ---
 
 ## 핵심 한 줄

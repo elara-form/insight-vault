@@ -11,7 +11,8 @@ source: manual
 type: clip
 tags: [claude-code, skills, reels, video-editing, remotion, promo]
 project: P2-level23-video-pipeline
-action_1line: "컷→화면배치→훅→자막(얼굴 위 금지)→음향(-14 LUFS)→표지의 고정 단계 구조(Level 2) 이식"
+extract: "11개 스킬을 다 따라 하지 말고 딱 3개 규칙만 뽑아쓰기 — ① 컷→배치→훅→자막→음향→표지 고정 순서 ② 자막 화면당 2~3단어·얼굴 위 텍스트 절대 금지 ③ 음악은 훅 뒤 시작·-14 LUFS"
+skip_check: "유료 스킬 팩·DM 유도 슬라이드는 100% 스킵 — 체크: 내 영상 편집을 '한 번에 해줘'가 아니라 '컷→자막→음향 고정 순서'로 쪼개 돌리고 있나? 아니면 순서표만 뽑아오기"
 ---
 
 # 편집 앱 없이 클로드 코드 스킬 11개로 릴스를 편집하는 파이프라인

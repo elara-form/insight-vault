@@ -11,6 +11,8 @@ source: manual
 type: clip
 tags: [claude, learning, vibe-coding, beginner, free-course]
 project: none
+extract: "2시간 48분 풀강의 중 내 작업(영상·시각)에 바로 쓰이는 핵심 구간만 발췌 — 00:55:02(핀터레스트 활용) · 01:56:57(Claude Design) · 02:05:05(이미지 생성 후 코드 투입)"
+skip_check: "00:00~00:51(AI/클로드 입문) · 01:16~01:37(Git/CLI 입문)은 스킵 후보 — 체크: 전역 지침 우선순위와 Git 커밋/브랜치 흐름을 10초 설명할 수 있나? 애매하면 01:16 구간만 2배속"
 ---
 
 # AI 공부 시작법 — 유료 강의 말고 긴 무료 강의 하나를 끝까지 따라 하기 (진용성 "클로드의 모든 것")

@@ -9,7 +9,8 @@ favorite: false
 status: active
 tags: [insight, marketing]
 project: P3-level4-ai-team
-action_1line: "작성 AI와 검토 AI를 분리해 CrossCheck와 반론·판단 근거를 모의하는 Level 3~4 연결 패턴"
+extract: "Level 3~4 CrossCheck·반론(역설) 모의의 가장 쉬운 시작법 — Claude 초안에 '제미나이 관점에서 빈틈과 반론을 짚어줘' 한 마디를 붙여 복붙 없이 교차검토 돌리기"
+skip_check: "설치 홍보 멘트는 스킵 OK(이미 Antigravity·Claude 사용 중) — 체크: 지금 매뉴얼이나 영상 기획 초안을 1개 AI한테만 맡기지 않고 '다른 AI의 반론·판단 근거'를 실제로 돌려보고 있나?"
 ---
 
 # 클로드가 쓰고 제미나이가 검토한다 — Claude Code + Gemini 한 팀

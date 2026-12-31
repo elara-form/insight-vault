@@ -11,7 +11,8 @@ source: manual
 type: clip
 tags: [claude, prompting, anthropic, evals, agents]
 project: P1-level1-manual
-action_1line: "내 기준과 실패 모드를 평가 체크리스트(eval)로 명문화해 AI 업무 이해도를 디버깅하기"
+extract: "지침·매뉴얼이 안 먹힐 때 고치는 2가지 기술 — ① role/guidelines/policy/tone을 태그로 분리 ② '기본 통과 / 과거 실패 / AI가 멈출 경계' 3종 체크리스트로 테스트"
+skip_check: "34분 풀영상 정주행은 스킵 OK — 체크: 지침이 안 먹힐 때 '프롬프트를 통째로 새로 쓰기' 대신 '실패 사례 3개를 놓고 태그부터 정리'해 본 적 있나? 애매하면 ①② 원칙만 5분 확인"
 ---
 
 # The Prompting Playbook 원본 강연 정리 — Margot van Laar (Anthropic), Code with Claude London

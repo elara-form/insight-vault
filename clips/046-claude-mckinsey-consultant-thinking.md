@@ -9,7 +9,8 @@ favorite: false
 status: active
 tags: [insight, ai]
 project: P1-level1-manual
-action_1line: "AI에게 답만 묻지 말고 내 판단 근거와 문제 구조화 프레임을 먼저 학습시키는 방법"
+extract: "기획안·판단을 바로 쓰게 하지 않고 '문제 쪼개기 → 가설 세우기 → 판단 근거 확인' 순서를 먼저 밟게 만드는 질문 틀 1개"
+skip_check: "캐러셀 감상평·댓글은 스킵 OK — 체크: AI에게 판단을 시킬 때 내 '판단 근거 순서'를 단계로 지정해 본 적 있나? 아직이면 Threads 원글의 단계 표만 1분 훑기"
 ---
 
 # 클로드로 맥킨지 컨설턴트처럼 생각하는 법

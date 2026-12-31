@@ -9,7 +9,8 @@ favorite: false
 status: active
 tags: [insight, marketing]
 project: P2-level23-video-pipeline
-action_1line: "매번 편집 요청 대신 계획 파일만 바꿔 자동 렌더링하는 재사용 편집 프로그램화(Level 3)"
+extract: "매번 '이 영상 편집해 줘'라고 시키지 말고, 재사용 가능한 편집 스크립트 1개를 만든 뒤 2편부터는 '계획 파일(자막·장면 목록)'만 바꿔 자동 렌더링하는 발상"
+skip_check: "유튜브 쇼츠 대량 업로드 얘기는 스킵 OK — 체크: 두 번째 영상을 만들 때 처음부터 다시 지시하고 있나, 아니면 1편 스크립트에 입력 파일만 갈아끼우고 있나?"
 ---
 
 # 클로드한테 영상편집 시키지 마세요

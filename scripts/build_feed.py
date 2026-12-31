@@ -147,7 +147,8 @@ def main() -> None:
         title = fm.get("title", p.stem)
         date_saved = fm.get("date_saved", "")
         url = fm.get("url", "")
-        action_1line = fm.get("action_1line", "")
+        extract = fm.get("extract", "") or fm.get("action_1line", "")
+        skip_check = fm.get("skip_check", "")
         one_liner = extract_one_liner(body)
 
         stats["total"] += 1
@@ -162,7 +163,8 @@ def main() -> None:
             "date_saved": date_saved,
             "status": status,
             "project": project,
-            "action_1line": action_1line or one_liner,
+            "extract": extract or one_liner,
+            "skip_check": skip_check,
             "one_liner": one_liner,
             "url": url,
             "file": f"clips/{p.name}",
@@ -178,16 +180,19 @@ def main() -> None:
             if project in proj_by_id:
                 proj_by_id[project]["active_clips"].append(entry)
         elif status == "reference":
-            reference_index.append(
-                {
-                    "id": num,
-                    "title": title,
-                    "date_saved": date_saved,
-                    "category": fm.get("category", ""),
-                    "tags": fm.get("tags", ""),
-                    "file": f"clips/{p.name}",
-                }
-            )
+            ref_item = {
+                "id": num,
+                "title": title,
+                "date_saved": date_saved,
+                "category": fm.get("category", ""),
+                "tags": fm.get("tags", ""),
+                "file": f"clips/{p.name}",
+            }
+            if extract:
+                ref_item["extract"] = extract
+            if skip_check:
+                ref_item["skip_check"] = skip_check
+            reference_index.append(ref_item)
 
     # Newest active clips first per project
     for proj in projects:
@@ -210,7 +215,8 @@ def main() -> None:
                     {
                         "id": top_clip["id"],
                         "title": top_clip["title"],
-                        "action_1line": top_clip["action_1line"],
+                        "extract": top_clip["extract"],
+                        "skip_check": top_clip["skip_check"],
                     }
                     if top_clip
                     else None
@@ -234,7 +240,7 @@ def main() -> None:
         )
 
     payload = {
-        "schema_version": "2.1",
+        "schema_version": "2.2",
         "generated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "north_star": north_star,
         "premise_summary": premise_summary,

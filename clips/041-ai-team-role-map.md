@@ -10,7 +10,8 @@ status: spec
 tags: [insight, marketing, ai-team, agent, role-map, approval, marketing-brief]
 project: P3-level4-ai-team
 type: note
-action_1line: "현재 AI 팀 배석 가설(조율·제작·검토·최종승인) — P1·P2 실전 후 강약점·역설 역할로 고도화할 기준표"
+extract: "Muse(조율)·Claude Code(제작)·Gemini(검토)·Elara(최종 승인) 4역할 기준표 — P1·P2 실전 후 각 AI 강약점과 '역설(반론) 담당'을 채워 넣을 베이스라인"
+skip_check: "이미 내가 만든 기준서 — P1·P2에서 AI 1건 실행할 때마다 강약점 1줄씩만 추가 업데이트"
 ---
 
 # Elara AI 팀 역할표 — 조율, 코딩, 검토, 최종 승인 나누기

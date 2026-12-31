@@ -11,7 +11,8 @@ source: manual
 type: clip
 tags: [claude-code, task-management, notion, multi-agent, promo]
 project: P3-level4-ai-team
-action_1line: "일한 에이전트가 진행 상태를 직접 남기고 최종 결정권자(Elara)는 단일 보드/위젯 1개만 확인"
+extract: "내가 진행 상황을 일일이 물어보지 않게 만드는 1가지 원칙 — '일한 AI가 끝날 때 자기 진행 기록과 상태(진행중/완료)를 직접 파일/보드에 적고, 나는 보드 1개만 본다'"
+skip_check: "노션 구축법·댓글 DM은 스킵 OK(이미 Muse Dash/Git 있음) — 체크: 지금 AI들이 작업을 끝냈을 때 채팅창을 뒤지지 않고 한 곳에서 완료 여부를 바로 볼 수 있나?"
 ---
 
 # /할일 하나로 클로드 여러 개를 굴리고 진행은 노션에서만 본다

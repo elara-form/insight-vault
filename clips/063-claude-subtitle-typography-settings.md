@@ -11,7 +11,8 @@ source: manual
 type: clip
 tags: [claude, video-editing, subtitles, typography, filmcraft, promo]
 project: P1-level1-manual
-action_1line: "자간 -7%, 획 1.5px, 줄간격 1.05배 등 감각적 기준을 수치화해 Git 매뉴얼(CLAUDE.md)에 고정"
+extract: "세로 영상(1080×1920) 자막이 싸 보이지 않는 고정 수치 5개 — 자간 -0.07em(-7%), 획 검정 1.5px, 줄간격 1.05배, 그림자 약하게, 핵심 단어만 볼드 — 를 편집 폴더 CLAUDE.md에 바로 복붙"
+skip_check: "DM 홍보·댓글 안내 구간은 스킵 OK — 체크: 내 편집 폴더 CLAUDE.md에 위 5개 숫자가 아직 안 적혀 있으면 2분 만에 복붙하고 끝내기"
 ---
 
 # 같은 폰트인데 자막만 밤티 나는 이유 — 폰트가 아니라 간격·획·그림자·굵기 5가지

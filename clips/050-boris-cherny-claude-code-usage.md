@@ -9,7 +9,8 @@ favorite: false
 status: active
 tags: [insight, ai]
 project: P2-level23-video-pipeline
-action_1line: "실행 지시 시 '완성 후 직접 실행·검증하고 오류 수정까지 보고'하도록 자동 검증 루프 적용(Level 3)"
+extract: "작업 시킬 때 맨 끝에 딱 한 줄 추가해 내 검수 노동을 없애는 법 — '완성 후 직접 실행해서 결과를 확인하고, 오류가 나면 스스로 고친 뒤 보고해 줘'"
+skip_check: "나머지 3개(긴 프롬프트 금지·클라우드·예약)는 이미 아는 개념이라 스킵 OK — 체크: 지금 Claude Code에 편집/스크립트를 시킬 때 '직접 실행·오류 수정 후 보고' 한 줄을 매번 붙이고 있나?"
 ---
 
 # Claude Code 만든 사람, 보리스 체르니가 요즘 쓰는 법

@@ -45,6 +45,28 @@ PROJECT_SHORT_LABEL_MAP = {
     "P3": "AI 팀 배석·위젯",
 }
 
+PROJECT_SHORT_ACTION_MAP = {
+    "P1": "편집용 첫 CLAUDE.md 자막·톤 규칙 고정",
+    "P2": "영상 편집 코드/판단 2열 분리 → 1편 렌더링",
+    "P3": "P1·P2 돌리며 AI 강약점 1줄씩 기록",
+}
+
+CLIP_VISUAL_MAP = {
+    "063": ("자막 5수치 → CLAUDE.md 복붙", ["자간 -7%", "획 1.5px", "줄간격 1.05배", "핵심만 볼드"]),
+    "056": ("지침 안 먹힐 때 2가지 디버깅", ["태그 분리", "통과·실패·경계 3종", "34분 스킵OK"]),
+    "046": ("판단 근거 순서 먼저 시키기", ["문제 쪼개기", "가설 세우기", "근거 확인"]),
+    "032": ("AI가 안 헤매는 5폴더 + 스타일 추출", ["5개 고정 폴더", "완성본 1편 학습", "수정→규칙화"]),
+    "066": ("릴스 11스킬 중 딱 3규칙만 뽑기", ["컷→자막→음향", "얼굴 위 금지", "-14 LUFS"]),
+    "059": ("밋밋한 편집 → FilmCraft 연동 옵션", ["무료 프리미어급", "filmcraft-cli", "HyperFrames 비교"]),
+    "050": ("검수 노동 없애는 마법의 1줄", ["직접 실행 확인", "오류 자동 수정", "끝나고 보고"]),
+    "024": ("자동화가 안 망하는 2열 분리", ["고정순서 = 코드", "판단 = AI", "금지실수 먼저"]),
+    "004": ("2편부터는 계획 파일만 갈아끼우기", ["스크립트 1회", "계획 파일 교체", "자동 렌더링"]),
+    "062": ("채팅 안 뒤지고 보드 1개만 보기", ["AI 직접 기록", "진행중/완료", "단일 보드"]),
+    "044": ("기존 AI 팀에 딱 2습관 추가", ["5분 드라이런", "주 1회 강약점 리뷰", "기존 구조 유지"]),
+    "031": ("위젯 실패 안 하는 설계 공식", ["전체목록 ✕", "지금 1~3개만", "주기 갱신"]),
+    "021": ("Claude 초안 → Gemini 반론 1마디", ["복붙 없음", "빈틈·반론 체크", "CrossCheck 시작"]),
+}
+
 CLIP_SHORT_MAP = {
     "063": "자막 5수치",
     "056": "eval 디버깅",
@@ -125,6 +147,7 @@ def parse_premise(path: Path) -> tuple[str, str, list[dict]]:
                 "short_id": short_id,
                 "level": PROJECT_LEVEL_MAP.get(short_id, ""),
                 "short_label": PROJECT_SHORT_LABEL_MAP.get(short_id, slug),
+                "short_action": PROJECT_SHORT_ACTION_MAP.get(short_id, field("지금 바로 할 다음 1액션")),
                 "slug": slug,
                 "name": label.strip(),
                 "stage": field("상태"),
@@ -184,9 +207,12 @@ def main() -> None:
             stats["to_watch_legacy"] += 1
 
         short_label = fm.get("short", "") or CLIP_SHORT_MAP.get(num, title[:10].strip())
+        vis_headline, vis_chips = CLIP_VISUAL_MAP.get(num, (title[:28].strip(), []))
         entry = {
             "id": num,
             "short": short_label,
+            "headline": vis_headline,
+            "chips": vis_chips,
             "title": title,
             "date_saved": date_saved,
             "status": status,

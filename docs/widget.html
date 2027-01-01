@@ -3,33 +3,40 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Elara 1초 뽑아먹기 위젯</title>
+  <title>Elara AX Orbit Widget</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
-      --bg: #080d1e;
-      --card: #10172f;
-      --content: #161f3d;
-      --border: #243055;
-      --fg: #eef2ff;
+      --bg: #050814;
+      --card: rgba(16, 23, 47, 0.86);
+      --glass: rgba(13, 19, 40, 0.72);
+      --border: rgba(148, 163, 184, 0.18);
+      --fg: #f8fafc;
       --muted: #94a3b8;
-      --primary: #38bdf8;
-      --primary-fg: #081226;
-      --success: #34d399;
-      --warning: #fbbf24;
-      --link: #7dd3fc;
     }
     body {
-      background: var(--bg);
+      background: radial-gradient(circle at 50% 0%, #131c3d 0%, #070b1a 55%, #040711 100%);
       color: var(--fg);
+      min-height: 100dvh;
       font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif;
     }
+    .glass {
+      background: var(--glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+    }
+    @keyframes softPulse {
+      0%, 100% { opacity: 0.7; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.12); }
+    }
+    .sat-glow { animation: softPulse 2.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
   </style>
 </head>
-<body class="antialiased m-0 p-3">
-  <div id="app" class="max-w-md mx-auto space-y-2.5">
-    <div class="p-4 rounded-xl text-xs text-center" style="background:var(--card);border:1px solid var(--border);color:var(--muted);">
-      피드를 불러오는 중...
+<body class="antialiased m-0 px-3.5 py-4 flex flex-col justify-between">
+  <div id="app" class="w-full max-w-md mx-auto space-y-3.5">
+    <div class="glass p-8 rounded-3xl text-xs text-center" style="color:var(--muted);">
+      궤도 피드를 불러오는 중...
     </div>
   </div>
 
@@ -39,11 +46,19 @@
       "https://raw.githubusercontent.com/elara-form/insight-vault/main/data/widget-feed.json"
     ];
 
+    const SLOT_THEMES = [
+      { accent: "#67e8f9", soft: "rgba(103, 232, 249, 0.14)", border: "rgba(103, 232, 249, 0.38)", name: "매뉴얼" },
+      { accent: "#c4b5fd", soft: "rgba(196, 181, 253, 0.15)", border: "rgba(196, 181, 253, 0.40)", name: "영상편집" },
+      { accent: "#fcd34d", soft: "rgba(252, 211, 77, 0.14)", border: "rgba(252, 211, 77, 0.38)", name: "AI팀" }
+    ];
+
     let feed = null;
     let activeIdx = 0;
     let tipCursor = [0, 0, 0];
-    let showSkip = false;
+    let openPanel = null; // null | "detail" | "check"
     let localApplied = 0;
+    let orbitAngle = 0;
+    let rafId = null;
 
     async function loadFeed() {
       for (const u of FEED_URLS) {
@@ -55,102 +70,236 @@
       throw new Error("widget-feed.json을 불러오지 못했습니다.");
     }
 
-    function remainingActive() {
-      return feed.projects.reduce((s, p) => s + p.active_clips.length, 0);
+    function totalInitialActive() {
+      return feed.projects.reduce((s, p) => s + p.active_clips.length, 0) + localApplied;
+    }
+
+    function stopAnim() {
+      if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
     }
 
     function render() {
+      stopAnim();
       const app = document.getElementById("app");
       const proj = feed.projects[activeIdx];
-      const cur = proj.active_clips.length ? tipCursor[activeIdx] % proj.active_clips.length : 0;
-      const tip = proj.active_clips[cur];
+      const theme = SLOT_THEMES[activeIdx % SLOT_THEMES.length];
+      const clips = proj.active_clips || [];
+      const cur = clips.length ? tipCursor[activeIdx] % clips.length : 0;
+      const tip = clips[cur];
+
+      const totalCount = Math.max(1, totalInitialActive());
+      const doneCount = (feed.stats.applied || 0) + localApplied;
+      const pct = Math.min(100, Math.round((doneCount / totalCount) * 100));
+      const dashOffset = (100.5 - (100.5 * pct) / 100).toFixed(1);
+
+      const chips = (tip && tip.chips && tip.chips.length)
+        ? tip.chips
+        : (tip ? [tip.short || `#${tip.id}`] : []);
 
       app.innerHTML = `
-        <div class="flex items-center justify-between gap-2 pb-2" style="border-bottom:1px solid var(--border);">
-          <div class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap">
-            ${feed.projects.map((p, idx) => `
-              <button type="button" data-idx="${idx}" class="px-2.5 py-1 rounded-md text-xs font-semibold cursor-pointer"
-                style="${idx === activeIdx
-                  ? "background:var(--primary);color:var(--primary-fg);border:1px solid transparent;"
-                  : "background:transparent;color:var(--muted);border:1px solid var(--border);"}">
-                ${p.short_id} · ${p.level} (${p.active_clips.length})
-              </button>
+        <!-- 1. Cosmic Brain + Orbiting Satellites Visual Hero -->
+        <section class="relative rounded-3xl overflow-hidden shadow-2xl" style="border:1px solid ${theme.border}; height: 224px; background:#070c1f;">
+          <img src="./neuro_orbit_map.jpg" alt="Cosmic Brain" onerror="this.style.display='none'"
+            class="absolute inset-0 w-full h-full object-cover opacity-80 pointer-events-none select-none" />
+          <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(180deg, rgba(5,8,20,0.45) 0%, rgba(5,8,20,0.18) 45%, rgba(5,8,20,0.92) 100%);"></div>
+
+          <!-- Live Mini Orbit Overlay -->
+          <svg id="mini-orbit-svg" viewBox="0 0 360 224" class="absolute inset-0 w-full h-full pointer-events-none select-none">
+            <ellipse cx="180" cy="96" rx="126" ry="44" fill="none" stroke="${theme.accent}" stroke-opacity="0.35" stroke-width="1.2" transform="rotate(-8 180 96)" />
+            <ellipse cx="180" cy="96" rx="84" ry="29" fill="none" stroke="${theme.accent}" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="3 4" transform="rotate(7 180 96)" />
+            ${clips.map((c, idx) => `
+              <g id="hero-sat-${idx}">
+                <circle cx="0" cy="0" r="${idx === cur ? 12 : 6}" fill="${theme.accent}" fill-opacity="${idx === cur ? 0.30 : 0.14}" />
+                <circle cx="0" cy="0" r="${idx === cur ? 5.5 : 3}" fill="${idx === cur ? theme.accent : "#e2e8f0"}" class="${idx === cur ? "sat-glow" : ""}" />
+              </g>
             `).join("")}
+          </svg>
+
+          <!-- Top Bar: Brand + Circular Progress Ring -->
+          <div class="relative z-10 flex items-center justify-between px-4 pt-3.5">
+            <div class="px-2.5 py-1 rounded-full text-xs font-semibold tracking-wide" style="background:rgba(5,8,20,0.65);border:1px solid ${theme.border};color:${theme.accent};">
+              ${proj.short_id} · ${proj.level} · ${theme.name}
+            </div>
+            <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full" style="background:rgba(5,8,20,0.68);border:1px solid var(--border);">
+              <svg width="20" height="20" viewBox="0 0 36 36">
+                <circle cx="18" cy="18" r="16" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="3.5" />
+                <circle cx="18" cy="18" r="16" fill="none" stroke="${theme.accent}" stroke-width="3.5"
+                  stroke-dasharray="100.5" stroke-dashoffset="${dashOffset}" stroke-linecap="round" transform="rotate(-90 18 18)" />
+              </svg>
+              <span class="text-xs font-mono" style="color:var(--fg);">${doneCount}/${totalCount}</span>
+            </div>
           </div>
-          <div class="text-xs font-mono shrink-0" style="color:var(--muted);">
-            집중 <strong style="color:var(--fg);">${remainingActive()}</strong> · 완료 <strong style="color:var(--success);">${(feed.stats.applied || 0) + localApplied}</strong>
+
+          <!-- Bottom Inside Hero: Clean 3-column Slot Switcher (Never Clips!) -->
+          <div class="absolute inset-x-3 bottom-3 z-10 grid grid-cols-3 gap-1.5">
+            ${feed.projects.slice(0, 3).map((p, idx) => {
+              const t = SLOT_THEMES[idx];
+              const isAct = idx === activeIdx;
+              return `
+                <button type="button" data-idx="${idx}" class="py-1.5 px-2 rounded-xl text-xs font-semibold text-center transition cursor-pointer"
+                  style="${isAct
+                    ? `background:${t.accent};color:#050814;box-shadow:0 0 18px ${t.soft};`
+                    : `background:rgba(7,12,28,0.74);color:#cbd5e1;border:1px solid rgba(148,163,184,0.2);`}">
+                  ${p.short_id} · ${t.name} <span class="opacity-75">${p.active_clips.length}</span>
+                </button>
+              `;
+            }).join("")}
           </div>
+        </section>
+
+        <!-- 2. Single-line Mission Pill (Zero Paragraph Wall) -->
+        <div class="glass px-3.5 py-2.5 rounded-2xl flex items-center gap-2 text-xs">
+          <span class="px-1.5 py-0.5 rounded-md font-bold shrink-0" style="background:${theme.soft};color:${theme.accent};">목표</span>
+          <span class="truncate font-medium">${proj.short_action || proj.next_action}</span>
         </div>
 
-        <div class="px-3 py-2 rounded-lg text-xs leading-snug" style="background:var(--content);border:1px solid var(--border);">
-          <span class="font-semibold mr-1.5" style="color:var(--primary);">다음 1액션</span>
-          <span>${proj.next_action}</span>
-        </div>
-
+        <!-- 3. Visual-First Takeaway Card (Punchy Headline + Glowing Key Chips) -->
         ${tip ? `
-          <div class="p-3 rounded-xl space-y-2" style="background:var(--card);border:1px solid var(--border);">
-            <div class="flex items-center justify-between gap-2 text-xs">
-              <span class="truncate" style="color:var(--muted);">
-                대전제 → <strong style="color:var(--fg);">${proj.short_label || proj.short_id}</strong> → <span class="font-mono">#${tip.id}</span>
-              </span>
-              <a href="${tip.url}" target="_blank" rel="noopener noreferrer" class="font-semibold shrink-0 hover:underline" style="color:var(--link);">원문 ↗</a>
+          <section class="glass p-4 rounded-3xl space-y-3.5" style="border-color:${theme.border};">
+            <!-- Top Row: Clip ID + Orbit Dots + Direct Original Link -->
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-mono px-2 py-0.5 rounded-full" style="background:${theme.soft};color:${theme.accent};">#${tip.id}</span>
+                <div class="flex items-center gap-1">
+                  ${clips.map((_, i) => `
+                    <button type="button" data-dot="${i}" class="h-1.5 rounded-full transition-all cursor-pointer"
+                      style="width:${i === cur ? "18px" : "6px"};background:${i === cur ? theme.accent : "rgba(148,163,184,0.32)"};"></button>
+                  `).join("")}
+                </div>
+              </div>
+              <a href="${tip.url}" target="_blank" rel="noopener noreferrer"
+                class="px-2.5 py-1 rounded-full text-xs font-semibold transition"
+                style="background:rgba(125,211,252,0.12);color:#7dd3fc;border:1px solid rgba(125,211,252,0.3);">
+                원문 ↗
+              </a>
             </div>
-            <div class="space-y-1">
-              <div class="text-xs font-semibold" style="color:var(--success);">🎁 내가 뽑아먹을 것 (${cur + 1}/${proj.active_clips.length})</div>
-              <p class="text-sm font-medium leading-snug">${tip.extract}</p>
+
+            <!-- Punchy 1-line Headline -->
+            <h2 class="text-lg font-bold tracking-tight leading-snug text-white">
+              ${tip.headline || tip.short}
+            </h2>
+
+            <!-- Visual Spec Chips (0.5-sec Glance!) -->
+            <div class="flex flex-wrap gap-2">
+              ${chips.map(ch => `
+                <span class="px-3 py-1.5 rounded-xl text-xs font-semibold"
+                  style="background:${theme.soft};color:${theme.accent};border:1px solid ${theme.border};">
+                  ✦ ${ch}
+                </span>
+              `).join("")}
             </div>
-            ${showSkip ? `
-              <div class="p-2.5 rounded-lg text-xs leading-relaxed" style="background:var(--content);border:1px solid var(--border);color:var(--muted);">
-                <span class="font-semibold mr-1" style="color:var(--warning);">🟡 제대로 아는지 체크:</span>${tip.skip_check || ""}
+
+            <!-- Optional Expandable Drawer (Hidden by default to stay visual & airy) -->
+            ${openPanel === "detail" ? `
+              <div class="p-3 rounded-2xl text-xs leading-relaxed" style="background:rgba(5,8,20,0.65);border:1px solid var(--border);color:#cbd5e1;">
+                <div class="font-semibold mb-1" style="color:#34d399;">🎁 자세히 뽑아먹기</div>
+                ${tip.extract}
               </div>
             ` : ""}
-            <div class="flex flex-wrap items-center justify-between gap-2 pt-1.5" style="border-top:1px solid var(--border);">
-              <button id="btn-skip-toggle" type="button" class="text-xs hover:underline cursor-pointer" style="color:var(--warning);">
-                ${showSkip ? "🟡 제대로 아는지 체크 접기 ▲" : "🟡 제대로 아는지 체크 ▼"}
-              </button>
-              <div class="flex items-center gap-1.5">
-                <button id="btn-apply" type="button" class="px-2.5 py-1 rounded text-xs font-semibold cursor-pointer" style="background:var(--primary);color:var(--primary-fg);">뽑아먹음 ✓</button>
-                ${proj.active_clips.length > 1 ? `<button id="btn-next" type="button" class="px-2 py-1 rounded text-xs cursor-pointer" style="border:1px solid var(--border);color:var(--muted);">다음 →</button>` : ""}
+            ${openPanel === "check" ? `
+              <div class="p-3 rounded-2xl text-xs leading-relaxed" style="background:rgba(5,8,20,0.65);border:1px solid rgba(251,191,36,0.32);color:#fde68a;">
+                <div class="font-semibold mb-1" style="color:#fbbf24;">🟡 제대로 아는지 체크</div>
+                ${tip.skip_check || "체크 항목 없음"}
               </div>
+            ` : ""}
+
+            <!-- Compact Toggle Pills -->
+            <div class="flex items-center gap-2 pt-0.5">
+              <button id="btn-detail" type="button" class="px-2.5 py-1 rounded-full text-xs cursor-pointer"
+                style="background:${openPanel === "detail" ? "rgba(52,211,153,0.16)" : "transparent"};color:${openPanel === "detail" ? "#34d399" : "var(--muted)"};border:1px solid var(--border);">
+                ${openPanel === "detail" ? "설명 접기 ▲" : "설명 보기"}
+              </button>
+              <button id="btn-check" type="button" class="px-2.5 py-1 rounded-full text-xs cursor-pointer"
+                style="background:${openPanel === "check" ? "rgba(251,191,36,0.16)" : "transparent"};color:#fbbf24;border:1px solid rgba(251,191,36,0.3);">
+                ${openPanel === "check" ? "🟡 체크 접기 ▲" : "🟡 제대로 아는지 체크"}
+              </button>
             </div>
-          </div>
+
+            <!-- Thumb-Friendly Action Dock -->
+            <div class="flex items-center justify-between gap-2 pt-2.5" style="border-top:1px solid var(--border);">
+              <div class="flex items-center gap-1.5">
+                <button id="btn-prev" type="button" class="w-9 h-9 rounded-full flex items-center justify-center text-sm cursor-pointer"
+                  style="background:rgba(148,163,184,0.12);border:1px solid var(--border);color:var(--fg);">←</button>
+                <button id="btn-next" type="button" class="w-9 h-9 rounded-full flex items-center justify-center text-sm cursor-pointer"
+                  style="background:rgba(148,163,184,0.12);border:1px solid var(--border);color:var(--fg);">→</button>
+              </div>
+              <button id="btn-apply" type="button" class="flex-1 py-2.5 rounded-2xl text-sm font-bold cursor-pointer transition active:scale-95"
+                style="background:${theme.accent};color:#050814;">
+                뽑아먹음 ✓
+              </button>
+            </div>
+          </section>
         ` : `
-          <div class="p-3 rounded-xl text-xs text-center" style="background:var(--card);border:1px dashed var(--border);color:var(--muted);">
-            이 슬롯에서 뽑아먹을 클립을 모두 처리했습니다.
-          </div>
+          <section class="glass p-6 rounded-3xl text-center space-y-2">
+            <div class="text-2xl">✨</div>
+            <p class="text-sm font-bold">이 궤도의 위성을 모두 뽑아먹었습니다!</p>
+            <p class="text-xs" style="color:var(--muted);">이제 실행에만 집중하세요.</p>
+          </section>
         `}
 
-        <div class="flex items-center justify-between text-xs pt-0.5" style="color:var(--muted);">
-          <a href="./index.html" class="hover:underline" style="color:var(--link);">🧠 전체 뉴로 맵 열기 ↗</a>
-          <span class="font-mono">${(feed.generated_at || "").slice(0, 10)}</span>
-        </div>
+        <!-- 4. Bottom Full Neuro Map Link -->
+        <a href="./index.html" class="glass w-full py-3 px-4 rounded-2xl flex items-center justify-between text-xs font-semibold hover:opacity-90 transition">
+          <span>🧠 전체 공전 뉴로 맵 · 아이데이션 열기</span>
+          <span style="color:${theme.accent};">열기 ↗</span>
+        </a>
       `;
 
+      // Bindings
       app.querySelectorAll("[data-idx]").forEach(b => {
-        b.onclick = () => { activeIdx = Number(b.dataset.idx); showSkip = false; render(); };
+        b.onclick = () => { activeIdx = Number(b.dataset.idx); openPanel = null; render(); };
       });
-      const skipBtn = document.getElementById("btn-skip-toggle");
-      if (skipBtn) skipBtn.onclick = () => { showSkip = !showSkip; render(); };
+      app.querySelectorAll("[data-dot]").forEach(b => {
+        b.onclick = () => { tipCursor[activeIdx] = Number(b.dataset.dot); openPanel = null; render(); };
+      });
+      const detBtn = document.getElementById("btn-detail");
+      if (detBtn) detBtn.onclick = () => { openPanel = openPanel === "detail" ? null : "detail"; render(); };
+      const chkBtn = document.getElementById("btn-check");
+      if (chkBtn) chkBtn.onclick = () => { openPanel = openPanel === "check" ? null : "check"; render(); };
+      const prevBtn = document.getElementById("btn-prev");
+      if (prevBtn && clips.length) prevBtn.onclick = () => { tipCursor[activeIdx] = (cur - 1 + clips.length) % clips.length; openPanel = null; render(); };
+      const nextBtn = document.getElementById("btn-next");
+      if (nextBtn && clips.length) nextBtn.onclick = () => { tipCursor[activeIdx] = (cur + 1) % clips.length; openPanel = null; render(); };
       const applyBtn = document.getElementById("btn-apply");
-      if (applyBtn) applyBtn.onclick = () => {
-        proj.active_clips.splice(cur, 1);
+      if (applyBtn && clips.length) applyBtn.onclick = () => {
+        clips.splice(cur, 1);
         localApplied += 1;
         tipCursor[activeIdx] = 0;
-        showSkip = false;
+        openPanel = null;
         render();
       };
-      const nextBtn = document.getElementById("btn-next");
-      if (nextBtn) nextBtn.onclick = () => {
-        tipCursor[activeIdx] = (cur + 1) % proj.active_clips.length;
-        showSkip = false;
-        render();
-      };
+
+      // Smooth 60fps hero satellite revolution
+      const satEls = clips.map((_, idx) => ({
+        el: document.getElementById(`hero-sat-${idx}`),
+        rx: idx % 2 === 0 ? 126 : 84,
+        ry: idx % 2 === 0 ? 44 : 29,
+        tilt: (idx % 2 === 0 ? -8 : 7) * Math.PI / 180,
+        speed: idx % 2 === 0 ? 0.45 : -0.62,
+        phase: (idx / Math.max(1, clips.length)) * Math.PI * 2
+      }));
+
+      let lastTs = null;
+      function tick(ts) {
+        if (!document.getElementById("mini-orbit-svg")) return;
+        if (lastTs !== null) orbitAngle += Math.min(0.05, (ts - lastTs) / 1000);
+        lastTs = ts;
+        satEls.forEach(s => {
+          const a = orbitAngle * s.speed + s.phase;
+          const lx = Math.cos(a) * s.rx;
+          const ly = Math.sin(a) * s.ry;
+          const x = 180 + lx * Math.cos(s.tilt) - ly * Math.sin(s.tilt);
+          const y = 96 + lx * Math.sin(s.tilt) + ly * Math.cos(s.tilt);
+          if (s.el) s.el.setAttribute("transform", `translate(${x.toFixed(1)}, ${y.toFixed(1)})`);
+        });
+        rafId = requestAnimationFrame(tick);
+      }
+      rafId = requestAnimationFrame(tick);
     }
 
     loadFeed()
       .then(data => { feed = data; render(); })
       .catch(err => {
-        document.getElementById("app").innerHTML = `<div class="p-4 rounded-xl text-xs text-center" style="background:var(--card);border:1px solid var(--border);color:var(--warning);">${err.message}</div>`;
+        document.getElementById("app").innerHTML = `<div class="glass p-5 rounded-3xl text-xs text-center" style="color:#fbbf24;">${err.message}</div>`;
       });
   </script>
 </body>

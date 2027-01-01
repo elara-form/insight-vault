@@ -1,6 +1,6 @@
 {
   "schema_version": "2.4",
-  "generated_at": "2027-01-01T01:03:05Z",
+  "generated_at": "2027-01-01T01:07:56Z",
   "north_star": "내가 사용하는 모든 AI를 팀원으로 배석하여 나 혼자 이상의 Potential을 내는 것",
   "premise_summary": "현재 위치는 Level 1.5 ~ Level 2 초입. 화려한 도구를 더 모으지 않고, Level 1(Git 업무 매뉴얼·판단 근거) 바닥을 깔면서 Level 2→3(가장 절실한 영상/릴스 AI 편집 1건 수직 관통 → 이후 현업 적용)을 완주하고, 실전 데이터로 Level 4(나에게 맞춘 AI 팀 배석)를 완성한다.",
   "stats": {
@@ -75,6 +75,7 @@
       "short_id": "P1",
       "level": "Level 1",
       "short_label": "Git 매뉴얼·판단근거",
+      "short_action": "편집용 첫 CLAUDE.md 자막·톤 규칙 고정",
       "slug": "level1-manual",
       "name": "[Level 1] AI 업무 이해도 강화 (Git 매뉴얼 & 판단 근거 체계화)",
       "stage": "1순위 착수 — 외부 클립 창고에서 내 업무 매뉴얼·포지셔닝·판단 기준서를 Git에 체계화하는 단계",
@@ -86,6 +87,13 @@
         {
           "id": "063",
           "short": "자막 5수치",
+          "headline": "자막 5수치 → CLAUDE.md 복붙",
+          "chips": [
+            "자간 -7%",
+            "획 1.5px",
+            "줄간격 1.05배",
+            "핵심만 볼드"
+          ],
           "title": "같은 폰트인데 자막만 밤티 나는 이유 — 폰트가 아니라 간격·획·그림자·굵기 5가지",
           "date_saved": "2026-12-30",
           "status": "active",
@@ -100,6 +108,12 @@
         {
           "id": "056",
           "short": "eval 디버깅",
+          "headline": "지침 안 먹힐 때 2가지 디버깅",
+          "chips": [
+            "태그 분리",
+            "통과·실패·경계 3종",
+            "34분 스킵OK"
+          ],
           "title": "The Prompting Playbook 원본 강연 정리 — Margot van Laar (Anthropic), Code with Claude London",
           "date_saved": "2026-12-29",
           "status": "active",
@@ -114,6 +128,12 @@
         {
           "id": "046",
           "short": "맥킨지 사고틀",
+          "headline": "판단 근거 순서 먼저 시키기",
+          "chips": [
+            "문제 쪼개기",
+            "가설 세우기",
+            "근거 확인"
+          ],
           "title": "클로드로 맥킨지 컨설턴트처럼 생각하는 법",
           "date_saved": "2026-12-26",
           "status": "active",
@@ -128,6 +148,12 @@
         {
           "id": "032",
           "short": "5폴더·스타일",
+          "headline": "AI가 안 헤매는 5폴더 + 스타일 추출",
+          "chips": [
+            "5개 고정 폴더",
+            "완성본 1편 학습",
+            "수정→규칙화"
+          ],
           "title": "유튜브 PD가 만든 편집 AI 자동화 가이드 — 내 편집 스타일을 AI에게 가르치기",
           "date_saved": "2026-12-14",
           "status": "active",
@@ -146,6 +172,7 @@
       "short_id": "P2",
       "level": "Level 2→3",
       "short_label": "영상/릴스 수직관통",
+      "short_action": "영상 편집 코드/판단 2열 분리 → 1편 렌더링",
       "slug": "level23-video-pipeline",
       "name": "[Level 2→3] 대표 반복 업무 1건 수직 관통 (1번 타자: 영상/릴스 AI 편집 → 다음: 현업 업무)",
       "stage": "1번 타자(영상/릴스 AI 편집) 집중 — 업무 구조화(L2) → 자동 실행 + CrossCheck·판단 근거 모의(L3) 완주 후, 2번 타자(현업 반복 업무)로 슬롯 승계",
@@ -157,6 +184,12 @@
         {
           "id": "066",
           "short": "11스킬 순서",
+          "headline": "릴스 11스킬 중 딱 3규칙만 뽑기",
+          "chips": [
+            "컷→자막→음향",
+            "얼굴 위 금지",
+            "-14 LUFS"
+          ],
           "title": "편집 앱 없이 클로드 코드 스킬 11개로 릴스를 편집하는 파이프라인",
           "date_saved": "2026-12-30",
           "status": "active",
@@ -171,6 +204,12 @@
         {
           "id": "059",
           "short": "FilmCraft 연동",
+          "headline": "밋밋한 편집 → FilmCraft 연동 옵션",
+          "chips": [
+            "무료 프리미어급",
+            "filmcraft-cli",
+            "HyperFrames 비교"
+          ],
           "title": "클로드만으로 편집하면 밋밋하다 — 무료 편집 툴을 연동해야 퀄리티가 나온다",
           "date_saved": "2026-12-29",
           "status": "active",
@@ -185,6 +224,12 @@
         {
           "id": "050",
           "short": "자체검증 한줄",
+          "headline": "검수 노동 없애는 마법의 1줄",
+          "chips": [
+            "직접 실행 확인",
+            "오류 자동 수정",
+            "끝나고 보고"
+          ],
           "title": "Claude Code 만든 사람, 보리스 체르니가 요즘 쓰는 법",
           "date_saved": "2026-12-26",
           "status": "active",
@@ -199,6 +244,12 @@
         {
           "id": "024",
           "short": "코드 vs 판단",
+          "headline": "자동화가 안 망하는 2열 분리",
+          "chips": [
+            "고정순서 = 코드",
+            "판단 = AI",
+            "금지실수 먼저"
+          ],
           "title": "앤트로픽 에이전트 운영 절차 5단계 13스텝 — 아이디어에서 실제 운영까지",
           "date_saved": "2026-12-11",
           "status": "active",
@@ -213,6 +264,12 @@
         {
           "id": "004",
           "short": "재사용 스크립트",
+          "headline": "2편부터는 계획 파일만 갈아끼우기",
+          "chips": [
+            "스크립트 1회",
+            "계획 파일 교체",
+            "자동 렌더링"
+          ],
           "title": "클로드한테 영상편집 시키지 마세요",
           "date_saved": "2026-12-05",
           "status": "active",
@@ -231,6 +288,7 @@
       "short_id": "P3",
       "level": "Level 4",
       "short_label": "AI 팀 배석·위젯",
+      "short_action": "P1·P2 돌리며 AI 강약점 1줄씩 기록",
       "slug": "level4-ai-team",
       "name": "[Level 4] 나만의 AI 팀 배석 & 초경량 확인 표면(위젯)",
       "stage": "3순위(경량 유지) — 기존 팀 역할표(클립 041)를 가설로 두고, P1·P2 실전에서 관찰한 각 AI 강점·약점과 최종 결정권자(Elara) 맞춤 배석(성격·중점·역설/반론)을 누적",
@@ -241,6 +299,8 @@
         {
           "id": "041",
           "short": "Elara AI 팀",
+          "headline": "Elara AI 팀 역할표 — 조율, 코딩, 검토,",
+          "chips": [],
           "title": "Elara AI 팀 역할표 — 조율, 코딩, 검토, 최종 승인 나누기",
           "date_saved": "2026-12-16",
           "status": "spec",
@@ -256,6 +316,12 @@
         {
           "id": "062",
           "short": "단일 보드 기록",
+          "headline": "채팅 안 뒤지고 보드 1개만 보기",
+          "chips": [
+            "AI 직접 기록",
+            "진행중/완료",
+            "단일 보드"
+          ],
           "title": "/할일 하나로 클로드 여러 개를 굴리고 진행은 노션에서만 본다",
           "date_saved": "2026-12-29",
           "status": "active",
@@ -270,6 +336,12 @@
         {
           "id": "044",
           "short": "드라이런·리뷰",
+          "headline": "기존 AI 팀에 딱 2습관 추가",
+          "chips": [
+            "5분 드라이런",
+            "주 1회 강약점 리뷰",
+            "기존 구조 유지"
+          ],
           "title": "AI 에이전트 팀 구조 — 리더, 조사, 작성, 검토, 승인 게이트",
           "date_saved": "2026-12-20",
           "status": "active",
@@ -284,6 +356,12 @@
         {
           "id": "031",
           "short": "상태판 위젯",
+          "headline": "위젯 실패 안 하는 설계 공식",
+          "chips": [
+            "전체목록 ✕",
+            "지금 1~3개만",
+            "주기 갱신"
+          ],
           "title": "오케스트레이션 작업현황 위젯 — 대시보드를 만들어 위젯으로 등록하기",
           "date_saved": "2026-12-13",
           "status": "active",
@@ -298,6 +376,12 @@
         {
           "id": "021",
           "short": "교차검토·반론",
+          "headline": "Claude 초안 → Gemini 반론 1마디",
+          "chips": [
+            "복붙 없음",
+            "빈틈·반론 체크",
+            "CrossCheck 시작"
+          ],
           "title": "클로드가 쓰고 제미나이가 검토한다 — Claude Code + Gemini 한 팀",
           "date_saved": "2026-12-11",
           "status": "active",

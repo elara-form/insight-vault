@@ -4,7 +4,7 @@ Elara가 저장한 인사이트 클립 모음입니다. 이 폴더를 그대로 
 
 내보낸 날짜: 2026-12-31
 
-총 68개 클립 (Pull 파이프라인 v2 · Level 1~4 기준: **`spec` 1 · `active` 13** / `reference` 24 · `archived` 30).
+총 69개 클립 (Pull 파이프라인 v2 · Level 1~4 기준: **`spec` 1 · `active` 13** / `reference` 25 · `archived` 30).
 
 ## Pipeline v2 핵심 문서 (Pull 기반)
 
@@ -23,6 +23,7 @@ Elara가 저장한 인사이트 클립 모음입니다. 이 폴더를 그대로 
 - Insight Space에는 더 이상 저장하지 않습니다. 기존 클립 001–031은 그대로 둡니다.
 - 업로드는 건별 승인 없이 바로 진행합니다. (2026-12-26 Elara 지시로 변경)
 
+- [[069-ai-shorts-monetization-pipeline|AI 쇼츠 수익화 파이프라인 — 조회수 의존을 벗어난 다각화 구조 (보리와냥이 사례)]] — AI 쇼츠 채널의 진짜 수익은 조회수가 아니라 광고·특강·굿즈로 다각화한 구조에서 나온다 — 조회수 수익은 월 $1,000~2,000+ 수준이고, 캐릭터 IP와 팬덤이 카피캣·규제 리스크를 버티는 차별화다.
 - [[068-cerebral-valley-deepmind-hackathon|Cerebral Valley × Google DeepMind 새해 버추얼 해커톤 — Gemini API, 상금 $50,000]] — Cerebral Valley가 Google DeepMind와 여는 새해 버추얼 해커톤(12월 31일~1월 10일) — Gemini API로 만드는 빌드 경연, 현금 상금 총 $50,000, 경력 무관 지원 가능.
 - [[067-claude-masterclass-free-course|AI 공부 시작법 — 유료 강의 말고 긴 무료 강의 하나를 끝까지 따라 하기 (진용성 "클로드의 모든 것")]] — AI 공부의 시작은 유료 강의가 아니라, 긴 무료 강의 하나를 처음부터 끝까지 "따라 해보는" 것 — 나머지는 그다음부터 AI에게 직접 물어보며 채워진다.
 - [[066-claude-code-skills-reels-pipeline|편집 앱 없이 클로드 코드 스킬 11개로 릴스를 편집하는 파이프라인]] — 릴스 편집을 편집 앱이 아니라 클로드 코드 스킬 11개의 고정 순서 파이프라인으로 돌린다 — 컷부터 표지까지 단계마다 전용 스킬이 있고, 사람은 결과만 확인한다.

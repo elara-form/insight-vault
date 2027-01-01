@@ -293,15 +293,30 @@ def main() -> None:
 
         short_label = fm.get("short", "") or CLIP_SHORT_MAP.get(num, title[:10].strip())
         vis = CLIP_VISUAL_MAP.get(num)
-        if vis:
-            vis_headline, vis_chips, secretary_tip, clip_icon, platform_label = vis
-        else:
-            vis_headline, vis_chips = title[:28].strip(), []
-            secretary_tip = extract or one_liner
-            clip_icon, platform_label = "✦", fm.get("platform", "web") or "web"
+        default_headline = vis[0] if vis else title[:28].strip()
+        default_chips = vis[1] if vis else []
+        default_secretary = vis[2] if vis else (extract or one_liner)
+        default_icon = vis[3] if vis else "✨"
+        default_platform = vis[4] if vis else (fm.get("platform", "web") or "web")
+
+        # Read directly from clip frontmatter first so future clips need zero code edits
+        fm_chips_raw = fm.get("chips", "").strip().strip("[]")
+        fm_chips = [
+            c.strip().strip("'\"")
+            for c in fm_chips_raw.split(",")
+            if c.strip().strip("'\"")
+        ] if fm_chips_raw else []
+
+        vis_headline = fm.get("headline", "") or default_headline
+        vis_chips = fm_chips or default_chips
+        secretary_tip = fm.get("secretary_tip", "") or default_secretary
+        clip_icon = fm.get("icon", "") or default_icon
+        platform_label = fm.get("platform_label", "") or default_platform
 
         yt_m = re.search(r"(?:youtube\.com/watch\?v=|youtu\.be/)([A-Za-z0-9_-]{11})", url)
-        thumb_url = f"https://i.ytimg.com/vi/{yt_m.group(1)}/hqdefault.jpg" if yt_m else ""
+        thumb_url = fm.get("thumb_url", "") or (
+            f"https://i.ytimg.com/vi/{yt_m.group(1)}/hqdefault.jpg" if yt_m else ""
+        )
 
         entry = {
             "id": num,

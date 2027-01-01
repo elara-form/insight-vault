@@ -46,27 +46,36 @@ URL: https://raw.githubusercontent.com/elara-form/insight-vault/main/data/widget
 
 ---
 
-## 3. 나비스(Muse) × Claude Duet 전환 지시서 (복붙용)
+## 3. 나비스(Muse) × Claude Duet 전환 지시서 (복붙용 · v2.9 최종본)
 
-### 나비스(Muse)에게 보낼 한 마디
+### 나비스(Muse)에게 보낼 전환 지시 (그대로 복붙)
 ```text
-insight-vault 파이프라인이 v2.4(Pull 기반)로 개편됐어.
+insight-vault 파이프라인이 v2.9(Pull 기반 + 루미 비서 UI)로 개편됐어.
 앞으로 새 클립을 저장하기 전에 반드시 저장소의 `PREMISE.md`와 `PIPELINE.md`를 먼저 읽어줘.
-- `status: to_watch`는 더 이상 쓰지 마.
-- 인스타 자동 동기화 기본값은 `status: reference`(1면 비노출)로 저장해.
-- `PREMISE.md`의 P1(Level 1 매뉴얼) / P2(Level 2→3 영상·릴스 편집) / P3(Level 4 AI 팀·위젯)에 이번 주 바로 쓰일 때만 `status: active`로 두고, 추상 요약 대신 구체적 수치·구간이 담긴 `extract`("내가 뽑아먹을 것")와 `skip_check`("제대로 아는지 체크" 질문 1줄)를 꼭 채워줘.
-- 내가 대전제나 번뜩 떠오른 아이디어를 말하면 `clips/` 말고 `ideas/` 폴더에 저장해줘.
-- 푸시만 하면 GitHub Actions가 `widget-feed.json`을 자동 빌드하니까 별도 수동 빌드는 안 해도 돼.
+
+1. `status: to_watch`는 더 이상 쓰지 마.
+2. 인스타 자동 동기화 기본값은 `status: reference`(1면 비노출)로 저장해.
+3. `PREMISE.md`의 P1(Level 1 Git 매뉴얼) / P2(Level 2→3 영상·릴스 편집) / P3(Level 4 AI 팀·위젯)에 이번 주 바로 쓰일 때만 `status: active`로 두고, 아래 frontmatter 필드를 꼭 채워줘 (`build_feed.py`가 자동으로 읽어 실시간 보드·위젯에 바로 띄워줘):
+   - `project`: `P1-level1-manual` | `P2-level23-video-pipeline` | `P3-level4-ai-team`
+   - `icon`: 주제에 어울리는 이모티콘 1개 (예: `"🎬"`)
+   - `short`: 뉴로 맵 위성용 짧은 라벨 (예: `"11스킬 순서"`)
+   - `extract`: 구체적 수치·순서·구간이 담긴 뽑아먹을 핵심 1문장
+   - `secretary_tip`: 루미 비서가 Elara에게 친근하게 건네는 채팅 말투 1~2문장
+   - `skip_check`: 스킵 구간 + `제대로 아는지 체크` 1줄 질문 (`PREMISE.md` 기준선 참고)
+   - `chips`: `[키워드1, 키워드2, 키워드3]`
+4. 내가 대전제 형상이나 번뜩 떠오른 아이디어를 말하면 `clips/` 말고 `ideas/` 폴더에 저장해줘.
+5. GitHub `elara-form/insight-vault`에 `[적용요청]` 이슈가 올라오면 확인하고 실행 계획을 잡아줘.
+6. 푸시만 하면 GitHub Actions가 `widget-feed.json`과 실시간 보드/위젯을 자동 갱신하니까 별도 수동 빌드는 안 해도 돼.
 ```
 
-### Claude Duet에게 보낼 한 마디
+### Claude Duet에게 보낼 전환 지시 (그대로 복붙)
 ```text
-인사이트 보관함이 Pull 기반 v2.4로 개편됐어.
-앞으로 브리핑하거나 보관함을 볼 때 67개 전체 원석을 훑지 말고, 아래 JSON 하나만 읽어줘:
+인사이트 보관함이 Pull 기반 v2.9로 개편됐고, 실시간 공전 뉴로 보드(https://elara-form.github.io/insight-vault/)로 자동 배포돼.
+앞으로 브리핑하거나 인사이트를 다룰 때 67개 전체 원석을 훑지 말고 아래 JSON 하나만 읽어줘:
 https://raw.githubusercontent.com/elara-form/insight-vault/main/data/widget-feed.json
 
 규칙:
-1. "안 본 것 67개" 같은 누적 부채 지표는 쓰지 말고, `projects`(P1~P3)의 `next_action`과 `active_clips`의 `extract`(🎁 내가 뽑아먹을 것) 중심으로만 브리핑해줘.
-2. 스킵 제안할 때는 `PREMISE.md`의 `Skill Baseline`을 기준으로 `skip_check`(🟡 제대로 아는지 체크) 질문을 1줄 붙여줘.
-3. 내가 "써먹었어"라고 한 클립은 `status: applied`로 바꾸고 `active`에서 빼줘.
+1. "안 본 것 67개" 같은 누적 부채 지표는 쓰지 말고, `projects`(P1~P3)의 `next_action`과 `active_clips`의 `secretary_tip`·`extract` 중심으로만 브리핑해줘.
+2. 스킵 제안할 때는 `PREMISE.md`의 `Skill Baseline`을 기준으로 `제대로 아는지 체크` 질문을 1줄 붙여줘.
+3. 내가 "써먹었어/뽑아먹었어"라고 한 클립은 `status: applied`로 바꾸고 `active`에서 빼줘.
 ```

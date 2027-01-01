@@ -157,6 +157,46 @@
     </div>
   </div>
 
+  <!-- 1-Click AI Apply Launcher Modal -->
+  <div id="ai-apply-modal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/65">
+    <div class="w-full sm:max-w-md rounded-t-2xl sm:rounded-xl bg-[var(--card)] border border-[var(--border)] p-5 space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div class="space-y-0.5 min-w-0">
+          <div id="ai-apply-meta" class="text-xs font-mono text-[var(--primary)]">⚡ AI 바로 적용 준비 완료</div>
+          <h3 id="ai-apply-title" class="text-sm font-bold text-[var(--foreground)] leading-snug"></h3>
+        </div>
+        <button id="ai-apply-close" type="button" class="px-2 py-1 rounded text-xs border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer shrink-0">닫기</button>
+      </div>
+
+      <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--card-border)] space-y-1.5">
+        <div class="flex items-center justify-between text-xs">
+          <span class="font-semibold text-[var(--success)]">✓ 실행 프롬프트가 클립보드에 자동 복사됐어요</span>
+          <button id="ai-apply-recopy" type="button" class="text-[var(--link)] underline cursor-pointer">다시 복사</button>
+        </div>
+        <p id="ai-apply-prompt" class="text-xs font-mono text-[var(--muted-foreground)] leading-relaxed max-h-28 overflow-y-auto break-words"></p>
+      </div>
+
+      <div class="space-y-2">
+        <a id="ai-launch-claude" href="#" target="_blank" rel="noopener noreferrer"
+          class="w-full py-2.5 px-4 rounded-xl text-sm font-bold flex items-center justify-between bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition">
+          <span>⚡ Claude에서 바로 실행 (프롬프트 자동 입력)</span>
+          <span>열기 ↗</span>
+        </a>
+        <a id="ai-launch-chatgpt" href="#" target="_blank" rel="noopener noreferrer"
+          class="w-full py-2 px-4 rounded-xl text-xs font-semibold flex items-center justify-between border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:bg-[var(--accent)] transition">
+          <span>💬 ChatGPT에서 바로 실행</span>
+          <span>열기 ↗</span>
+        </a>
+        <a id="ai-launch-github" href="#" target="_blank" rel="noopener noreferrer"
+          class="w-full py-2 px-4 rounded-xl text-xs font-semibold flex items-center justify-between border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition">
+          <span>📌 GitHub 적용 요청 티켓 남기기 (나비스/에이전트용)</span>
+          <span>등록 ↗</span>
+        </a>
+      </div>
+      <p class="text-[11px] text-[var(--muted-foreground)] text-center">Muse(나비스)·Gemini·Antigravity에 적용하려면 그대로 붙여넣기(Ctrl/Cmd+V)만 하세요.</p>
+    </div>
+  </div>
+
   <script>
     const FEED_URLS = [
       "./widget-feed.json",
@@ -387,9 +427,53 @@
       `;
     }
 
+    function buildAiApplyPrompt(proj, clip) {
+      return [
+        `[내 현재 슬롯] ${proj.short_id} · ${proj.level} (${proj.name})`,
+        `[이번 주 목표] ${proj.next_action}`,
+        `[적용할 인사이트] #${clip.id} ${clip.title}`,
+        `[뽑아먹을 핵심] ${clip.extract}`,
+        clip.url ? `[원문] ${clip.url}` : "",
+        "",
+        "위 인사이트의 핵심만 내 현재 작업에 바로 적용할 수 있도록 구체적인 수정안(또는 실행 파일/규칙 초안)을 작성하고, 완성 후 직접 점검할 검증 체크리스트 3줄까지 같이 만들어줘."
+      ].filter(Boolean).join("\n");
+    }
+
+    function openAiApplyLauncher(projId, clipId) {
+      const proj = state.projects.find(p => p.id === projId);
+      const clip = proj?.active_clips.find(c => c.id === clipId);
+      if (!proj || !clip) return;
+
+      const prompt = buildAiApplyPrompt(proj, clip);
+      navigator.clipboard?.writeText(prompt);
+
+      document.getElementById("ai-apply-meta").textContent = `⚡ ${proj.short_id} · ${proj.level} · 클립 #${clip.id}`;
+      document.getElementById("ai-apply-title").textContent = clip.title;
+      document.getElementById("ai-apply-prompt").textContent = prompt;
+
+      const encoded = encodeURIComponent(prompt);
+      document.getElementById("ai-launch-claude").href = `https://claude.ai/new?q=${encoded}`;
+      document.getElementById("ai-launch-chatgpt").href = `https://chatgpt.com/?q=${encoded}`;
+      const issueTitle = encodeURIComponent(`[적용요청] #${clip.id} ${clip.short || clip.title.slice(0, 24)} (${proj.short_id})`);
+      const issueBody = encodeURIComponent(prompt);
+      document.getElementById("ai-launch-github").href = `https://github.com/elara-form/insight-vault/issues/new?title=${issueTitle}&body=${issueBody}`;
+
+      document.getElementById("ai-apply-recopy").onclick = () => {
+        navigator.clipboard?.writeText(prompt);
+        showToast("실행 프롬프트를 다시 복사했습니다");
+      };
+
+      document.getElementById("ai-apply-modal").classList.remove("hidden");
+      showToast("실행 프롬프트 복사 완료 — 원하는 AI를 눌러 바로 실행하세요");
+    }
+
+    function closeAiApplyLauncher() {
+      document.getElementById("ai-apply-modal").classList.add("hidden");
+    }
+
     function renderHeader() {
       document.getElementById("north-star").textContent = state.north_star;
-      document.getElementById("feed-sync-meta").textContent = `UI v2.8 · feed ${(state.generated_at || "").slice(0, 16).replace("T", " ")} UTC`;
+      document.getElementById("feed-sync-meta").textContent = `UI v2.9 · feed ${(state.generated_at || "").slice(0, 16).replace("T", " ")} UTC`;
       document.getElementById("forward-kpis").innerHTML = `
         <span class="px-2.5 py-1 rounded-md text-xs font-mono tabular-nums bg-[var(--content)] border border-[var(--card-border)]">집중 <strong>${activeCount()}</strong>/15</span>
         <span class="px-2.5 py-1 rounded-md text-xs font-mono tabular-nums bg-[var(--content)] border border-[var(--card-border)] text-[var(--success)]">뽑아먹음 <strong>${state.stats.applied || 0}</strong></span>
@@ -541,11 +625,12 @@
                 </div>
               </div>
 
-              <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-[var(--card-border)]">
-                <button type="button" data-open="${proj.id}|${clip.id}" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] underline cursor-pointer">막힌 단어 저장 · 프롬프트 복사</button>
-                <div class="flex items-center gap-2">
-                  <button type="button" data-shelf="${proj.id}|${clip.id}" class="px-3 py-1.5 rounded-lg text-xs border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">스킵 → 창고</button>
-                  <button type="button" data-apply="${proj.id}|${clip.id}" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">뽑아먹음 ✓</button>
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--card-border)]">
+                <button type="button" data-open="${proj.id}|${clip.id}" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] underline cursor-pointer">막힌 단어 저장 · 상세</button>
+                <div class="flex flex-wrap items-center gap-2">
+                  <button type="button" data-ai-apply="${proj.id}|${clip.id}" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">⚡ AI 바로 적용</button>
+                  <button type="button" data-shelf="${proj.id}|${clip.id}" class="px-2.5 py-1.5 rounded-lg text-xs border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">스킵</button>
+                  <button type="button" data-apply="${proj.id}|${clip.id}" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] text-[var(--success)] hover:bg-[var(--accent)] cursor-pointer">뽑아먹음 ✓</button>
                 </div>
               </div>
             </div>
@@ -645,6 +730,7 @@
       root.querySelectorAll("[data-apply]").forEach(btn => { btn.onclick = () => { const [p, c] = btn.dataset.apply.split("|"); applyClip(p, c); }; });
       root.querySelectorAll("[data-shelf]").forEach(btn => { btn.onclick = () => { const [p, c] = btn.dataset.shelf.split("|"); moveClipToReference(p, c); }; });
       root.querySelectorAll("[data-open]").forEach(btn => { btn.onclick = () => { const [p, c] = btn.dataset.open.split("|"); openDetail(p, c); }; });
+      root.querySelectorAll("[data-ai-apply]").forEach(btn => { btn.onclick = () => { const [p, c] = btn.dataset.aiApply.split("|"); openAiApplyLauncher(p, c); }; });
 
       const hubEls = hubs.map((h, hIdx) => ({
         h,
@@ -795,9 +881,10 @@
                     <!-- Bottom Actions -->
                     <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
                       <button type="button" data-open="${proj.id}|${clip.id}" class="px-2.5 py-1 rounded-lg text-xs border border-[var(--border)] text-[var(--warning)] hover:bg-[var(--accent)] cursor-pointer">🟡 제대로 아는지 체크</button>
-                      <div class="flex items-center gap-1.5">
+                      <div class="flex flex-wrap items-center gap-1.5">
+                        <button type="button" data-ai-apply="${proj.id}|${clip.id}" class="px-3 py-1 rounded-lg text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">⚡ AI 바로 적용</button>
                         <button type="button" data-shelf="${proj.id}|${clip.id}" class="px-2.5 py-1 rounded-lg text-xs border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">스킵</button>
-                        <button type="button" data-apply="${proj.id}|${clip.id}" class="px-3 py-1 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">뽑아먹음 ✓</button>
+                        <button type="button" data-apply="${proj.id}|${clip.id}" class="px-2.5 py-1 rounded-lg text-xs font-semibold border border-[var(--border)] text-[var(--success)] hover:bg-[var(--accent)] cursor-pointer">뽑아먹음 ✓</button>
                       </div>
                     </div>
                   </div>
@@ -819,6 +906,7 @@
       root.querySelectorAll("[data-apply]").forEach(btn => { btn.onclick = () => { const [p, c] = btn.dataset.apply.split("|"); applyClip(p, c); }; });
       root.querySelectorAll("[data-shelf]").forEach(btn => { btn.onclick = () => { const [p, c] = btn.dataset.shelf.split("|"); moveClipToReference(p, c); }; });
       root.querySelectorAll("[data-open]").forEach(btn => { btn.onclick = () => { const [p, c] = btn.dataset.open.split("|"); openDetail(p, c); }; });
+      root.querySelectorAll("[data-ai-apply]").forEach(btn => { btn.onclick = () => { const [p, c] = btn.dataset.aiApply.split("|"); openAiApplyLauncher(p, c); }; });
     }
 
     function renderIdeasAndWordsView() {
@@ -998,6 +1086,8 @@
 
     document.getElementById("modal-close").onclick = closeDetail;
     document.getElementById("detail-modal").onclick = (e) => { if (e.target.id === "detail-modal") closeDetail(); };
+    document.getElementById("ai-apply-close").onclick = closeAiApplyLauncher;
+    document.getElementById("ai-apply-modal").onclick = (e) => { if (e.target.id === "ai-apply-modal") closeAiApplyLauncher(); };
     document.getElementById("copy-state-btn").onclick = () => {
       if (!state) return;
       navigator.clipboard?.writeText(JSON.stringify({ updated_at: new Date().toISOString(), ideas: state.ideas, words: state.words, changes: changesLog }, null, 2));

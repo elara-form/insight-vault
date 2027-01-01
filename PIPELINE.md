@@ -43,8 +43,13 @@ owners: Elara (최종 판단), 나비스/Muse (수집·1차 분류), Claude Duet
    project: P1-level1-manual | P2-level23-video-pipeline | P3-level4-ai-team | none
    source: auto | manual
    type: clip | note
-   extract: "내가 여기서 정확히 뽑아먹을 구체적 혜택·수치·구간 1문장 (추상 요약·숙제 톤 금지, active 필수)"
-   skip_check: "스킵해도 되는 구간 + '제대로 아는지 체크' 질문 1줄 (기초 누락 방지 안전장치, active 필수)"
+   icon: "🎬" # 좌측 카드 이모티콘 1개 (active 필수)
+   short: "11스킬 순서" # 뉴로 맵 위성 짧은 라벨 (active 필수)
+   extract: "내가 여기서 정확히 뽑아먹을 구체적 혜택·수치·구간 1문장 (active 필수)"
+   secretary_tip: "루미 비서 친근한 말투로 Elara에게 건네는 1~2문장 팁 (active 필수)"
+   skip_check: "스킵해도 되는 구간 + '제대로 아는지 체크' 질문 1줄 (active 필수)"
+   chips: [키워드1, 키워드2, 키워드3] # 선택 (모바일 칩 2~3개)
+   thumb_url: "" # 선택 (YouTube는 자동 추출, 인스타 캡쳐 저장 시 docs/thumbs/NNN.jpg 경로)
    ```
    - **명확성 원칙 (애매한 설명 금지)**: “구조화한다 / 이식한다 / 학습시킨다” 같은 추상 표현 대신 **구체적 숫자·순서·문장·구간(타임스탬프)**을 직접 적어, 2초만 읽어도 **“이거 읽으면 바로 이득이네!”**가 느껴지게 쓴다.
    - **3구간 스킵 안전장치**: `PREMISE.md`의 `Skill Baseline`을 기준으로 ① **🟢 뽑아먹기(`extract`)** ② **🟡 제대로 아는지 체크 후 스킵(`skip_check`)** ③ **⚪ 창고 보관(`reference`)**으로 구분한다. 기초 영역은 무조건 스킵시키지 않고 반드시 1줄 자가진단 질문을 붙인다.

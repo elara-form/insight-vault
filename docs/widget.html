@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elara 1초 뽑아먹기 위젯</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg: #080d1e;
+      --card: #10172f;
+      --content: #161f3d;
+      --border: #243055;
+      --fg: #eef2ff;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-fg: #081226;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --link: #7dd3fc;
+    }
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif;
+    }
+  </style>
+</head>
+<body class="antialiased m-0 p-3">
+  <div id="app" class="max-w-md mx-auto space-y-2.5">
+    <div class="p-4 rounded-xl text-xs text-center" style="background:var(--card);border:1px solid var(--border);color:var(--muted);">
+      피드를 불러오는 중...
+    </div>
+  </div>
+
+  <script>
+    const FEED_URLS = [
+      "./widget-feed.json",
+      "https://raw.githubusercontent.com/elara-form/insight-vault/main/data/widget-feed.json"
+    ];
+
+    let feed = null;
+    let activeIdx = 0;
+    let tipCursor = [0, 0, 0];
+    let showSkip = false;
+    let localApplied = 0;
+
+    async function loadFeed() {
+      for (const u of FEED_URLS) {
+        try {
+          const res = await fetch(u + "?t=" + Date.now(), { cache: "no-store" });
+          if (res.ok) return await res.json();
+        } catch (e) {}
+      }
+      throw new Error("widget-feed.json을 불러오지 못했습니다.");
+    }
+
+    function remainingActive() {
+      return feed.projects.reduce((s, p) => s + p.active_clips.length, 0);
+    }
+
+    function render() {
+      const app = document.getElementById("app");
+      const proj = feed.projects[activeIdx];
+      const cur = proj.active_clips.length ? tipCursor[activeIdx] % proj.active_clips.length : 0;
+      const tip = proj.active_clips[cur];
+
+      app.innerHTML = `
+        <div class="flex items-center justify-between gap-2 pb-2" style="border-bottom:1px solid var(--border);">
+          <div class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap">
+            ${feed.projects.map((p, idx) => `
+              <button type="button" data-idx="${idx}" class="px-2.5 py-1 rounded-md text-xs font-semibold cursor-pointer"
+                style="${idx === activeIdx
+                  ? "background:var(--primary);color:var(--primary-fg);border:1px solid transparent;"
+                  : "background:transparent;color:var(--muted);border:1px solid var(--border);"}">
+                ${p.short_id} · ${p.level} (${p.active_clips.length})
+              </button>
+            `).join("")}
+          </div>
+          <div class="text-xs font-mono shrink-0" style="color:var(--muted);">
+            집중 <strong style="color:var(--fg);">${remainingActive()}</strong> · 완료 <strong style="color:var(--success);">${(feed.stats.applied || 0) + localApplied}</strong>
+          </div>
+        </div>
+
+        <div class="px-3 py-2 rounded-lg text-xs leading-snug" style="background:var(--content);border:1px solid var(--border);">
+          <span class="font-semibold mr-1.5" style="color:var(--primary);">다음 1액션</span>
+          <span>${proj.next_action}</span>
+        </div>
+
+        ${tip ? `
+          <div class="p-3 rounded-xl space-y-2" style="background:var(--card);border:1px solid var(--border);">
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <span class="truncate" style="color:var(--muted);">
+                대전제 → <strong style="color:var(--fg);">${proj.short_label || proj.short_id}</strong> → <span class="font-mono">#${tip.id}</span>
+              </span>
+              <a href="${tip.url}" target="_blank" rel="noopener noreferrer" class="font-semibold shrink-0 hover:underline" style="color:var(--link);">원문 ↗</a>
+            </div>
+            <div class="space-y-1">
+              <div class="text-xs font-semibold" style="color:var(--success);">🎁 내가 뽑아먹을 것 (${cur + 1}/${proj.active_clips.length})</div>
+              <p class="text-sm font-medium leading-snug">${tip.extract}</p>
+            </div>
+            ${showSkip ? `
+              <div class="p-2.5 rounded-lg text-xs leading-relaxed" style="background:var(--content);border:1px solid var(--border);color:var(--muted);">
+                <span class="font-semibold mr-1" style="color:var(--warning);">🟡 제대로 아는지 체크:</span>${tip.skip_check || ""}
+              </div>
+            ` : ""}
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1.5" style="border-top:1px solid var(--border);">
+              <button id="btn-skip-toggle" type="button" class="text-xs hover:underline cursor-pointer" style="color:var(--warning);">
+                ${showSkip ? "🟡 제대로 아는지 체크 접기 ▲" : "🟡 제대로 아는지 체크 ▼"}
+              </button>
+              <div class="flex items-center gap-1.5">
+                <button id="btn-apply" type="button" class="px-2.5 py-1 rounded text-xs font-semibold cursor-pointer" style="background:var(--primary);color:var(--primary-fg);">뽑아먹음 ✓</button>
+                ${proj.active_clips.length > 1 ? `<button id="btn-next" type="button" class="px-2 py-1 rounded text-xs cursor-pointer" style="border:1px solid var(--border);color:var(--muted);">다음 →</button>` : ""}
+              </div>
+            </div>
+          </div>
+        ` : `
+          <div class="p-3 rounded-xl text-xs text-center" style="background:var(--card);border:1px dashed var(--border);color:var(--muted);">
+            이 슬롯에서 뽑아먹을 클립을 모두 처리했습니다.
+          </div>
+        `}
+
+        <div class="flex items-center justify-between text-xs pt-0.5" style="color:var(--muted);">
+          <a href="./index.html" class="hover:underline" style="color:var(--link);">🧠 전체 뉴로 맵 열기 ↗</a>
+          <span class="font-mono">${(feed.generated_at || "").slice(0, 10)}</span>
+        </div>
+      `;
+
+      app.querySelectorAll("[data-idx]").forEach(b => {
+        b.onclick = () => { activeIdx = Number(b.dataset.idx); showSkip = false; render(); };
+      });
+      const skipBtn = document.getElementById("btn-skip-toggle");
+      if (skipBtn) skipBtn.onclick = () => { showSkip = !showSkip; render(); };
+      const applyBtn = document.getElementById("btn-apply");
+      if (applyBtn) applyBtn.onclick = () => {
+        proj.active_clips.splice(cur, 1);
+        localApplied += 1;
+        tipCursor[activeIdx] = 0;
+        showSkip = false;
+        render();
+      };
+      const nextBtn = document.getElementById("btn-next");
+      if (nextBtn) nextBtn.onclick = () => {
+        tipCursor[activeIdx] = (cur + 1) % proj.active_clips.length;
+        showSkip = false;
+        render();
+      };
+    }
+
+    loadFeed()
+      .then(data => { feed = data; render(); })
+      .catch(err => {
+        document.getElementById("app").innerHTML = `<div class="p-4 rounded-xl text-xs text-center" style="background:var(--card);border:1px solid var(--border);color:var(--warning);">${err.message}</div>`;
+      });
+  </script>
+</body>
+</html>

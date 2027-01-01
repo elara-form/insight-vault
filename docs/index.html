@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elara Insight Neuro Board (Live)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #070b19;
+      --card: #0f162d;
+      --content: #151e3b;
+      --border: #25335c;
+      --card-border: #1e2a4d;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --primary: #38bdf8;
+      --primary-foreground: #071226;
+      --secondary: #1e2949;
+      --secondary-foreground: #e2e8f0;
+      --accent: #1e2a4d;
+      --link: #7dd3fc;
+      --success: #34d399;
+      --warning: #fbbf24;
+    }
+    body {
+      background: var(--background);
+      color: var(--foreground);
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif;
+    }
+    @keyframes orbitPulse {
+      0%, 100% { opacity: 0.55; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.06); }
+    }
+    @keyframes synapseFlow {
+      from { stroke-dashoffset: 36; }
+      to { stroke-dashoffset: 0; }
+    }
+    .neuro-pulse { animation: orbitPulse 3.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .synapse-active { stroke-dasharray: 8 4; animation: synapseFlow 1.6s linear infinite; }
+    .neuro-pill { transition: filter 0.2s ease, opacity 0.2s ease; }
+    .neuro-pill:hover { filter: drop-shadow(0 0 8px rgba(125, 211, 252, 0.78)); }
+  </style>
+</head>
+<body class="antialiased m-0 p-0">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-5 space-y-5">
+
+    <header class="p-4 sm:p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3.5">
+      <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+        <div class="space-y-1 min-w-0">
+          <div class="flex flex-wrap items-center gap-2 text-xs text-[var(--muted-foreground)] font-mono">
+            <span>ELARA · INSIGHT NEURO BOARD (LIVE)</span>
+            <span>·</span>
+            <span id="feed-sync-meta">syncing widget-feed.json...</span>
+          </div>
+          <h1 id="north-star" class="text-base sm:text-lg font-bold tracking-tight text-[var(--foreground)]">불러오는 중...</h1>
+        </div>
+        <div id="forward-kpis" class="flex flex-wrap items-center gap-2 shrink-0"></div>
+      </div>
+
+      <details class="rounded-lg bg-[var(--content)] border border-[var(--card-border)] px-3 py-2 text-xs">
+        <summary class="cursor-pointer font-semibold text-[var(--foreground)] select-none">
+          나의 기준선 (AI가 ‘뽑아먹을 것’과 ‘제대로 아는지 체크’를 나누는 기준)
+        </summary>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2.5 mt-2 border-t border-[var(--card-border)]">
+          <div class="space-y-1">
+            <div class="font-semibold text-[var(--success)]">이미 써본 영역 (체크 후 스킵 가능)</div>
+            <ul class="list-disc pl-4 space-y-0.5 text-[var(--muted-foreground)]">
+              <li>Antigravity Rules · Skills · Plugins · Artifacts · Schedule</li>
+              <li>Claude / Gemini / Muse 협업 (AgentPeerChat · Muse Dash)</li>
+              <li>HyperFrames · Figma 기반 동영상 제작 흐름</li>
+              <li>기본 CLI 실행 및 AI 작업 위임</li>
+            </ul>
+          </div>
+          <div class="space-y-1">
+            <div class="font-semibold text-[var(--warning)]">기초 체크 필수 (무조건 스킵 금지)</div>
+            <ul class="list-disc pl-4 space-y-0.5 text-[var(--muted-foreground)]">
+              <li>Git 매뉴얼·지침 우선순위 (CLAUDE.md · 커밋/브랜치 원리)</li>
+              <li>판단 근거 명문화 &amp; 실패 사례(eval) 디버깅</li>
+              <li>고정 순서(코드) vs 판단 지점(에이전트) 경계 분리</li>
+              <li>CrossCheck · 반론(역설) 모의 프롬프트 설계</li>
+            </ul>
+          </div>
+        </div>
+      </details>
+    </header>
+
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div id="main-tabs" class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap"></div>
+      <div class="flex items-center gap-2">
+        <a href="./widget.html" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--link)] hover:bg-[var(--accent)] transition">
+          1초 위젯 ↗
+        </a>
+        <button id="copy-state-btn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--accent)] transition cursor-pointer">
+          변경 상태 복사
+        </button>
+        <button id="reset-all-btn" type="button" class="px-2.5 py-1.5 rounded-lg text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">
+          새로고침
+        </button>
+      </div>
+    </div>
+
+    <main id="view-root" class="space-y-5">
+      <div class="p-8 rounded-xl bg-[var(--card)] border border-[var(--border)] text-center text-xs text-[var(--muted-foreground)]">
+        GitHub <code>widget-feed.json</code> 실시간 데이터를 불러오는 중...
+      </div>
+    </main>
+
+    <footer class="pt-3 border-t border-[var(--card-border)] flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+      <span>SSOT: <a href="https://github.com/elara-form/insight-vault" target="_blank" rel="noopener noreferrer" class="text-[var(--link)] hover:underline">elara-form/insight-vault</a> · GitHub Actions 자동 동기화</span>
+      <span id="toast-msg" class="text-[var(--success)] font-medium"></span>
+    </footer>
+  </div>
+
+  <!-- Detail Modal -->
+  <div id="detail-modal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/60">
+    <div class="w-full sm:max-w-lg rounded-t-2xl sm:rounded-xl bg-[var(--card)] border border-[var(--border)] p-5 space-y-4 max-h-[85vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-3">
+        <div class="space-y-1 min-w-0">
+          <div id="modal-meta" class="text-xs font-mono text-[var(--muted-foreground)]"></div>
+          <h2 id="modal-title" class="text-base font-bold text-[var(--foreground)] leading-snug"></h2>
+        </div>
+        <button id="modal-close" type="button" class="px-2 py-1 rounded text-xs border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer shrink-0">닫기</button>
+      </div>
+
+      <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--card-border)] space-y-1">
+        <div class="text-xs font-semibold text-[var(--success)]">🎁 내가 뽑아먹을 것</div>
+        <p id="modal-extract" class="text-sm text-[var(--foreground)] leading-relaxed"></p>
+      </div>
+
+      <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--card-border)] space-y-1">
+        <div class="text-xs font-semibold text-[var(--warning)]">🟡 제대로 아는지 체크</div>
+        <p id="modal-skip" class="text-xs text-[var(--foreground)] leading-relaxed"></p>
+      </div>
+
+      <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--card-border)] space-y-2">
+        <div class="text-xs font-semibold text-[var(--muted-foreground)]">📖 원문 보다가 막힌 단어 바로 저장</div>
+        <div class="flex gap-1.5">
+          <input id="modal-word-input" type="text" placeholder="막힌 단어 (예: -14 LUFS, eval)" class="flex-1 px-2.5 py-1.5 rounded text-xs bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]" />
+          <button id="modal-word-add" type="button" class="px-2.5 py-1.5 rounded text-xs font-medium border border-[var(--border)] hover:bg-[var(--accent)] cursor-pointer shrink-0">단어장 저장</button>
+        </div>
+      </div>
+
+      <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--card-border)] space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold text-[var(--muted-foreground)]">Claude Code / Muse 바로 적용 요청</span>
+          <button id="modal-copy-prompt" type="button" class="text-xs px-2.5 py-1 rounded bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">프롬프트 복사</button>
+        </div>
+        <p id="modal-prompt" class="text-xs font-mono text-[var(--foreground)] leading-relaxed break-words"></p>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--card-border)]">
+        <a id="modal-url" href="#" target="_blank" rel="noopener noreferrer" class="text-xs text-[var(--link)] font-medium underline">원문 링크 열기 ↗</a>
+        <div id="modal-actions" class="flex items-center gap-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const FEED_URLS = [
+      "./widget-feed.json",
+      "https://raw.githubusercontent.com/elara-form/insight-vault/main/data/widget-feed.json"
+    ];
+    const LOCAL_OVERLAY_KEY = "elara_live_board_overlay_v1";
+
+    let state = null;
+    let currentTab = "neuro";
+    let selectedNode = { kind: "project", projId: "P1-level1-manual" };
+    let slotFilter = "ALL";
+    let searchQuery = "";
+    let changesLog = [];
+    let orbitRunning = true;
+    let orbitElapsed = 0;
+    let orbitRafId = null;
+    let orbitLastTs = null;
+
+    function stopOrbitLoop() {
+      if (orbitRafId !== null) {
+        cancelAnimationFrame(orbitRafId);
+        orbitRafId = null;
+      }
+      orbitLastTs = null;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast-msg");
+      if (!el) return;
+      el.textContent = msg;
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => { el.textContent = ""; }, 2600);
+    }
+
+    function saveOverlay() {
+      try {
+        localStorage.setItem(LOCAL_OVERLAY_KEY, JSON.stringify({
+          ideas: state.ideas,
+          words: state.words,
+          changes: changesLog
+        }));
+      } catch (e) {}
+    }
+
+    async function fetchLiveFeed() {
+      for (const url of FEED_URLS) {
+        try {
+          const res = await fetch(url + "?t=" + Date.now(), { cache: "no-store" });
+          if (res.ok) return await res.json();
+        } catch (e) {}
+      }
+      throw new Error("widget-feed.json을 불러올 수 없습니다.");
+    }
+
+    function normalizeFeed(raw) {
+      const data = JSON.parse(JSON.stringify(raw));
+      data.projects = (data.projects || []).map(p => ({
+        ...p,
+        short_label: p.short_label || p.slug || p.short_id,
+        next_action_done: false,
+        active_clips: (p.active_clips || []).map(c => ({
+          ...c,
+          short: c.short || (c.title || "").slice(0, 10)
+        }))
+      }));
+      data.ideas = (data.ideas || []).map(i => ({
+        ...i,
+        body: i.body || i.summary || ""
+      }));
+      data.words = data.words || [];
+      data.reference_index = data.reference_index || [];
+      return data;
+    }
+
+    function activeCount() {
+      return state.projects.reduce((s, p) => s + p.active_clips.length, 0);
+    }
+
+    function activeWordsCount() {
+      return state.words.filter(w => !w.mastered).length;
+    }
+
+    function applyClip(projId, clipId) {
+      const proj = state.projects.find(p => p.id === projId);
+      const idx = proj.active_clips.findIndex(c => c.id === clipId);
+      if (idx === -1) return;
+      const [clip] = proj.active_clips.splice(idx, 1);
+      state.stats.applied = (state.stats.applied || 0) + 1;
+      changesLog.push({ id: clip.id, action: "applied", project: proj.short_id });
+      if (selectedNode.kind === "clip" && selectedNode.id === clipId) {
+        selectedNode = { kind: "project", projId };
+      }
+      saveOverlay();
+      render();
+      showToast(`#${clip.id} 뽑아먹음 완료 ✓`);
+    }
+
+    function moveClipToReference(projId, clipId) {
+      const proj = state.projects.find(p => p.id === projId);
+      const idx = proj.active_clips.findIndex(c => c.id === clipId);
+      if (idx === -1) return;
+      const [clip] = proj.active_clips.splice(idx, 1);
+      state.reference_index.unshift({
+        id: clip.id,
+        title: clip.title,
+        date_saved: clip.date_saved,
+        category: proj.short_id,
+        url: clip.url,
+        extract: clip.extract,
+        skip_check: clip.skip_check
+      });
+      changesLog.push({ id: clip.id, action: "skip_to_reference", from: proj.short_id });
+      if (selectedNode.kind === "clip" && selectedNode.id === clipId) {
+        selectedNode = { kind: "project", projId };
+      }
+      saveOverlay();
+      render();
+      showToast(`#${clip.id} 창고에 보관`);
+    }
+
+    function pullFromReference(clipId, targetShortId) {
+      const idx = state.reference_index.findIndex(r => r.id === clipId);
+      if (idx === -1) return;
+      const proj = state.projects.find(p => p.short_id === targetShortId);
+      if (!proj) return;
+      if (proj.active_clips.length >= 5) {
+        showToast(`${targetShortId} 슬롯이 최대 5개입니다. 기존 1개를 먼저 정리해 주세요.`);
+        return;
+      }
+      const [ref] = state.reference_index.splice(idx, 1);
+      proj.active_clips.unshift({
+        id: ref.id,
+        short: `#${ref.id}`,
+        title: ref.title,
+        date_saved: ref.date_saved,
+        extract: ref.extract || `${proj.short_id}(${proj.level}) 작업에 바로 써먹기 위해 창고에서 끌어옴`,
+        skip_check: ref.skip_check || "내 기준선과 겹치는 입문 설명은 스킵하고 필요한 구간만 발췌",
+        url: ref.url || "https://github.com/elara-form/insight-vault",
+        stale: false
+      });
+      changesLog.push({ id: ref.id, action: "pull_to_active", to: targetShortId });
+      saveOverlay();
+      render();
+      showToast(`#${ref.id} → ${targetShortId} 궤도에 연결됨`);
+    }
+
+    function addWord(term, meaning, clipRef) {
+      const cleanTerm = term.trim();
+      if (!cleanTerm) return;
+      state.words.unshift({
+        id: "w-" + Date.now(),
+        term: cleanTerm,
+        meaning: (meaning || "원문 보다가 막힌 단어 — 내 말로 1줄 정리 예정").trim(),
+        clip: clipRef || "직접 추가",
+        mastered: false
+      });
+      saveOverlay();
+      render();
+      showToast(`'${cleanTerm}' 단어장에 저장됨`);
+    }
+
+    function openDetail(projId, clipId) {
+      const proj = state.projects.find(p => p.id === projId);
+      const clip = proj.active_clips.find(c => c.id === clipId);
+      if (!clip) return;
+
+      document.getElementById("modal-meta").textContent = `대전제 → ${proj.short_id} (${proj.level}) → 클립 #${clip.id} · ${clip.date_saved}`;
+      document.getElementById("modal-title").textContent = clip.title;
+      document.getElementById("modal-extract").textContent = clip.extract;
+      document.getElementById("modal-skip").textContent = clip.skip_check || "";
+
+      const promptText = `내 ${proj.short_id}(${proj.level}) 작업 중이야. 클립 #${clip.id}에서 내가 뽑아먹을 핵심("${clip.extract}")만 떼어서 바로 적용할 수 있게 3분 체크리스트로 만들어줘.`;
+      document.getElementById("modal-prompt").textContent = promptText;
+      document.getElementById("modal-url").href = clip.url || "#";
+
+      const wInput = document.getElementById("modal-word-input");
+      wInput.value = "";
+      document.getElementById("modal-word-add").onclick = () => {
+        if (!wInput.value.trim()) return;
+        addWord(wInput.value, "", `#${clip.id}`);
+        wInput.value = "";
+      };
+      document.getElementById("modal-copy-prompt").onclick = () => {
+        navigator.clipboard?.writeText(promptText);
+        showToast("실행 프롬프트를 복사했습니다");
+      };
+
+      const actEl = document.getElementById("modal-actions");
+      actEl.innerHTML = `
+        <button id="m-shelf" type="button" class="px-3 py-1.5 rounded-lg text-xs border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">스킵 → 창고</button>
+        <button id="m-apply" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">뽑아먹음 ✓</button>
+      `;
+      document.getElementById("m-apply").onclick = () => { closeDetail(); applyClip(projId, clipId); };
+      document.getElementById("m-shelf").onclick = () => { closeDetail(); moveClipToReference(projId, clipId); };
+      document.getElementById("detail-modal").classList.remove("hidden");
+    }
+
+    function closeDetail() {
+      document.getElementById("detail-modal").classList.add("hidden");
+    }
+
+    function renderHeader() {
+      document.getElementById("north-star").textContent = state.north_star;
+      document.getElementById("feed-sync-meta").textContent = `v${state.schema_version} · updated ${(state.generated_at || "").slice(0, 16).replace("T", " ")} UTC`;
+      document.getElementById("forward-kpis").innerHTML = `
+        <span class="px-2.5 py-1 rounded-md text-xs font-mono tabular-nums bg-[var(--content)] border border-[var(--card-border)]">집중 <strong>${activeCount()}</strong>/15</span>
+        <span class="px-2.5 py-1 rounded-md text-xs font-mono tabular-nums bg-[var(--content)] border border-[var(--card-border)] text-[var(--success)]">뽑아먹음 <strong>${state.stats.applied || 0}</strong></span>
+        <span class="px-2.5 py-1 rounded-md text-xs font-mono tabular-nums bg-[var(--content)] border border-[var(--card-border)] text-[var(--muted-foreground)]">아이디어 ${state.ideas.length} · 단어 ${activeWordsCount()}</span>
+      `;
+    }
+
+    function renderTabs() {
+      const tabs = [
+        { id: "neuro", label: "🧠 대전제 뉴로 맵" },
+        { id: "board", label: `🎯 집중 보드 (${activeCount()})` },
+        { id: "ideas", label: `💡 아이데이션·단어장 (${state.ideas.length}/${activeWordsCount()})` },
+        { id: "reference", label: `📦 참고 창고 (${state.reference_index.length})` }
+      ];
+      const el = document.getElementById("main-tabs");
+      el.innerHTML = tabs.map(t => `
+        <button type="button" data-tab="${t.id}" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer border ${
+          currentTab === t.id
+            ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent"
+            : "bg-[var(--card)] text-[var(--muted-foreground)] border-[var(--border)] hover:text-[var(--foreground)]"
+        }">${t.label}</button>
+      `).join("");
+      el.querySelectorAll("button").forEach(btn => {
+        btn.onclick = () => { currentTab = btn.dataset.tab; render(); };
+      });
+    }
+
+    function renderNeuroView() {
+      stopOrbitLoop();
+      const root = document.getElementById("view-root");
+      const core = { x: 480, y: 266 };
+      const hubConfigs = [
+        { baseX: 224, baseY: 224, driftRx: 10, driftRy: 6, driftSpeed: 0.22, driftPhase: 0.4, color: "#67e8f9", rxOuter: 102, ryOuter: 46, rxInner: 68, ryInner: 30, tiltDeg: -12, labelOffset: { dx: 0, dy: -52 } },
+        { baseX: 686, baseY: 142, driftRx: 11, driftRy: 7, driftSpeed: 0.19, driftPhase: 2.1, color: "#c4b5fd", rxOuter: 106, ryOuter: 48, rxInner: 70, ryInner: 32, tiltDeg: 14, labelOffset: { dx: 0, dy: -52 } },
+        { baseX: 714, baseY: 376, driftRx: 10, driftRy: 6, driftSpeed: 0.21, driftPhase: 4.0, color: "#fcd34d", rxOuter: 100, ryOuter: 44, rxInner: 66, ryInner: 29, tiltDeg: -10, labelOffset: { dx: 0, dy: 34 } }
+      ];
+      const hubs = state.projects.slice(0, 3).map((proj, idx) => ({ proj, ...hubConfigs[idx] }));
+      const ideaHub = { baseX: 290, baseY: 418, driftRx: 9, driftRy: 5, driftSpeed: 0.25, driftPhase: 1.2, color: "#a5b4fc", rx: 56, ry: 25, tiltDeg: -8 };
+
+      let dynamicEdgesSvg = "";
+      let dynamicRingsSvg = "";
+      let dynamicNodesSvg = "";
+
+      hubs.forEach((h, hIdx) => {
+        const isBranchActive = selectedNode.projId === h.proj.id;
+        dynamicEdgesSvg += `<path id="hub-synapse-${hIdx}" d="" fill="none" stroke="${h.color}" stroke-width="${isBranchActive ? 2.8 : 1.5}" stroke-opacity="${isBranchActive ? 0.92 : 0.42}" class="${isBranchActive ? "synapse-active" : ""}" />`;
+        dynamicRingsSvg += `
+          <g id="hub-rings-${hIdx}">
+            <ellipse cx="0" cy="0" rx="${h.rxOuter}" ry="${h.ryOuter}" fill="none" stroke="${h.color}" stroke-opacity="0.28" stroke-width="1.1" transform="rotate(${h.tiltDeg})" />
+            <ellipse cx="0" cy="0" rx="${h.rxInner}" ry="${h.ryInner}" fill="none" stroke="${h.color}" stroke-opacity="0.38" stroke-width="1" stroke-dasharray="3 4" transform="rotate(${h.tiltDeg})" />
+          </g>
+        `;
+
+        h.proj.active_clips.forEach((clip, cIdx) => {
+          const isSel = selectedNode.kind === "clip" && selectedNode.id === clip.id;
+          dynamicEdgesSvg += `<line id="sat-line-${hIdx}-${cIdx}" x1="0" y1="0" x2="0" y2="0" stroke="${h.color}" stroke-width="${isSel ? 2.4 : 0.9}" stroke-opacity="${isSel ? 0.95 : 0.22}" class="${isSel ? "synapse-active" : ""}" />`;
+          dynamicNodesSvg += `
+            <g id="sat-node-${hIdx}-${cIdx}" class="cursor-pointer neuro-pill" data-neuro-clip="${h.proj.id}|${clip.id}">
+              <circle cx="0" cy="0" r="18" fill="transparent" />
+              <circle cx="0" cy="0" r="${isSel ? 15 : 10}" fill="${h.color}" fill-opacity="${isSel ? 0.34 : 0.16}" />
+              <circle cx="0" cy="0" r="${isSel ? 7.5 : 5.2}" fill="${h.color}" stroke="#ffffff" stroke-opacity="${isSel ? 0.95 : 0.45}" stroke-width="${isSel ? 1.6 : 0.8}" />
+              ${isSel ? `
+                <g transform="translate(0, 14)">
+                  <rect x="-64" y="0" width="128" height="24" rx="12" fill="rgba(8, 13, 30, 0.94)" stroke="${h.color}" stroke-width="1.8" />
+                  <text x="0" y="16" text-anchor="middle" font-size="12" font-weight="700" fill="${h.color}">#${clip.id} ${clip.short}</text>
+                </g>
+              ` : ""}
+            </g>
+          `;
+        });
+
+        const isHubSel = selectedNode.kind === "project" && selectedNode.projId === h.proj.id;
+        dynamicNodesSvg += `
+          <g id="hub-node-${hIdx}" class="cursor-pointer neuro-pill" data-neuro-proj="${h.proj.id}">
+            <circle cx="0" cy="0" r="24" fill="transparent" />
+            <circle cx="0" cy="0" r="${isHubSel ? 23 : 17}" fill="${h.color}" fill-opacity="0.22" class="neuro-pulse" />
+            <circle cx="0" cy="0" r="10.5" fill="${h.color}" stroke="#ffffff" stroke-opacity="0.7" stroke-width="1.2" />
+            <g transform="translate(${h.labelOffset.dx}, ${h.labelOffset.dy})">
+              <rect x="-86" y="-14" width="172" height="40" rx="12" fill="rgba(8, 13, 30, 0.88)" stroke="${h.color}" stroke-width="${isHubSel ? 2.2 : 1.3}" />
+              <text x="0" y="2" text-anchor="middle" font-size="12" font-weight="700" fill="${h.color}">${h.proj.short_id} · ${h.proj.level}</text>
+              <text x="0" y="19" text-anchor="middle" font-size="12" font-weight="500" fill="#e2e8f0">${h.proj.short_label}</text>
+            </g>
+          </g>
+        `;
+      });
+
+      const isIdeaSel = selectedNode.kind === "idea";
+      dynamicEdgesSvg += `<path id="idea-synapse" d="" fill="none" stroke="${ideaHub.color}" stroke-width="${isIdeaSel ? 2.6 : 1.3}" stroke-dasharray="5 4" stroke-opacity="${isIdeaSel ? 0.95 : 0.45}" />`;
+      dynamicRingsSvg += `<g id="idea-rings"><ellipse cx="0" cy="0" rx="${ideaHub.rx}" ry="${ideaHub.ry}" fill="none" stroke="${ideaHub.color}" stroke-opacity="0.32" stroke-width="1" stroke-dasharray="3 4" transform="rotate(${ideaHub.tiltDeg})" /></g>`;
+      state.ideas.forEach((_, iIdx) => {
+        dynamicNodesSvg += `<g id="idea-sat-${iIdx}" class="cursor-pointer neuro-pill" data-neuro-idea="true"><circle cx="0" cy="0" r="14" fill="transparent" /><circle cx="0" cy="0" r="7" fill="${ideaHub.color}" fill-opacity="0.22" /><circle cx="0" cy="0" r="4" fill="#e0e7ff" /></g>`;
+      });
+      dynamicNodesSvg += `
+        <g id="idea-hub-node" class="cursor-pointer neuro-pill" data-neuro-idea="true">
+          <circle cx="0" cy="0" r="22" fill="transparent" />
+          <circle cx="0" cy="0" r="${isIdeaSel ? 22 : 16}" fill="${ideaHub.color}" fill-opacity="0.24" class="neuro-pulse" />
+          <circle cx="0" cy="0" r="9.5" fill="${ideaHub.color}" stroke="#ffffff" stroke-opacity="0.7" stroke-width="1.2" />
+          <g transform="translate(0, 32)">
+            <rect x="-86" y="-12" width="172" height="40" rx="12" fill="rgba(8, 13, 30, 0.88)" stroke="${ideaHub.color}" stroke-width="${isIdeaSel ? 2.2 : 1.3}" />
+            <text x="0" y="4" text-anchor="middle" font-size="12" font-weight="700" fill="#c7d2fe">💡 내 아이디어 (${state.ideas.length})</text>
+            <text x="0" y="21" text-anchor="middle" font-size="12" font-weight="500" fill="#e2e8f0">대전제 형상 · 아이데이션</text>
+          </g>
+        </g>
+      `;
+      dynamicNodesSvg += `
+        <g>
+          <rect x="${core.x - 92}" y="${core.y + 76}" width="184" height="28" rx="14" fill="rgba(6, 10, 24, 0.88)" stroke="#7dd3fc" stroke-width="1.4" />
+          <text x="${core.x}" y="${core.y + 94}" text-anchor="middle" font-size="12" font-weight="700" fill="#e0f2fe">최종목표 · AI 팀 Potential</text>
+        </g>
+      `;
+
+      let inspectorHtml = "";
+      if (selectedNode.kind === "clip") {
+        const proj = state.projects.find(p => p.id === selectedNode.projId) || state.projects[0];
+        const clip = proj.active_clips.find(c => c.id === selectedNode.id) || proj.active_clips[0];
+        if (clip) {
+          inspectorHtml = `
+            <div class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="text-xs text-[var(--muted-foreground)]">선택된 위성: <strong class="text-[var(--foreground)]">최종목표</strong> → <strong class="text-[var(--primary)]">${proj.short_id} (${proj.level} · ${proj.short_label})</strong> → <span class="font-mono">#${clip.id}</span></div>
+                <div class="flex items-center gap-2">
+                  <a href="${clip.url}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-md text-xs font-medium border border-[var(--border)] text-[var(--link)] hover:bg-[var(--accent)]">원문 1차 확인 ↗</a>
+                  <button type="button" data-neuro-proj="${proj.id}" class="px-2 py-1 rounded-md text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">라벨 닫기</button>
+                </div>
+              </div>
+              <h3 class="text-sm sm:text-base font-bold text-[var(--foreground)]">${clip.title}</h3>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--card-border)] space-y-1">
+                  <div class="text-xs font-semibold text-[var(--success)]">🎁 내가 뽑아먹을 것</div>
+                  <p class="text-xs sm:text-sm text-[var(--foreground)] leading-relaxed">${clip.extract}</p>
+                </div>
+                <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--card-border)] space-y-1">
+                  <div class="text-xs font-semibold text-[var(--warning)]">🟡 제대로 아는지 체크</div>
+                  <p class="text-xs text-[var(--foreground)] leading-relaxed">${clip.skip_check || ""}</p>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                <button type="button" data-open="${proj.id}|${clip.id}" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] underline cursor-pointer">막힌 단어 저장 · 프롬프트 복사 열기</button>
+                <div class="flex items-center gap-2">
+                  <button type="button" data-shelf="${proj.id}|${clip.id}" class="px-3 py-1.5 rounded-lg text-xs border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">스킵 → 창고</button>
+                  <button type="button" data-apply="${proj.id}|${clip.id}" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">뽑아먹음 ✓</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+      } else if (selectedNode.kind === "project") {
+        const proj = state.projects.find(p => p.id === selectedNode.projId) || state.projects[0];
+        inspectorHtml = `
+          <div class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="space-y-0.5">
+                <div class="text-xs font-semibold text-[var(--primary)]">${proj.short_id} · ${proj.level}</div>
+                <h3 class="text-sm sm:text-base font-bold text-[var(--foreground)]">${proj.name}</h3>
+              </div>
+              <span class="text-xs text-[var(--muted-foreground)]">공전 중인 위성 ${proj.active_clips.length}개 — 위성을 클릭하면 내용이 열립니다</span>
+            </div>
+            <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--card-border)]">
+              <div class="text-xs font-semibold text-[var(--primary)] mb-1">지금 바로 할 다음 1액션</div>
+              <p class="text-sm font-medium text-[var(--foreground)]">${proj.next_action}</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              ${proj.active_clips.map(c => `<button type="button" data-neuro-clip="${proj.id}|${c.id}" class="px-2.5 py-1 rounded-full text-xs border border-[var(--border)] bg-[var(--content)] hover:bg-[var(--accent)] text-[var(--foreground)] cursor-pointer">✦ #${c.id} ${c.short}</button>`).join("")}
+            </div>
+          </div>
+        `;
+      } else {
+        inspectorHtml = `
+          <div class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-[var(--foreground)]">💡 내 대전제 형상 &amp; 아이데이션 (${state.ideas.length})</h3>
+              <button type="button" id="goto-ideas-btn" class="text-xs text-[var(--link)] underline cursor-pointer">새 아이디어 적으러 가기 →</button>
+            </div>
+            <div class="space-y-2">
+              ${state.ideas.map(i => `
+                <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)] space-y-0.5">
+                  <div class="text-xs text-[var(--muted-foreground)]">${i.date} · ${i.kind === "premise-shape" ? "대전제 형상" : "번뜩 아이디어"} · ${i.project}</div>
+                  <div class="text-sm font-semibold text-[var(--foreground)]">${i.title}</div>
+                  <p class="text-xs text-[var(--muted-foreground)]">${i.body}</p>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      }
+
+      root.innerHTML = `
+        <section class="p-3 sm:p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="font-semibold text-[var(--foreground)]">🧠 공전 궤도 뉴로 맵 — 빛나는 작은 위성을 클릭하면 세부 클립이 열립니다</span>
+            <button id="toggle-orbit-btn" type="button" class="px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--content)] hover:bg-[var(--accent)] text-[var(--foreground)] cursor-pointer">
+              ${orbitRunning ? "⏸ 공전 멈춤" : "▶ 공전 재개"}
+            </button>
+          </div>
+          <div class="w-full overflow-x-auto rounded-xl border border-[var(--card-border)]">
+            <div class="relative min-w-[680px] aspect-[16/9] overflow-hidden rounded-xl" style="background: radial-gradient(circle at 50% 48%, #1e2952 0%, #0d1329 52%, #060914 100%);">
+              <img src="./neuro_orbit_map.jpg" alt="Cosmic Brain Neuro Orbit Artwork" onerror="this.style.display='none'" class="absolute inset-0 w-full h-full object-cover opacity-88 pointer-events-none select-none" />
+              <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(circle at 50% 50%, rgba(6,9,20,0.06) 35%, rgba(6,9,20,0.48) 100%);"></div>
+              <svg id="neuro-svg" viewBox="0 0 960 540" class="relative z-10 w-full h-full select-none">
+                <defs>
+                  <radialGradient id="brainGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#67e8f9" stop-opacity="0.32" />
+                    <stop offset="55%" stop-color="#818cf8" stop-opacity="0.12" />
+                    <stop offset="100%" stop-color="#060914" stop-opacity="0" />
+                  </radialGradient>
+                </defs>
+                <ellipse cx="480" cy="268" rx="395" ry="192" fill="none" stroke="#93c5fd" stroke-opacity="0.18" stroke-width="1.2" transform="rotate(-7 480 268)" />
+                <ellipse cx="480" cy="268" rx="305" ry="142" fill="none" stroke="#c4b5fd" stroke-opacity="0.16" stroke-width="1" stroke-dasharray="4 6" transform="rotate(6 480 268)" />
+                <circle cx="480" cy="266" r="108" fill="url(#brainGlow)" />
+                ${dynamicRingsSvg}
+                ${dynamicEdgesSvg}
+                ${dynamicNodesSvg}
+              </svg>
+            </div>
+          </div>
+        </section>
+        ${inspectorHtml}
+      `;
+
+      document.getElementById("toggle-orbit-btn").onclick = () => {
+        orbitRunning = !orbitRunning;
+        const btn = document.getElementById("toggle-orbit-btn");
+        if (btn) btn.textContent = orbitRunning ? "⏸ 공전 멈춤" : "▶ 공전 재개";
+        if (orbitRunning) { orbitLastTs = null; orbitRafId = requestAnimationFrame(tickOrbit); }
+        else stopOrbitLoop();
+      };
+      root.querySelectorAll("[data-neuro-clip]").forEach(el => {
+        el.onclick = () => { const [projId, id] = el.dataset.neuroClip.split("|"); selectedNode = { kind: "clip", projId, id }; render(); };
+      });
+      root.querySelectorAll("[data-neuro-proj]").forEach(el => {
+        el.onclick = () => { selectedNode = { kind: "project", projId: el.dataset.neuroProj }; render(); };
+      });
+      root.querySelectorAll("[data-neuro-idea]").forEach(el => {
+        el.onclick = () => { selectedNode = { kind: "idea", projId: "ALL" }; render(); };
+      });
+      const gotoBtn = document.getElementById("goto-ideas-btn");
+      if (gotoBtn) gotoBtn.onclick = () => { currentTab = "ideas"; render(); };
+      root.querySelectorAll("[data-apply]").forEach(btn => { btn.onclick = () => { const [p, c] = btn.dataset.apply.split("|"); applyClip(p, c); }; });
+      root.querySelectorAll("[data-shelf]").forEach(btn => { btn.onclick = () => { const [p, c] = btn.dataset.shelf.split("|"); moveClipToReference(p, c); }; });
+      root.querySelectorAll("[data-open]").forEach(btn => { btn.onclick = () => { const [p, c] = btn.dataset.open.split("|"); openDetail(p, c); }; });
+
+      const hubEls = hubs.map((h, hIdx) => ({
+        h,
+        synapse: document.getElementById(`hub-synapse-${hIdx}`),
+        rings: document.getElementById(`hub-rings-${hIdx}`),
+        node: document.getElementById(`hub-node-${hIdx}`),
+        sats: h.proj.active_clips.map((clip, cIdx) => {
+          const useOuter = cIdx % 2 === 0;
+          const total = Math.max(1, h.proj.active_clips.length);
+          return {
+            line: document.getElementById(`sat-line-${hIdx}-${cIdx}`),
+            node: document.getElementById(`sat-node-${hIdx}-${cIdx}`),
+            rx: useOuter ? h.rxOuter : h.rxInner,
+            ry: useOuter ? h.ryOuter : h.ryInner,
+            speed: (useOuter ? 0.34 : -0.46) * (1 + (cIdx % 3) * 0.08),
+            phase: (cIdx / total) * Math.PI * 2 + hIdx * 1.1,
+            tiltRad: (h.tiltDeg * Math.PI) / 180
+          };
+        })
+      }));
+      const ideaSynapseEl = document.getElementById("idea-synapse");
+      const ideaRingsEl = document.getElementById("idea-rings");
+      const ideaHubEl = document.getElementById("idea-hub-node");
+      const ideaSatEls = state.ideas.map((_, iIdx) => ({
+        node: document.getElementById(`idea-sat-${iIdx}`),
+        phase: (iIdx / Math.max(1, state.ideas.length)) * Math.PI * 2,
+        speed: 0.42,
+        tiltRad: (ideaHub.tiltDeg * Math.PI) / 180
+      }));
+
+      function updateOrbitPositions(t) {
+        hubEls.forEach(item => {
+          const { h, synapse, rings, node, sats } = item;
+          const hx = h.baseX + Math.cos(t * h.driftSpeed + h.driftPhase) * h.driftRx;
+          const hy = h.baseY + Math.sin(t * h.driftSpeed + h.driftPhase) * h.driftRy;
+          if (rings) rings.setAttribute("transform", `translate(${hx.toFixed(1)}, ${hy.toFixed(1)})`);
+          if (node) node.setAttribute("transform", `translate(${hx.toFixed(1)}, ${hy.toFixed(1)})`);
+          if (synapse) {
+            const cx = (core.x + hx) / 2;
+            const cy = (core.y + hy) / 2 + (h.proj.short_id === "P2" ? -26 : h.proj.short_id === "P3" ? 26 : -14);
+            synapse.setAttribute("d", `M ${core.x} ${core.y} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${hx.toFixed(1)} ${hy.toFixed(1)}`);
+          }
+          sats.forEach(s => {
+            const a = t * s.speed + s.phase;
+            const lx = Math.cos(a) * s.rx;
+            const ly = Math.sin(a) * s.ry;
+            const sx = hx + lx * Math.cos(s.tiltRad) - ly * Math.sin(s.tiltRad);
+            const sy = hy + lx * Math.sin(s.tiltRad) + ly * Math.cos(s.tiltRad);
+            const depthScale = 0.88 + ((Math.sin(a) + 1) * 0.14);
+            if (s.node) s.node.setAttribute("transform", `translate(${sx.toFixed(1)}, ${sy.toFixed(1)}) scale(${depthScale.toFixed(2)})`);
+            if (s.line) {
+              s.line.setAttribute("x1", hx.toFixed(1));
+              s.line.setAttribute("y1", hy.toFixed(1));
+              s.line.setAttribute("x2", sx.toFixed(1));
+              s.line.setAttribute("y2", sy.toFixed(1));
+            }
+          });
+        });
+
+        const ix = ideaHub.baseX + Math.cos(t * ideaHub.driftSpeed + ideaHub.driftPhase) * ideaHub.driftRx;
+        const iy = ideaHub.baseY + Math.sin(t * ideaHub.driftSpeed + ideaHub.driftPhase) * ideaHub.driftRy;
+        if (ideaRingsEl) ideaRingsEl.setAttribute("transform", `translate(${ix.toFixed(1)}, ${iy.toFixed(1)})`);
+        if (ideaHubEl) ideaHubEl.setAttribute("transform", `translate(${ix.toFixed(1)}, ${iy.toFixed(1)})`);
+        if (ideaSynapseEl) ideaSynapseEl.setAttribute("d", `M ${core.x} ${core.y} Q 370 356 ${ix.toFixed(1)} ${iy.toFixed(1)}`);
+        ideaSatEls.forEach(s => {
+          const a = t * s.speed + s.phase;
+          const lx = Math.cos(a) * ideaHub.rx;
+          const ly = Math.sin(a) * ideaHub.ry;
+          const sx = ix + lx * Math.cos(s.tiltRad) - ly * Math.sin(s.tiltRad);
+          const sy = iy + lx * Math.sin(s.tiltRad) + ly * Math.cos(s.tiltRad);
+          if (s.node) s.node.setAttribute("transform", `translate(${sx.toFixed(1)}, ${sy.toFixed(1)})`);
+        });
+      }
+
+      function tickOrbit(ts) {
+        if (!document.getElementById("neuro-svg")) { stopOrbitLoop(); return; }
+        if (orbitLastTs !== null) orbitElapsed += Math.min(0.05, (ts - orbitLastTs) / 1000);
+        orbitLastTs = ts;
+        updateOrbitPositions(orbitElapsed);
+        if (orbitRunning) orbitRafId = requestAnimationFrame(tickOrbit);
+      }
+
+      updateOrbitPositions(orbitElapsed);
+      if (orbitRunning) orbitRafId = requestAnimationFrame(tickOrbit);
+    }
+
+    function renderBoardView() {
+      const root = document.getElementById("view-root");
+      const filterPills = ["ALL", "P1", "P2", "P3"].map(f => `
+        <button type="button" data-filter="${f}" class="px-2.5 py-1 rounded-md text-xs font-medium cursor-pointer border ${
+          slotFilter === f ? "bg-[var(--secondary)] text-[var(--secondary-foreground)] border-[var(--border)]" : "bg-transparent text-[var(--muted-foreground)] border-[var(--card-border)] hover:text-[var(--foreground)]"
+        }">${f === "ALL" ? "전체 슬롯" : f}</button>
+      `).join("");
+
+      const visibleProjects = state.projects.filter(p => slotFilter === "ALL" || p.short_id === slotFilter);
+      root.innerHTML = `
+        <div class="flex items-center gap-1.5">${filterPills}</div>
+        ${visibleProjects.map(proj => `
+          <section class="p-4 sm:p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3.5">
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+              <div class="space-y-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2 py-0.5 rounded text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">${proj.short_id} · ${proj.level}</span>
+                  <h2 class="text-sm sm:text-base font-bold text-[var(--foreground)]">${proj.name}</h2>
+                </div>
+                <p class="text-xs text-[var(--muted-foreground)]">${proj.stage}</p>
+              </div>
+              <span class="text-xs font-mono text-[var(--muted-foreground)] shrink-0">클립 ${proj.active_clips.length}/5</span>
+            </div>
+            <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+              <div class="space-y-0.5 min-w-0">
+                <div class="text-xs font-semibold text-[var(--primary)]">지금 바로 할 다음 1액션</div>
+                <p class="text-sm font-semibold ${proj.next_action_done ? "line-through text-[var(--muted-foreground)]" : "text-[var(--foreground)]"}">${proj.next_action}</p>
+                ${proj.next_queue ? `<div class="text-xs text-[var(--muted-foreground)] pt-0.5">대기열: ${proj.next_queue}</div>` : ""}
+              </div>
+              <button type="button" data-toggle-next="${proj.id}" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] hover:bg-[var(--accent)] shrink-0 cursor-pointer">
+                ${proj.next_action_done ? "완료됨 ✓" : "1액션 완료 체크"}
+              </button>
+            </div>
+            <div class="space-y-2">
+              ${proj.active_clips.map(clip => `
+                <div class="p-3.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)] flex flex-col sm:flex-row sm:items-start justify-between gap-2.5">
+                  <div class="space-y-1 min-w-0">
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                      <span class="font-semibold text-[var(--success)]">🎁 뽑아먹을 것</span>
+                      <span class="font-mono text-[var(--muted-foreground)]">#${clip.id}</span>
+                      <span class="text-[var(--muted-foreground)] truncate max-w-[260px] sm:max-w-md">${clip.title}</span>
+                      <a href="${clip.url}" target="_blank" rel="noopener noreferrer" class="text-[var(--link)] font-medium hover:underline shrink-0">원문 ↗</a>
+                    </div>
+                    <p class="text-sm font-medium text-[var(--foreground)] leading-snug">${clip.extract}</p>
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" data-open="${proj.id}|${clip.id}" class="px-2.5 py-1 rounded text-xs border border-[var(--border)] text-[var(--warning)] hover:bg-[var(--accent)] cursor-pointer">🟡 제대로 아는지 체크</button>
+                    <button type="button" data-shelf="${proj.id}|${clip.id}" class="px-2 py-1 rounded text-xs border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">스킵</button>
+                    <button type="button" data-apply="${proj.id}|${clip.id}" class="px-2.5 py-1 rounded text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">뽑아먹음 ✓</button>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </section>
+        `).join("")}
+      `;
+
+      root.querySelectorAll("[data-filter]").forEach(btn => { btn.onclick = () => { slotFilter = btn.dataset.filter; render(); }; });
+      root.querySelectorAll("[data-toggle-next]").forEach(btn => {
+        btn.onclick = () => {
+          const p = state.projects.find(x => x.id === btn.dataset.toggleNext);
+          p.next_action_done = !p.next_action_done;
+          render();
+        };
+      });
+      root.querySelectorAll("[data-apply]").forEach(btn => { btn.onclick = () => { const [p, c] = btn.dataset.apply.split("|"); applyClip(p, c); }; });
+      root.querySelectorAll("[data-shelf]").forEach(btn => { btn.onclick = () => { const [p, c] = btn.dataset.shelf.split("|"); moveClipToReference(p, c); }; });
+      root.querySelectorAll("[data-open]").forEach(btn => { btn.onclick = () => { const [p, c] = btn.dataset.open.split("|"); openDetail(p, c); }; });
+    }
+
+    function renderIdeasAndWordsView() {
+      const root = document.getElementById("view-root");
+      const activeWords = state.words.filter(w => !w.mastered);
+      const masteredWords = state.words.filter(w => w.mastered);
+
+      root.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
+          <section class="p-4 sm:p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-4">
+            <div class="space-y-1">
+              <h2 class="text-sm font-bold text-[var(--foreground)]">💡 대전제 형상 &amp; 번뜩 아이데이션 아카이빙</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">저장소 <code>ideas/</code>에서 자동 로드되며, 여기서 바로 임시 기록 후 복사할 수 있습니다.</p>
+            </div>
+            <form id="idea-form" class="p-3 rounded-lg bg-[var(--content)] border border-[var(--card-border)] space-y-2.5">
+              <div class="grid grid-cols-2 gap-2">
+                <select id="idea-kind" class="px-2.5 py-1.5 rounded text-xs bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">
+                  <option value="spark">번뜩 아이디어 (Spark)</option>
+                  <option value="premise-shape">대전제 형상 업데이트</option>
+                </select>
+                <select id="idea-proj" class="px-2.5 py-1.5 rounded text-xs bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">
+                  <option value="ALL">전체 대전제</option>
+                  <option value="P1">P1 · Level 1</option>
+                  <option value="P2">P2 · Level 2→3</option>
+                  <option value="P3">P3 · Level 4</option>
+                </select>
+              </div>
+              <input id="idea-title" type="text" required placeholder="한 줄 제목" class="w-full px-2.5 py-1.5 rounded text-xs bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]" />
+              <textarea id="idea-body" rows="2" placeholder="떠오른 생각 1~3줄..." class="w-full px-2.5 py-1.5 rounded text-xs bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]"></textarea>
+              <button type="submit" class="w-full py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">아카이빙 + 뉴로 맵 연결</button>
+            </form>
+            <div class="space-y-2.5">
+              ${state.ideas.map(i => `
+                <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--card-border)] space-y-1">
+                  <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+                    <span>${i.kind === "premise-shape" ? "🧭 대전제 형상" : "💡 번뜩 아이디어"} · ${i.project}</span>
+                    <span class="font-mono">${i.date}</span>
+                  </div>
+                  <div class="text-sm font-semibold text-[var(--foreground)]">${i.title}</div>
+                  <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${i.body}</p>
+                </div>
+              `).join("")}
+            </div>
+          </section>
+
+          <section class="p-4 sm:p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-4">
+            <div class="space-y-1">
+              <h2 class="text-sm font-bold text-[var(--foreground)]">📖 막힌 단어장 (온디맨드 · 졸업형)</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">저장소 <code>data/words.json</code>과 연동됩니다. 이해한 단어는 졸업 ✓ 처리하세요.</p>
+            </div>
+            <form id="word-form" class="p-3 rounded-lg bg-[var(--content)] border border-[var(--card-border)] space-y-2">
+              <input id="w-term" type="text" required placeholder="막힌 단어" class="w-full px-2.5 py-1.5 rounded text-xs bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]" />
+              <div class="flex gap-2">
+                <input id="w-meaning" type="text" placeholder="내 말로 1줄 뜻" class="flex-1 px-2.5 py-1.5 rounded text-xs bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]" />
+                <button type="submit" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer shrink-0">저장</button>
+              </div>
+            </form>
+            <div class="space-y-2">
+              ${activeWords.map(w => `
+                <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--card-border)] flex items-start justify-between gap-2.5">
+                  <div class="space-y-0.5 min-w-0">
+                    <div class="flex items-center gap-2"><span class="text-sm font-bold text-[var(--foreground)]">${w.term}</span><span class="text-xs font-mono text-[var(--muted-foreground)]">${w.clip}</span></div>
+                    <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${w.meaning}</p>
+                  </div>
+                  <button type="button" data-master="${w.id}" class="px-2.5 py-1 rounded text-xs font-medium border border-[var(--border)] text-[var(--success)] hover:bg-[var(--accent)] shrink-0 cursor-pointer">졸업 ✓</button>
+                </div>
+              `).join("")}
+            </div>
+            ${masteredWords.length > 0 ? `
+              <details class="text-xs text-[var(--muted-foreground)] pt-2 border-t border-[var(--card-border)]">
+                <summary class="cursor-pointer select-none">졸업한 단어 (${masteredWords.length}개)</summary>
+                <div class="flex flex-wrap gap-1.5 pt-2">
+                  ${masteredWords.map(w => `<span class="px-2 py-0.5 rounded bg-[var(--content)] border border-[var(--card-border)] line-through">${w.term}</span>`).join("")}
+                </div>
+              </details>
+            ` : ""}
+          </section>
+        </div>
+      `;
+
+      document.getElementById("idea-form").onsubmit = (e) => {
+        e.preventDefault();
+        const title = document.getElementById("idea-title").value.trim();
+        const body = document.getElementById("idea-body").value.trim();
+        if (!title) return;
+        state.ideas.unshift({ id: "idea-" + Date.now(), date: new Date().toISOString().slice(0, 10), kind: document.getElementById("idea-kind").value, project: document.getElementById("idea-proj").value, title, body: body || title });
+        saveOverlay();
+        render();
+        showToast("아이데이션이 뉴로 맵에 연결되었습니다");
+      };
+      document.getElementById("word-form").onsubmit = (e) => {
+        e.preventDefault();
+        addWord(document.getElementById("w-term").value, document.getElementById("w-meaning").value, "직접 추가");
+      };
+      root.querySelectorAll("[data-master]").forEach(btn => {
+        btn.onclick = () => {
+          const w = state.words.find(x => x.id === btn.dataset.master);
+          if (w) w.mastered = true;
+          saveOverlay();
+          render();
+          showToast(`'${w.term}' 졸업 처리 완료 ✓`);
+        };
+      });
+    }
+
+    function renderReferenceView() {
+      const root = document.getElementById("view-root");
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = state.reference_index.filter(r =>
+        !q || r.title.toLowerCase().includes(q) || r.id.includes(q) || (r.category || "").toLowerCase().includes(q) || (r.extract || "").toLowerCase().includes(q)
+      );
+      root.innerHTML = `
+        <section class="p-4 sm:p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-bold text-[var(--foreground)]">📦 참고 창고 (숙성 보관 · 필요할 때 Pull)</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">스킵해도 삭제되지 않고 여기에 쌓입니다.</p>
+            </div>
+            <input id="ref-search" type="search" value="${searchQuery.replace(/"/g, "&quot;")}" placeholder="키워드·번호 검색 (예: 067, 릴스)" class="px-3 py-1.5 rounded-lg text-xs bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] w-full sm:w-64" />
+          </div>
+          <div class="divide-y divide-[var(--card-border)]">
+            ${filtered.map(r => `
+              <div class="py-3 flex flex-col sm:flex-row sm:items-start justify-between gap-2.5">
+                <div class="min-w-0 space-y-1">
+                  <div class="flex items-center gap-2 text-xs text-[var(--muted-foreground)]">
+                    <span class="font-mono">#${r.id}</span><span>${r.date_saved}</span><span>·</span><span>${r.category || "기타"}</span>
+                    ${r.url ? `<a href="${r.url}" target="_blank" rel="noopener noreferrer" class="text-[var(--link)] hover:underline">원문 ↗</a>` : ""}
+                  </div>
+                  <div class="text-sm font-medium text-[var(--foreground)]">${r.title}</div>
+                  ${r.extract ? `<div class="text-xs text-[var(--success)]">🎁 ${r.extract}</div>` : ""}
+                  ${r.skip_check ? `<div class="text-xs text-[var(--warning)]">🟡 제대로 아는지 체크: ${r.skip_check}</div>` : ""}
+                </div>
+                <div class="flex items-center gap-1 shrink-0 pt-0.5">
+                  <span class="text-xs text-[var(--muted-foreground)] mr-1">끌어오기:</span>
+                  <button type="button" data-pull="${r.id}|P1" class="px-2 py-1 rounded text-xs border border-[var(--border)] hover:bg-[var(--accent)] cursor-pointer">P1</button>
+                  <button type="button" data-pull="${r.id}|P2" class="px-2 py-1 rounded text-xs border border-[var(--border)] hover:bg-[var(--accent)] cursor-pointer">P2</button>
+                  <button type="button" data-pull="${r.id}|P3" class="px-2 py-1 rounded text-xs border border-[var(--border)] hover:bg-[var(--accent)] cursor-pointer">P3</button>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </section>
+      `;
+      const input = document.getElementById("ref-search");
+      input.oninput = (e) => {
+        searchQuery = e.target.value;
+        renderReferenceView();
+        const nextInput = document.getElementById("ref-search");
+        if (nextInput) { nextInput.focus(); nextInput.setSelectionRange(searchQuery.length, searchQuery.length); }
+      };
+      root.querySelectorAll("[data-pull]").forEach(btn => {
+        btn.onclick = () => { const [cid, target] = btn.dataset.pull.split("|"); pullFromReference(cid, target); };
+      });
+    }
+
+    function render() {
+      if (!state) return;
+      if (currentTab !== "neuro") stopOrbitLoop();
+      renderHeader();
+      renderTabs();
+      if (currentTab === "neuro") renderNeuroView();
+      else if (currentTab === "board") renderBoardView();
+      else if (currentTab === "ideas") renderIdeasAndWordsView();
+      else renderReferenceView();
+    }
+
+    async function boot() {
+      try {
+        const raw = await fetchLiveFeed();
+        state = normalizeFeed(raw);
+        if (state.projects[0]) selectedNode = { kind: "project", projId: state.projects[0].id };
+        render();
+      } catch (err) {
+        document.getElementById("view-root").innerHTML = `<div class="p-6 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs text-[var(--warning)]">${err.message}</div>`;
+      }
+    }
+
+    document.getElementById("modal-close").onclick = closeDetail;
+    document.getElementById("detail-modal").onclick = (e) => { if (e.target.id === "detail-modal") closeDetail(); };
+    document.getElementById("copy-state-btn").onclick = () => {
+      if (!state) return;
+      navigator.clipboard?.writeText(JSON.stringify({ updated_at: new Date().toISOString(), ideas: state.ideas, words: state.words, changes: changesLog }, null, 2));
+      showToast("아이데이션·단어장·변경 로그를 클립보드에 복사했습니다");
+    };
+    document.getElementById("reset-all-btn").onclick = () => {
+      localStorage.removeItem(LOCAL_OVERLAY_KEY);
+      changesLog = [];
+      boot();
+      showToast("최신 GitHub 피드로 새로고침했습니다");
+    };
+
+    boot();
+  </script>
+</body>
+</html>

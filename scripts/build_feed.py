@@ -19,7 +19,9 @@ ROOT = Path(__file__).resolve().parent.parent
 PREMISE_PATH = ROOT / "PREMISE.md"
 CLIPS_DIR = ROOT / "clips"
 IDEAS_DIR = ROOT / "ideas"
+WORDS_PATH = ROOT / "data" / "words.json"
 OUT_PATH = ROOT / "data" / "widget-feed.json"
+DOCS_OUT_PATH = ROOT / "docs" / "widget-feed.json"
 
 TTL_DAYS = 14
 WIP_CAP_TOTAL = 15
@@ -35,6 +37,28 @@ PROJECT_LEVEL_MAP = {
     "P1": "Level 1",
     "P2": "Level 2→3",
     "P3": "Level 4",
+}
+
+PROJECT_SHORT_LABEL_MAP = {
+    "P1": "Git 매뉴얼·판단근거",
+    "P2": "영상/릴스 수직관통",
+    "P3": "AI 팀 배석·위젯",
+}
+
+CLIP_SHORT_MAP = {
+    "063": "자막 5수치",
+    "056": "eval 디버깅",
+    "046": "맥킨지 사고틀",
+    "032": "5폴더·스타일",
+    "066": "11스킬 순서",
+    "059": "FilmCraft 연동",
+    "050": "자체검증 한줄",
+    "024": "코드 vs 판단",
+    "004": "재사용 스크립트",
+    "062": "단일 보드 기록",
+    "044": "드라이런·리뷰",
+    "031": "상태판 위젯",
+    "021": "교차검토·반론",
 }
 
 
@@ -100,6 +124,7 @@ def parse_premise(path: Path) -> tuple[str, str, list[dict]]:
                 "id": proj_id,
                 "short_id": short_id,
                 "level": PROJECT_LEVEL_MAP.get(short_id, ""),
+                "short_label": PROJECT_SHORT_LABEL_MAP.get(short_id, slug),
                 "slug": slug,
                 "name": label.strip(),
                 "stage": field("상태"),
@@ -158,8 +183,10 @@ def main() -> None:
         else:
             stats["to_watch_legacy"] += 1
 
+        short_label = fm.get("short", "") or CLIP_SHORT_MAP.get(num, title[:10].strip())
         entry = {
             "id": num,
+            "short": short_label,
             "title": title,
             "date_saved": date_saved,
             "status": status,
@@ -187,6 +214,7 @@ def main() -> None:
                 "date_saved": date_saved,
                 "category": fm.get("category", ""),
                 "tags": fm.get("tags", ""),
+                "url": url,
                 "file": f"clips/{p.name}",
             }
             if extract:
@@ -209,13 +237,16 @@ def main() -> None:
                 "project_id": proj["id"],
                 "short_id": proj["short_id"],
                 "level": proj["level"],
+                "short_label": proj["short_label"],
                 "name": proj["name"],
                 "next_action": proj["next_action"],
                 "active_clip_count": len(proj["active_clips"]),
                 "top_tip": (
                     {
                         "id": top_clip["id"],
+                        "short": top_clip["short"],
                         "title": top_clip["title"],
+                        "url": top_clip["url"],
                         "extract": top_clip["extract"],
                         "skip_check": top_clip["skip_check"],
                     }
@@ -258,13 +289,20 @@ def main() -> None:
                     "date": ifm.get("date", ""),
                     "kind": ifm.get("kind", "spark"),
                     "project": ifm.get("project", "ALL"),
-                    "summary": summary_line,
+                    "body": summary_line,
                     "file": f"ideas/{ip.name}",
                 }
             )
 
+    words: list[dict] = []
+    if WORDS_PATH.exists():
+        try:
+            words = json.loads(WORDS_PATH.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            words = []
+
     payload = {
-        "schema_version": "2.3",
+        "schema_version": "2.4",
         "generated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "north_star": north_star,
         "premise_summary": premise_summary,
@@ -273,15 +311,17 @@ def main() -> None:
         "widget_glance": widget_glance,
         "projects": projects,
         "ideas": ideas,
+        "words": words,
         "reference_index": sorted(reference_index, key=lambda r: r["id"], reverse=True),
     }
 
-    OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    OUT_PATH.write_text(
-        json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-    )
+    serialized = json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
+    for out_file in (OUT_PATH, DOCS_OUT_PATH):
+        out_file.parent.mkdir(parents=True, exist_ok=True)
+        out_file.write_text(serialized, encoding="utf-8")
+
     size_kb = OUT_PATH.stat().st_size / 1024
-    print(f"Wrote {OUT_PATH.relative_to(ROOT)} ({size_kb:.1f} KB)")
+    print(f"Wrote {OUT_PATH.relative_to(ROOT)} & {DOCS_OUT_PATH.relative_to(ROOT)} ({size_kb:.1f} KB)")
     print("Stats:", json.dumps(stats, ensure_ascii=False))
     if warnings:
         print("Warnings:")

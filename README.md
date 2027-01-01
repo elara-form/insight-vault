@@ -10,8 +10,10 @@ Elara가 저장한 인사이트 클립 모음입니다. 이 폴더를 그대로 
 
 - **현재 대 전제 (진행 중 AX 슬롯 WIP=3)**: [PREMISE.md](./PREMISE.md)
 - **파이프라인 v2 규약 (나비스 × Claude Duet)**: [PIPELINE.md](./PIPELINE.md)
+- **위젯 & 에이전트 연결 가이드 (복붙 프롬프트)**: [WIDGET_SETUP.md](./WIDGET_SETUP.md)
 - **내 대전제 형상 & 아이데이션 아카이브**: [ideas/](./ideas/)
-- **위젯·대시보드용 초경량 피드**: [data/widget-feed.json](./data/widget-feed.json) (`python3 scripts/build_feed.py`로 갱신)
+- **위젯·대시보드용 초경량 피드 (Actions 자동 갱신)**: [data/widget-feed.json](./data/widget-feed.json)
+- **실시간 공전 뉴로 보드**: https://elara-form.github.io/insight-vault/ · **1초 위젯**: https://elara-form.github.io/insight-vault/widget.html
 
 ## 자동 동기화
 

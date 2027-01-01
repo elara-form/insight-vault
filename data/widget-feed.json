@@ -1,6 +1,6 @@
 {
-  "schema_version": "2.2",
-  "generated_at": "2026-12-31T14:01:05Z",
+  "schema_version": "2.3",
+  "generated_at": "2027-01-01T00:38:43Z",
   "north_star": "내가 사용하는 모든 AI를 팀원으로 배석하여 나 혼자 이상의 Potential을 내는 것",
   "premise_summary": "현재 위치는 Level 1.5 ~ Level 2 초입. 화려한 도구를 더 모으지 않고, Level 1(Git 업무 매뉴얼·판단 근거) 바닥을 깔면서 Level 2→3(가장 절실한 영상/릴스 AI 편집 1건 수직 관통 → 이후 현업 적용)을 완주하고, 실전 데이터로 Level 4(나에게 맞춘 AI 팀 배석)를 완성한다.",
   "stats": {
@@ -284,6 +284,26 @@
           "stale": true
         }
       ]
+    }
+  ],
+  "ideas": [
+    {
+      "id": "2026-12-31-neuro-map-and-ideation",
+      "title": "인사이트 뉴로 맵 + 원문 바로 열기 + 온디맨드 단어장 아이디어",
+      "date": "2026-12-31",
+      "kind": "spark",
+      "project": "P3-level4-ai-team",
+      "summary": "1. 결국 인사이트 카드에서 원문 링크를 열어 1차 확인은 하게 되므로, 1면에서 바로 열 수 있어야 편하다.",
+      "file": "ideas/2026-12-31-neuro-map-and-ideation.md"
+    },
+    {
+      "id": "2026-12-27-premise-level-roadmap",
+      "title": "대전제 형상 v1 — AI 팀원 배석 Level 1~4 로드맵",
+      "date": "2026-12-27",
+      "kind": "premise-shape",
+      "project": "ALL",
+      "summary": "내가 사용하는 모든 AI를 팀원으로 배석하여 나 혼자 이상의 Potential을 내는 것.",
+      "file": "ideas/2026-12-27-premise-level-roadmap.md"
     }
   ],
   "reference_index": [

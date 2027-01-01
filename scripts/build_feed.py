@@ -18,6 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PREMISE_PATH = ROOT / "PREMISE.md"
 CLIPS_DIR = ROOT / "clips"
+IDEAS_DIR = ROOT / "ideas"
 OUT_PATH = ROOT / "data" / "widget-feed.json"
 
 TTL_DAYS = 14
@@ -239,8 +240,31 @@ def main() -> None:
             f"{TTL_DAYS}일 경과된 active 클립 {len(stale_active)}건({', '.join(stale_active)})은 reference 이동 검토가 필요합니다."
         )
 
+    ideas: list[dict] = []
+    if IDEAS_DIR.exists():
+        for filepath in sorted(glob.glob(str(IDEAS_DIR / "*.md")), reverse=True):
+            ip = Path(filepath)
+            ifm, ibody = parse_frontmatter(ip.read_text(encoding="utf-8"))
+            summary_line = ""
+            for ln in ibody.splitlines():
+                s = ln.strip()
+                if s and not s.startswith("#"):
+                    summary_line = clean_md(s)
+                    break
+            ideas.append(
+                {
+                    "id": ip.stem,
+                    "title": ifm.get("title", ip.stem),
+                    "date": ifm.get("date", ""),
+                    "kind": ifm.get("kind", "spark"),
+                    "project": ifm.get("project", "ALL"),
+                    "summary": summary_line,
+                    "file": f"ideas/{ip.name}",
+                }
+            )
+
     payload = {
-        "schema_version": "2.2",
+        "schema_version": "2.3",
         "generated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "north_star": north_star,
         "premise_summary": premise_summary,
@@ -248,6 +272,7 @@ def main() -> None:
         "warnings": warnings,
         "widget_glance": widget_glance,
         "projects": projects,
+        "ideas": ideas,
         "reference_index": sorted(reference_index, key=lambda r: r["id"], reverse=True),
     }
 

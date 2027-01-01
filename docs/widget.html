@@ -153,10 +153,20 @@
           <span class="truncate font-medium">${proj.short_action || proj.next_action}</span>
         </div>
 
-        <!-- 3. Visual-First Takeaway Card (Punchy Headline + Glowing Key Chips) -->
-        ${tip ? `
+        <!-- 3. Content-Title-First + Cosmic Secretary Chat Bubble Card -->
+        ${tip ? (() => {
+          const thumbHtml = tip.thumb_url
+            ? `<div class="relative w-14 h-14 rounded-2xl overflow-hidden shrink-0" style="border:1px solid ${theme.border};background:rgba(5,8,20,0.7);">
+                 <img src="${tip.thumb_url}" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" class="w-full h-full object-cover" />
+                 <div class="hidden w-full h-full items-center justify-center text-2xl">${tip.icon || "✦"}</div>
+               </div>`
+            : `<div class="w-14 h-14 rounded-2xl shrink-0 flex flex-col items-center justify-center gap-0.5" style="background:${theme.soft};border:1px solid ${theme.border};">
+                 <span class="text-xl leading-none">${tip.icon || "✦"}</span>
+                 <span class="text-[10px] font-mono" style="color:${theme.accent};">${tip.platform_label || "clip"}</span>
+               </div>`;
+          return `
           <section class="glass p-4 rounded-3xl space-y-3.5" style="border-color:${theme.border};">
-            <!-- Top Row: Clip ID + Orbit Dots + Direct Original Link -->
+            <!-- Top Row: Orbit Dots + Direct Original Link -->
             <div class="flex items-center justify-between gap-2">
               <div class="flex items-center gap-2">
                 <span class="text-xs font-mono px-2 py-0.5 rounded-full" style="background:${theme.soft};color:${theme.accent};">#${tip.id}</span>
@@ -174,28 +184,37 @@
               </a>
             </div>
 
-            <!-- Punchy 1-line Headline -->
-            <h2 class="text-lg font-bold tracking-tight leading-snug text-white">
-              ${tip.headline || tip.short}
-            </h2>
-
-            <!-- Visual Spec Chips (0.5-sec Glance!) -->
-            <div class="flex flex-wrap gap-2">
-              ${chips.map(ch => `
-                <span class="px-3 py-1.5 rounded-xl text-xs font-semibold"
-                  style="background:${theme.soft};color:${theme.accent};border:1px solid ${theme.border};">
-                  ✦ ${ch}
-                </span>
-              `).join("")}
+            <!-- Left Thumbnail/Icon + BIG Actual Content Title -->
+            <div class="flex items-start gap-3">
+              ${thumbHtml}
+              <div class="min-w-0 flex-1 space-y-1">
+                <h2 class="text-base font-bold tracking-tight leading-snug text-white">
+                  ${tip.title}
+                </h2>
+                <div class="flex flex-wrap gap-1.5">
+                  ${chips.slice(0, 3).map(ch => `
+                    <span class="px-2 py-0.5 rounded-lg text-[11px] font-medium"
+                      style="background:${theme.soft};color:${theme.accent};">
+                      #${ch}
+                    </span>
+                  `).join("")}
+                </div>
+              </div>
             </div>
 
-            <!-- Optional Expandable Drawer (Hidden by default to stay visual & airy) -->
-            ${openPanel === "detail" ? `
-              <div class="p-3 rounded-2xl text-xs leading-relaxed" style="background:rgba(5,8,20,0.65);border:1px solid var(--border);color:#cbd5e1;">
-                <div class="font-semibold mb-1" style="color:#34d399;">🎁 자세히 뽑아먹기</div>
-                ${tip.extract}
+            <!-- Cosmic Secretary Avatar + Friendly Chat Bubble -->
+            <div class="flex items-start gap-2.5 pt-0.5">
+              <div class="w-10 h-10 rounded-full overflow-hidden shrink-0 flex items-center justify-center" style="border:2px solid ${theme.accent};background:#0a1026;">
+                <img src="./secretary_avatar.jpg" alt="루미 비서" onerror="this.style.display='none';this.nextElementSibling.style.display='block'" class="w-full h-full object-cover" />
+                <span class="hidden text-lg">🪐</span>
               </div>
-            ` : ""}
+              <div class="flex-1 px-3.5 py-2.5 rounded-2xl rounded-tl-sm text-xs leading-relaxed" style="background:rgba(5,8,20,0.72);border:1px solid ${theme.border};color:#e2e8f0;">
+                <div class="text-[11px] font-semibold mb-1" style="color:${theme.accent};">루미 비서</div>
+                ${tip.secretary_tip || tip.extract}
+              </div>
+            </div>
+
+            <!-- Optional Check Drawer -->
             ${openPanel === "check" ? `
               <div class="p-3 rounded-2xl text-xs leading-relaxed" style="background:rgba(5,8,20,0.65);border:1px solid rgba(251,191,36,0.32);color:#fde68a;">
                 <div class="font-semibold mb-1" style="color:#fbbf24;">🟡 제대로 아는지 체크</div>
@@ -203,15 +222,11 @@
               </div>
             ` : ""}
 
-            <!-- Compact Toggle Pills -->
-            <div class="flex items-center gap-2 pt-0.5">
-              <button id="btn-detail" type="button" class="px-2.5 py-1 rounded-full text-xs cursor-pointer"
-                style="background:${openPanel === "detail" ? "rgba(52,211,153,0.16)" : "transparent"};color:${openPanel === "detail" ? "#34d399" : "var(--muted)"};border:1px solid var(--border);">
-                ${openPanel === "detail" ? "설명 접기 ▲" : "설명 보기"}
-              </button>
+            <!-- Compact Check Toggle -->
+            <div class="flex items-center justify-between gap-2">
               <button id="btn-check" type="button" class="px-2.5 py-1 rounded-full text-xs cursor-pointer"
                 style="background:${openPanel === "check" ? "rgba(251,191,36,0.16)" : "transparent"};color:#fbbf24;border:1px solid rgba(251,191,36,0.3);">
-                ${openPanel === "check" ? "🟡 체크 접기 ▲" : "🟡 제대로 아는지 체크"}
+                ${openPanel === "check" ? "🟡 제대로 아는지 체크 접기 ▲" : "🟡 제대로 아는지 체크"}
               </button>
             </div>
 
@@ -229,7 +244,8 @@
               </button>
             </div>
           </section>
-        ` : `
+          `;
+        })() : `
           <section class="glass p-6 rounded-3xl text-center space-y-2">
             <div class="text-2xl">✨</div>
             <p class="text-sm font-bold">이 궤도의 위성을 모두 뽑아먹었습니다!</p>

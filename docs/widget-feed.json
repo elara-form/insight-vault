@@ -1,16 +1,16 @@
 {
   "schema_version": "2.4",
-  "generated_at": "2027-01-01T17:05:51Z",
+  "generated_at": "2027-01-02T02:26:25Z",
   "north_star": "내가 사용하는 모든 AI를 팀원으로 배석하여 나 혼자 이상의 Potential을 내는 것",
   "premise_summary": "현재 위치는 Level 1.5 ~ Level 2 초입. 화려한 도구를 더 모으지 않고, Level 1(Git 업무 매뉴얼·판단 근거) 바닥을 깔면서 Level 2→3(가장 절실한 영상/릴스 AI 편집 1건 수직 관통 → 이후 현업 적용)을 완주하고, 실전 데이터로 Level 4(나에게 맞춘 AI 팀 배석)를 완성한다.",
   "stats": {
     "spec": 1,
     "active": 14,
     "applied": 0,
-    "reference": 27,
+    "reference": 28,
     "archived": 31,
     "to_watch_legacy": 0,
-    "total": 73,
+    "total": 74,
     "wip_cap": 15
   },
   "warnings": [
@@ -520,6 +520,15 @@
     }
   ],
   "reference_index": [
+    {
+      "id": "075",
+      "title": "자는 동안 콘텐츠가 굴러가는 클로드 3단계 세팅 — 두뇌·발굴계획·제작",
+      "date_saved": "2027-01-01",
+      "category": "AI",
+      "tags": "[claude, automation, content-system, workflow, approval-gate, promo]",
+      "url": "https://www.instagram.com/p/Dhp6r21nduK/",
+      "file": "clips/075-claude-content-system-three-step-setup.md"
+    },
     {
       "id": "072",
       "title": "글쓰기 프레임워크 20개로 AI를 개인 편집자로 — 원본(WillStrategist)의 한글 번역본",

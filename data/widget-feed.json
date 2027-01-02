@@ -1,16 +1,16 @@
 {
   "schema_version": "2.4",
-  "generated_at": "2027-01-02T12:07:46Z",
+  "generated_at": "2027-01-02T13:01:00Z",
   "north_star": "내가 사용하는 모든 AI를 팀원으로 배석하여 나 혼자 이상의 Potential을 내는 것",
   "premise_summary": "현재 위치는 Level 1.5 ~ Level 2 초입. 화려한 도구를 더 모으지 않고, Level 1(Git 업무 매뉴얼·판단 근거) 바닥을 깔면서 Level 2→3(가장 절실한 영상/릴스 AI 편집 1건 수직 관통 → 이후 현업 적용)을 완주하고, 실전 데이터로 Level 4(나에게 맞춘 AI 팀 배석)를 완성한다.",
   "stats": {
     "spec": 1,
     "active": 14,
     "applied": 0,
-    "reference": 29,
+    "reference": 30,
     "archived": 31,
     "to_watch_legacy": 0,
-    "total": 75,
+    "total": 76,
     "wip_cap": 15
   },
   "warnings": [
@@ -520,6 +520,15 @@
     }
   ],
   "reference_index": [
+    {
+      "id": "076",
+      "title": "봇 회사 조직도 — Chief of Staff 1 + PM 1 + 워커 30+ (Grok Bot 7일 셋업 블루프린트)",
+      "date_saved": "2027-01-02",
+      "category": "AI",
+      "tags": "[agents, ai-team, org-structure, loops, handoff, grok]",
+      "url": "https://x.com/hellangel_DD/status/2139082695716086195",
+      "file": "clips/076-grok-bot-company-org-structure.md"
+    },
     {
       "id": "075",
       "title": "자는 동안 콘텐츠가 굴러가는 클로드 3단계 세팅 — 두뇌·발굴계획·제작",
